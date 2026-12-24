@@ -30,7 +30,8 @@
     "test:wallet-popup": "node scripts/wallet-popup-regression.mjs",
     "test:window-intent": "node --experimental-strip-types --test scripts/window-intent-origin.test.mjs",
     "test:mobile-tabs": "node scripts/mobile-tab-contrast-regression.mjs",
-    "test:dark-theme": "node scripts/dark-theme-regression.mjs"
+    "test:dark-theme": "node scripts/dark-theme-regression.mjs",
+    "test:room-http": "node --experimental-strip-types --test scripts/room-http.test.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

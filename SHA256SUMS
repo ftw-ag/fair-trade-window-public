@@ -5,7 +5,7 @@ a9e52ca754dcf8c2353cb9b9d9e521f36cb9c47432b967cda26269a113ae127b  ./.github/ISSU
 6e9e1a8aa226f1b72cb783db424add88991bb8902a1bd48a2e0ce79f297624b9  ./.github/ISSUE_TEMPLATE/testnet-feedback.yml
 f0bb18019ecb76c65dd44c3b2e920520b8fcec7555329d0a201ce1a0a0054a7f  ./.github/pull_request_template.md
 e72dc88cd505a5cc045e84d7988b5ddfeaad0319f07ded760eea3f0cc17f8e59  ./.github/workflows/codeql.yml
-0e3ae69410ef20c7565b04406c0e3796173b7d5514bb8336a9c2433c289470cd  ./.github/workflows/public-ci.yml
+e3f686c392ea77ff14b6977fe54a516d8ebd496cc7e104dc25f4c23752f2088c  ./.github/workflows/public-ci.yml
 43aae00c0b4c3b7d5c209569433e0634f4bf15a457ba57bb6414ac5e3c94b6d4  ./CODE_OF_CONDUCT.md
 4e8d1010a932565df127af735585d9fee6c693e10b3751c66b338bfe0080b37c  ./CONTRIBUTING.md
 67706686de0c168ee77c38df932d8b1910ca8f0f3baa0394de94fbe64ed86f7f  ./DCO.md
@@ -32,7 +32,7 @@ b9314dce854ac74f542da7bca8cd25a59348fc9f307db57183ad0a63b27d1e1d  ./app/local-up
 c95242228669ad29b4e71851a7bf6548849ed993c0b75d8b44d1dfce2c39dc7a  ./app/local-upgrade/main.tsx
 492bafda67407ac32fdc07477987779994103f17e9c228fba21acc102ecfba69  ./app/middleware.ts
 3d3f37761819ee0e9597594bd3ae84e311158b11bd9914714e68da4e1474c067  ./app/package-lock.json
-d3d9a8cca23b5d355585f081383b90a38d50e058653b0a8f9deba2fdb70976ab  ./app/package.json
+43f5d72c28c507a3e45453ba5aa0268075490b529713455b7ef37334d2e378a6  ./app/package.json
 698c547b477fcc2eda2d2118378ff5d2a095c9f148b65671c2393e3cea34728c  ./app/public/.well-known/ftw-agent.json
 c2eda1cd59e66d4861e61efbb63bd6f7b0e3ebdf9f886a36d56294d579b273bb  ./app/public/.well-known/mcp.json
 a834dd2400a143f0d5540a4f453a288d3408d42662fcd5de805a0b13305a2207  ./app/public/.well-known/security.txt
@@ -164,6 +164,7 @@ c1fe2f5415bd09f420d1366b6a4ae130bfef7e5c120cc14094cad1ab16fb7fe5  ./app/scripts/
 e56e5ac722c2cea743618e7795e93a89929a529e706b47948150da561d9d8468  ./app/scripts/resilience-smoke.mjs
 1766bd8027adeeacc0f24d4ee4ce9a6780374cf8196d61f811a4d95b45d5715b  ./app/scripts/rfq-preflight.mjs
 621bb278abe140d3e7ef041ff9b4d57d1c085461bf8d012a188b947500719376  ./app/scripts/room-daemon.mjs
+404c04838c6b99f88d5ab907860429fbd45dc6c5baae004b1be74b37ad38f502  ./app/scripts/room-http.test.mjs
 8a34653ac093845ca43a313e40a977cbeab9768d79f4bf355ba3619e86935a24  ./app/scripts/room-sale-fixture.mjs
 f1c1ce15e33b0c3a4e6d57d1889709e6bca4398014e9419c56a5b6f1954ae814  ./app/scripts/room-security-regression.mjs
 081e8443e0a90e01aa255bf4a8da0c85453d7f87045a8f0c0be8b2d4374185c3  ./app/scripts/room-test.mjs
@@ -274,7 +275,7 @@ b96c4aee9e2f79d306ef878f040b85c02155185fd0e10f3f61c6a3aae1301da5  ./app/src/lib/
 a810c19ec7506b5b51766b20409a354490eba6d5868ab7eed34ff5532e5e9ab1  ./app/src/lib/metrics.ts
 870da7a2b193a793bc71e79f3c61fef1fc2d20cd054dcb4d1c273a12d5cd51cb  ./app/src/lib/prices.ts
 8cd652c9dbacabcd42c929d52a8c3025254c5f56314953d92b348d67f49da878  ./app/src/lib/room.ts
-c328371aa2ceb8569967f5d3c270ce8eba8a99667745b894bb76b07ed7d76823  ./app/src/lib/roomHttp.ts
+d1119c3a89155b37db925b92feb4e7ebc21f92a8745362c325202e6edfbf94f0  ./app/src/lib/roomHttp.ts
 a97bddabeb19f93e18f1a23f74652be25042ded833cea530f42f69434a769b8d  ./app/src/lib/safeUrl.ts
 cdc27e2ee77e0f19b44ebbe121f2e1845a4aff79764d881dc27aecb5daca8aff  ./app/src/lib/sessionHistory.ts
 678ff0f08b491375e668bdf871ef8c5afe5b14cd67e068dec552d70292e51754  ./app/src/lib/settlementProof.ts
