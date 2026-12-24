@@ -1,0 +1,109 @@
+/* FTW theme contract — light and dark.
+   All colour decisions live here as semantic roles. Component CSS consumes
+   the roles through var(); native clients mirror the same names and values.
+   theme="dark" overrides the --color-* roles only, never component rules. */
+:root {
+  color-scheme: light;
+
+  /* Surfaces and borders */
+  --color-page: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f5f5f7;
+  --color-surface-glass: rgba(255, 255, 255, 0.97);
+  --color-border: #d2d2d7;
+  --color-border-subtle: #e5e5ea;
+
+  /* Ink */
+  --color-text: #111820;
+  --color-text-secondary: #4b5563;
+  --color-text-muted: #6b7280;
+  --color-text-faint: #8a8a8a;
+  --color-text-fill: #000000;
+
+  /* Brand and accent */
+  --color-accent: #b98a3d;
+  --color-accent-strong: #a3762c;
+  --color-accent-deep: #8a5f1e;
+  --color-accent-soft: #e8c06a;
+  --color-accent-edge: #f0d494;
+  --color-accent-ink: #22170b;
+  --color-action-start: #3b2c1c;
+  --color-action-end: #2a1f14;
+  --color-action-inverse: #111820;
+  --color-action-inverse-hover: #1c2933;
+  --color-action-inverse-ink: #ffffff;
+  --color-account-trigger-bg: #111820;
+  --color-account-trigger-bg-hover: #1c2933;
+  --color-account-trigger-border: #111820;
+  --color-account-trigger-ink: #ffffff;
+
+  /* Status */
+  --color-danger: #c62828;
+  --color-success: #2e7d32;
+
+  background: var(--color-page);
+  color: var(--color-text);
+}
+
+/* Neutral night theme. Components consume the same semantic roles; only
+   these values change when the theme preference resolves to dark. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-page: #101214;
+  --color-surface: #181c20;
+  --color-surface-muted: #20252a;
+  --color-surface-glass: rgba(24, 28, 32, 0.97);
+  --color-border: #343c44;
+  --color-border-subtle: #2a3037;
+
+  --color-text: #f4f1e8;
+  --color-text-secondary: #c9c4b8;
+  --color-text-muted: #b0aba2;
+  --color-text-faint: #97938c;
+  --color-text-fill: #f4f1e8;
+
+  --color-accent: #b98a3d;
+  --color-accent-strong: #d8b15f;
+  --color-accent-deep: #e8c06a;
+  --color-accent-soft: #e8c06a;
+  --color-accent-edge: #f0d494;
+  --color-accent-ink: #22170b;
+  --color-action-start: #2f353c;
+  --color-action-end: #232930;
+  --color-action-inverse: #e8c06a;
+  --color-action-inverse-hover: #f0d494;
+  --color-action-inverse-ink: #22170b;
+  --color-account-trigger-bg: #20252a;
+  --color-account-trigger-bg-hover: #2b3239;
+  --color-account-trigger-border: #343c44;
+  --color-account-trigger-ink: #f4f1e8;
+
+  --color-danger: #ff9b92;
+  --color-success: #9dd7aa;
+}
+
+/* Legacy aliases used by the existing component CSS. New code should use
+   the role names above; these aliases stay until the old selectors go. */
+:root,
+.app {
+  --bg: var(--color-page);
+  --panel: var(--color-surface);
+  --panel-2: var(--color-surface-muted);
+  --line: var(--color-border);
+  --line-soft: var(--color-border-subtle);
+  --gold: var(--color-accent);
+  --gold-2: var(--color-accent-strong);
+  --text: var(--color-text);
+  --muted: var(--color-text-muted);
+  --paper: var(--color-text);
+  --ink: var(--color-text);
+  --paper-dim: var(--color-text-muted);
+  --danger: var(--color-danger);
+  --good: var(--color-success);
+  --faint: var(--color-text-faint);
+}
+
+html, body, #root { background: var(--color-page); }
+body { background: var(--color-page); color: var(--color-text); }
+.app { background: var(--color-page) !important; color: var(--color-text); }

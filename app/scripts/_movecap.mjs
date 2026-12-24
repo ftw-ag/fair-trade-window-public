@@ -1,0 +1,17 @@
+import { readFileSync } from 'node:fs';
+import { SuiGrpcClient } from '@mysten/sui/grpc';
+import { Transaction } from '@mysten/sui/transactions';
+import { Ed25519Keypair, Ed25519PublicKey } from '@mysten/sui/keypairs/ed25519';
+import { MultiSigPublicKey } from '@mysten/sui/multisig';
+const CAP='0x0172d2da85b258fbcfd0ce33664d75b3ba39e2fcf79b0ff92620216f7a167186';
+const TO='0xa85d943f7940369f8bc6d8bf956e24a8eae88d682efd283c04ad2be7070f65d7';
+const w=JSON.parse(readFileSync(new URL('./.e2e-wallets.json',import.meta.url)));
+const maker=Ed25519Keypair.fromSecretKey(w.find(x=>x.role==='maker').secret);
+const taker=Ed25519Keypair.fromSecretKey(w.find(x=>x.role==='taker').secret);
+const cliRaw=Buffer.from('AK836xqTzz/KGFsLsvKD1ouf4T/7/+x5JRru4lcCUhoT','base64').subarray(1);
+const pk=MultiSigPublicKey.fromPublicKeys({threshold:2,publicKeys:[{publicKey:new Ed25519PublicKey(cliRaw),weight:1},{publicKey:maker.getPublicKey(),weight:1},{publicKey:taker.getPublicKey(),weight:1}]});
+const client=new SuiGrpcClient({network:'testnet',baseUrl:'https://fullnode.testnet.sui.io:443'});
+const tx=new Transaction(); tx.transferObjects([tx.object(CAP)], tx.pure.address(TO));
+const res=await client.signAndExecuteTransaction({transaction:tx,signer:pk.getSigner(maker,taker)});
+const full=await client.waitForTransaction({digest:res.Transaction.digest,include:{effects:true}});
+console.log(res.Transaction.digest, JSON.stringify(full.Transaction?.effects?.status));

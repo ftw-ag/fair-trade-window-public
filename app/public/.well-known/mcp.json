@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "ftw": {
+      "url": "https://ftw-agent-intents.onrender.com/mcp",
+      "transport": "streamable-http"
+    }
+  }
+}

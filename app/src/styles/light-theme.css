@@ -1,0 +1,1669 @@
+/* App-wide white/gold theme. Classic mode only.
+   The wallet/account menu is intentionally left dark. */
+/* Component-level white-theme rules migrated from the original dark skin.
+   Colour roles live in theme.css; component rules only consume them. */
+
+.app .nav {
+  background: var(--color-surface);
+  border-bottom-color: var(--color-border-subtle);
+  backdrop-filter: none;
+}
+.app .brand { color: var(--color-accent); }
+.app .hint { color: var(--color-text-muted); }
+.app .nav-tabs button { color: var(--color-text-muted); }
+.app .nav-tabs button:hover { color: var(--color-text); }
+.app .nav-tabs button.on {
+  color: var(--color-accent-strong);
+  background: var(--color-surface-muted);
+  border-color: var(--color-border);
+}
+.app .nav-tabs .nav-tab:not(.on):hover { background: var(--color-surface-muted); }
+.app .site-footer { background: var(--color-surface); border-top-color: var(--color-border-subtle); }
+.app .footer-brand { color: var(--color-text); }
+.app .footer-brand span { color: var(--color-accent); }
+
+/* Surfaces that carried the old dark gradients. */
+.app .lobby-card.otc-hero {
+  background: var(--color-surface) !important;
+  border-color: var(--color-border-subtle) !important;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.06) !important;
+}
+.app .otc-title, .app .otc-title .otc-gold {
+  color: var(--color-text) !important;
+  -webkit-text-fill-color: var(--color-text) !important;
+  background: none !important;
+}
+.app .otc-title .otc-gold {
+  color: var(--color-accent) !important;
+  -webkit-text-fill-color: var(--color-accent) !important;
+}
+.app .otc-title::after { display: none !important; }
+.app .eyebrow { color: var(--color-accent-strong); }
+
+/* Inputs and controls. */
+.app .input, .app textarea, .app select {
+  background: var(--color-surface) !important;
+  border-color: var(--color-border) !important;
+  color: var(--color-text) !important;
+}
+.app .input::placeholder, .app textarea::placeholder { color: var(--color-text-faint); }
+.app .btn {
+  background: linear-gradient(180deg, #3b2c1c, #2a1f14);
+  border-color: var(--color-accent);
+  color: #ffffff;
+}
+.app .btn:hover:not(:disabled) { border-color: var(--color-accent-soft); }
+.app .btn.primary {
+  background: linear-gradient(180deg, var(--color-accent-soft), var(--color-accent));
+  border-color: #f0d494;
+  color: #22170b;
+  font-weight: 800;
+}
+.app .btn.primary:hover:not(:disabled) { background: linear-gradient(180deg, #f0cf82, #c69648); color: #22170b; }
+.app .btn.secondary { background: transparent; color: var(--color-accent-strong); border-color: var(--color-accent); }
+.app .btn.ghost { background: transparent; color: var(--color-text-muted); border-color: transparent; }
+.app .btn.ghost:hover:not(:disabled) { color: var(--color-text); border-color: var(--color-border); }
+.app .btn:disabled { opacity: 0.5; }
+.app .balance-chip {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+.app .room-code, .app .mono { color: inherit; }
+.room-gate { background: var(--color-surface-muted); border-color: var(--color-border); color: var(--color-accent-strong); }
+
+/* Account trigger is the one solid ink pill in the white header. Use the
+   neutral action black — the old brown/gold gradient belongs to dark mode. */
+.app .account-trigger {
+  background: var(--color-account-trigger-bg);
+  border-color: var(--color-account-trigger-border);
+  color: var(--color-account-trigger-ink);
+}
+.app .account-trigger:hover, .app .account-trigger.open {
+  background: var(--color-account-trigger-bg-hover);
+  border-color: var(--color-account-trigger-bg-hover);
+  color: var(--color-account-trigger-ink);
+}
+.app .account-panel {
+  --gold: #e8c06a;
+  --gold-2: #b98a3d;
+  --gold-3: #c99a4c;
+  --text: #f4e6c8;
+  --muted: #b6a183;
+  --paper: #f4e6c8;
+  --line: #5b452c;
+  --line-soft: #3d2f20;
+  --bg: #15110c;
+  --panel: #241b12;
+  --panel-2: #2f2418;
+}
+.app .account-panel .balance-chip { background: #1c1c1c; border-color: #333; color: #d7c8a4; }
+
+/* Mobile shell. */
+@media (max-width: 700px) {
+  .app .mobile-tabbar {
+    background: var(--color-surface-glass);
+    border-top-color: var(--color-border-subtle);
+    backdrop-filter: blur(18px);
+  }
+  .app .mobile-tabbar button { color: var(--color-text-muted); }
+  .app .mobile-tabbar button.on { color: var(--color-accent-strong); }
+}
+
+/* Global overlays. */
+.app .consent-banner {
+  border-color: var(--color-border-subtle);
+  background: var(--color-surface-glass);
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.12);
+  backdrop-filter: none;
+}
+.app .consent-banner p { color: var(--color-text-muted); }
+.app .consent-link { color: var(--color-accent); }
+.app .copy-toast { background: var(--color-surface); border-color: var(--color-border-subtle); color: var(--color-text); box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+.app .skip-link { background: var(--color-surface); color: var(--color-text); }
+
+/* Landing uses the existing page layout, with the flat white card and all-dark
+   wallet buttons from the approved mockup. */
+.app.landing-shell .landing-card.otc-hero {
+  width: min(1040px, 100%) !important;
+  min-height: clamp(360px, 56vh, 540px);
+  padding: clamp(28px, 5vw, 54px) !important;
+  border: 1px solid var(--color-border-subtle) !important;
+  border-radius: 16px;
+  background: var(--color-surface) !important;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, 0.06) !important;
+}
+.app.landing-shell .otc-title { color: var(--color-text); }
+.app.landing-shell .otc-title .otc-gold { color: var(--color-accent) !important; -webkit-text-fill-color: var(--color-accent) !important; background: none !important; }
+.app.landing-shell .landing-auth-row .btn,
+.app.landing-shell .landing-auth-row .btn.primary,
+.app.landing-shell .landing-auth-row .wallet-connect,
+.app.landing-shell .landing-auth-row .enoki-button,
+.app.landing-shell .landing-auth-row .test-wallet-cta {
+  background: linear-gradient(180deg, #3b2c1c, #2a1f14) !important;
+  border-color: var(--color-accent) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  border-radius: 9px;
+}
+.app.landing-shell .landing-auth-row .btn:hover,
+.app.landing-shell .landing-auth-row .btn.primary:hover,
+.app.landing-shell .landing-auth-row .wallet-connect:hover,
+.app.landing-shell .landing-auth-row .enoki-button:hover,
+.app.landing-shell .landing-auth-row .test-wallet-cta:hover {
+  background: linear-gradient(180deg, #4a3824, #33261a) !important;
+  border-color: var(--color-accent-soft) !important;
+  color: #ffffff !important;
+}
+.app.landing-shell .landing-auth-row .google-g { color: var(--color-accent-soft) !important; -webkit-text-fill-color: var(--color-accent-soft) !important; }
+@media (max-width: 720px) {
+  .app.landing-shell .landing-card.otc-hero { min-height: 0; padding: 30px 18px 26px !important; border-radius: 12px; }
+}
+
+/* Classic room sidebar + offer slots. */
+.app .classic-layout > .trade-inventory {
+  background: var(--color-surface) !important;
+  border-color: var(--color-border-subtle) !important;
+  box-shadow: none !important;
+}
+.app .trade-window .slot.empty-add {
+  background: var(--color-surface) !important;
+  border-color: #d8c08c !important;
+}
+.app .trade-window .slot.empty-add::after,
+.app .trade-window .side .slot:not(.filled)::after { display: none !important; }
+.app .trade-window .side .slot:not(.filled) { background: var(--color-surface) !important; }
+.app .trade-inventory .inventory-head h2 { color: var(--color-text); }
+.app .trade-inventory .hint { color: var(--color-text-muted); }
+
+/* Studio / inventory heroes. */
+.app .studio-page .page-head,
+.app .studio-page .collection-head {
+  background: var(--color-surface) !important;
+  border-color: var(--color-border-subtle) !important;
+  box-shadow: none !important;
+}
+.app .studio-page .page-head::before,
+.app .studio-page .collection-head::before { display: none !important; }
+.app .studio-page .page-head h1,
+.app .studio-page .collection-head h1 { color: var(--color-text) !important; }
+.app .studio-page .page-head .hint,
+.app .studio-page .page-head .lede,
+.app .studio-page .collection-head .lede { color: var(--color-text-muted) !important; }
+
+/* Open-offers page. */
+.window-page {
+  background: var(--color-surface) !important;
+  color: var(--color-text) !important;
+}
+.window-page .window-nav,
+.window-page .window-footer { border-color: var(--color-border-subtle); color: var(--color-text-muted); }
+.window-page .window-brand { color: var(--color-text); }
+.window-page .window-brand span span { color: var(--color-accent); }
+.window-page .window-book { background: var(--color-surface); border-color: var(--color-border-subtle); }
+.window-page .window-labels { background: var(--color-surface-muted); color: var(--color-text-muted); border-color: var(--color-border-subtle); }
+.window-page .window-row { border-color: var(--color-border-subtle); }
+.window-page .window-row small { color: var(--color-text-muted); }
+.window-page .window-filters button,
+.window-page .window-offer-tabs button { border-color: var(--color-border); color: var(--color-text-muted); }
+.window-page .window-filters button.on,
+.window-page .window-offer-tabs button.on { border-color: var(--color-accent); color: var(--color-accent-strong); background: rgba(232, 192, 106, 0.12); }
+.window-page input,
+.window-page select,
+.window-page textarea {
+  background: var(--color-surface) !important;
+  border-color: var(--color-border) !important;
+  color: var(--color-text) !important;
+}
+.window-page .window-sign,
+.window-page .window-view,
+.window-page .window-info {
+  background: linear-gradient(180deg, var(--color-accent-soft), var(--color-accent)) !important;
+  border-color: #f0d494 !important;
+  color: #22170b !important;
+}
+.window-page .window-tools-menu,
+.window-page .window-match-sheet,
+.window-page .window-agent-sheet,
+.window-page .offer-share-modal {
+  background: var(--color-surface) !important;
+  border-color: var(--color-border-subtle) !important;
+  color: var(--color-text) !important;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.16) !important;
+}
+.window-page .window-claim-row { background: var(--color-surface-muted); border-color: var(--color-border-subtle); }
+.window-page .window-claim-row strong { color: var(--color-text); }
+.window-page .offer-card { background: var(--color-surface) !important; border-color: var(--color-border-subtle) !important; box-shadow: none !important; }
+.window-page .offer-card-image,
+.window-page .offer-share-image { background: var(--color-surface-muted) !important; border-color: var(--color-border-subtle) !important; }
+.window-page .offer-share-card {
+  background: var(--color-surface) !important;
+  border-color: #d9c08a !important;
+  color: var(--color-text) !important;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08) !important;
+}
+.window-page .offer-share-card::before { border-color: var(--color-border-subtle); }
+.window-page .offer-share-glow { opacity: 0.35; }
+.window-page .offer-share-brand { color: var(--color-accent-strong) !important; }
+.window-page .offer-share-brand span { color: var(--color-text) !important; }
+.window-page .offer-share-label { color: var(--color-text-muted) !important; border-color: var(--color-border-subtle) !important; background: var(--color-surface-muted) !important; }
+.window-page .offer-share-kicker { color: var(--color-text-muted) !important; }
+.window-page .offer-share-terms h2 { color: var(--color-text) !important; }
+.window-page .offer-share-terms h3 { color: var(--color-accent) !important; }
+.window-page .offer-share-foot { color: var(--color-accent) !important; border-color: var(--color-border-subtle) !important; }
+.window-page .offer-share-link { color: var(--color-text-muted) !important; }
+.window-page .offer-share-placeholder { background: var(--color-surface-muted) !important; }
+.window-page .window-agent-endpoint { border-color: var(--color-border-subtle); }
+.window-page .window-agent-code { background: var(--color-surface-muted); border-color: var(--color-border-subtle); color: var(--color-text); }
+
+/* Public pages are white too. */
+main { background-color: var(--color-surface) !important; color: var(--color-text); }
+.window-page { background: var(--color-surface) !important; color: var(--color-text) !important; }
+.window-page .window-sign { background: linear-gradient(180deg, #3b2c1c, #2a1f14) !important; border-color: var(--color-accent) !important; color: #ffffff !important; }
+.window-page .window-sign:hover { border-color: var(--color-accent-soft) !important; }
+.window-page .window-view, .window-page .window-info { background: transparent !important; border-color: var(--color-border) !important; color: var(--color-accent-strong) !important; }
+.window-page .window-filters button.on { background: var(--color-surface-muted) !important; }
+.window-page .window-tools-menu { background: var(--color-surface) !important; border-color: var(--color-border-subtle) !important; }
+.window-page .window-tools-menu button { color: var(--color-text); }
+.window-page .window-tools-menu button:hover { background: var(--color-surface-muted); color: var(--color-accent-strong); }
+.window-page .window-overlay { background: rgba(17, 24, 32, 0.35); }
+.window-page .window-close { background: var(--color-surface); border-color: var(--color-border-subtle); color: var(--color-text); }
+
+.docs-page { background: var(--color-surface) !important; color: var(--color-text) !important; }
+.docs-header { background: var(--color-surface-glass) !important; border-color: var(--color-border-subtle) !important; }
+.docs-brand { color: var(--color-accent) !important; }
+.docs-brand span, .docs-brand small { color: var(--color-text) !important; }
+.docs-tabs a { color: var(--color-text-muted); }
+.docs-tabs a:hover, .docs-tabs a.on { color: var(--color-text); border-color: var(--color-accent); }
+.docs-nav h2 { color: var(--color-text) !important; }
+.docs-nav a { color: var(--color-text-muted); }
+.docs-nav a:hover { color: var(--color-accent-strong); }
+.docs-body > h1 { color: var(--color-text) !important; }
+.docs-lede { color: var(--color-text-secondary) !important; }
+.docs-callout { color: var(--color-text-secondary) !important; background: var(--color-surface-muted) !important; border-color: var(--color-accent) !important; }
+.docs-body p, .docs-body li { color: var(--color-text-secondary) !important; }
+.docs-body h2, .docs-body h3 { color: var(--color-text) !important; border-color: var(--color-border-subtle) !important; }
+.docs-body a, .docs-nav-foot a { color: var(--color-accent-strong); }
+.docs-note { color: var(--color-text-secondary) !important; border-color: #d9c08a !important; }
+.docs-grid { background: var(--color-border-subtle) !important; border-color: var(--color-border-subtle) !important; }
+.docs-grid > div { background: var(--color-surface) !important; }
+.docs-code { background: var(--color-surface-muted) !important; border-color: var(--color-border-subtle) !important; color: var(--color-text) !important; }
+
+.legal-page { background: var(--color-surface) !important; color: var(--color-text) !important; }
+.legal-head { border-color: var(--color-border-subtle) !important; }
+.legal-brand { color: var(--color-accent) !important; }
+.legal-brand span { color: var(--color-text) !important; }
+.legal-back, .legal-meta { color: var(--color-text-muted) !important; }
+.legal-body h1, .legal-body h2 { color: var(--color-text) !important; }
+.legal-body p, .legal-body li { color: var(--color-text-secondary) !important; }
+.legal-lede { color: var(--color-text) !important; border-color: var(--color-accent) !important; }
+.legal-foot { color: var(--color-text-muted) !important; border-color: var(--color-border-subtle) !important; }
+.legal-foot a { color: var(--color-text-muted) !important; }
+.legal-body a { color: var(--color-accent-strong); }
+
+.agent-connect-page { background: var(--color-surface) !important; color: var(--color-text) !important; }
+.agent-connect-nav, .agent-connect-foot { border-color: var(--color-border-subtle) !important; }
+.agent-connect-brand { color: var(--color-text) !important; }
+.agent-connect-brand span span { color: var(--color-accent) !important; }
+.agent-connect-code { background: var(--color-surface-muted) !important; border-color: var(--color-border-subtle) !important; color: var(--color-text) !important; }
+.agent-connect-note code { color: var(--color-text); }
+.agent-connect-card h1 em { color: var(--color-accent) !important; }
+
+.passport-page { background: var(--color-surface) !important; color: var(--color-text) !important; }
+.passport-grid > div, .passport-auth { background: var(--color-surface) !important; border-color: var(--color-border-subtle) !important; }
+.passport-section > p, .passport-boundary p { color: var(--color-text-secondary) !important; }
+.passport-auth { background: var(--color-surface-muted) !important; }
+.passport-boundary { background: var(--color-surface-muted) !important; border-color: var(--color-accent) !important; }
+
+.authority-page { background: var(--color-surface) !important; color: var(--color-text) !important; }
+.authority-panel, .authority-summary, .authority-row, .authority-connected { background: var(--color-surface) !important; border-color: var(--color-border-subtle) !important; }
+.authority-panel h2, .authority-head h1, .authority-row strong, .authority-summary strong { color: var(--color-text) !important; }
+.authority-muted, .authority-panel ol, .authority-summary span, .authority-row small, .authority-row em { color: var(--color-text-muted) !important; }
+
+/* Keep the wallet/account menu black. */
+.account-panel { color: #f4e6c8; }
+.account-panel .account-balance-head { color: #f4e6c8; }
+.account-panel .account-balance-head span { color: #f4e6c8; }
+
+/* Trade-history modal is a normal page surface; the account dropdown itself
+   remains the one intentionally black surface. */
+.history-sheet { background: var(--color-surface) !important; color: var(--color-text) !important; border-color: var(--color-border-subtle) !important; box-shadow: 0 30px 90px rgba(0, 0, 0, 0.16) !important; }
+.history-head { border-color: var(--color-border-subtle) !important; }
+.history-head h2 { color: var(--color-text); }
+.history-row { background: var(--color-surface-muted) !important; border-color: var(--color-border-subtle) !important; }
+.history-sheet .hint { color: var(--color-text-muted) !important; }
+
+/* Market desk. */
+.market-page { background: var(--color-surface) !important; color: var(--color-text) !important; }
+.market-page .market-col,
+.market-page .flywheel-strip,
+.market-page .tape-strip,
+.market-page .listing,
+.market-page .cart-bar {
+  background: var(--color-surface) !important;
+  border-color: var(--color-border-subtle) !important;
+  color: var(--color-text) !important;
+}
+.market-page .listing-img { background: var(--color-surface-muted) !important; }
+.market-page .tape-row { border-color: var(--color-border-subtle) !important; }
+
+/* Message bubbles on the new light canvas. */
+.app .room-message p,
+.app .msg-message p,
+.app .live-message p {
+  background: var(--color-surface-muted) !important;
+  border-color: var(--color-border-subtle) !important;
+  color: var(--color-text) !important;
+}
+.app .room-message.mine p,
+.app .msg-message.mine p { background: #fff4df !important; border-color: #e8d4ad !important; }
+
+/* Wallet buttons keep the dark-brown/gold treatment across the app. */
+.app .wallet-connect,
+.app .wallet-slush,
+.app .wallet-sui,
+.app .wallet-generic,
+.app .test-wallet-cta,
+.app .enoki-button {
+  background: linear-gradient(180deg, #3b2c1c, #2a1f14) !important;
+  border-color: var(--color-accent) !important;
+  color: #ffffff !important;
+}
+.app .wallet-connect:hover,
+.app .wallet-slush:hover,
+.app .wallet-sui:hover,
+.app .test-wallet-cta:hover,
+.app .enoki-button:hover {
+  border-color: var(--color-accent-soft) !important;
+  color: #ffffff !important;
+}
+.app .google-g, .window-page .google-g {
+  color: var(--color-accent-soft) !important;
+  -webkit-text-fill-color: var(--color-accent-soft) !important;
+}
+
+/* Local pairing shell is white; the in-session Local Swap paper screen keeps
+   its own cream treatment. */
+.local-page { background: var(--color-surface) !important; color: var(--color-text) !important; }
+.local-card { background: var(--color-surface) !important; border-color: var(--color-border-subtle) !important; }
+.local-card h2 { color: var(--color-text) !important; }
+.local-card p { color: var(--color-text-muted) !important; }
+
+/* Collection demo cards. */
+.beast-demo, .demo-faucet-panel { background: var(--color-surface-muted) !important; border-color: var(--color-border-subtle) !important; }
+.beast-owned-card { background: var(--color-surface) !important; border-color: var(--color-border-subtle) !important; }
+.beast-owned-art { background: var(--color-surface-muted) !important; }
+.beast-owned-art span { background: var(--color-surface) !important; border-color: var(--color-border-subtle) !important; }
+.beast-sub, .beast-hint, .beast-counter span, .beast-counter small, .beast-owned-meta span { color: var(--color-text-muted) !important; }
+
+/* Wallet buttons everywhere use the same dark-brown/gold treatment. */
+.wallet-connect,
+.wallet-slush,
+.wallet-sui,
+.wallet-generic,
+.test-wallet-cta,
+.enoki-button {
+  background: linear-gradient(180deg, #3b2c1c, #2a1f14) !important;
+  border-color: var(--color-accent) !important;
+  color: #ffffff !important;
+}
+.wallet-connect:hover,
+.wallet-slush:hover,
+.wallet-sui:hover,
+.test-wallet-cta:hover,
+.enoki-button:hover {
+  border-color: var(--color-accent-soft) !important;
+  color: #ffffff !important;
+}
+.google-g { color: var(--color-accent-soft) !important; -webkit-text-fill-color: var(--color-accent-soft) !important; }
+
+/* Authority control is a light internal surface now. */
+.authority-head a, .authority-head h1, .authority-summary strong { color: var(--color-text) !important; }
+.authority-connect strong, .authority-panel h2, .authority-row strong, .authority-panel li strong { color: var(--color-text) !important; }
+.authority-head a { color: var(--color-accent-strong) !important; }
+.authority-warning, .authority-callout, .authority-panel ol, .authority-panel li, .authority-muted,
+.authority-connect span, .authority-connected, .authority-note, .authority-error, .authority-foot,
+.authority-row em, .authority-row small, .authority-summary span { color: var(--color-text-muted) !important; }
+.authority-warning, .authority-callout, .authority-connect, .authority-connected { background: var(--color-surface-muted) !important; border-color: var(--color-border-subtle) !important; }
+.authority-foot a { color: var(--color-accent-strong) !important; }
+
+.market-page .tape, .market-page .tape-row { background: var(--color-surface) !important; border-color: var(--color-border-subtle) !important; color: var(--color-text) !important; }
+.item-page .item-art { background: var(--color-surface-muted) !important; }
+
+/* Studio mint/grading/slab surfaces. */
+.studio-page .ftw-mint,
+.studio-page .ftw-brand,
+.studio-page .ftw-preview {
+  background: var(--color-surface) !important;
+  border-color: var(--color-border-subtle) !important;
+  color: var(--color-text) !important;
+  box-shadow: none !important;
+}
+.studio-page .ftw-mint-head h2,
+.studio-page .ftw-brand strong,
+.studio-page .ftw-brand span { color: var(--color-text) !important; }
+.studio-page .ftw-brand.active,
+.studio-page .ftw-brand:hover { background: var(--color-surface-muted) !important; border-color: #d9c08a !important; }
+.studio-page .mint-card { background: var(--color-surface) !important; border-color: var(--color-border-subtle) !important; box-shadow: none !important; }
+.studio-page .mint-card strong { color: var(--color-text) !important; }
+
+/* ============================================================
+   Typography pass: black, heavier page lettering.
+   The black account menu and dark product art keep their own colours.
+   ============================================================ */
+#root :where(
+  p, span, small, strong, em, b, i, h1, h2, h3, h4, h5, h6,
+  li, dt, dd, th, td, label, legend, summary, blockquote, figcaption,
+  a, button, input, select, textarea, option, time, code
+):not(.account-panel *, .slab-card *, .trade-snapshot-card *, .account-trigger, .account-trigger *, .window-page .window-sign, .window-page .window-sign *) {
+  color: var(--color-text-fill) !important;
+  font-weight: 700 !important;
+}
+#root :where(h1, h2, h3, h4, h5, h6):not(.account-panel *, .slab-card *, .trade-snapshot-card *, .account-trigger, .account-trigger *, .window-page .window-sign, .window-page .window-sign *) {
+  font-weight: 800 !important;
+}
+#root :where(strong, b):not(.account-panel *, .slab-card *, .trade-snapshot-card *, .account-trigger, .account-trigger *, .window-page .window-sign, .window-page .window-sign *) {
+  font-weight: 800 !important;
+}
+#root :where(input, textarea, select)::placeholder {
+  color: var(--color-text-muted) !important;
+  opacity: 1;
+  font-weight: 700;
+}
+#root :where(input, textarea, select) {
+  font-weight: 700 !important;
+}
+
+/* White text only where the button itself is dark. */
+#root .btn:not(.ghost):not(.secondary):not(.primary),
+#root .landing-auth-row .btn,
+#root .wallet-connect,
+#root .wallet-slush,
+#root .wallet-sui,
+#root .wallet-generic,
+#root .test-wallet-cta,
+#root .enoki-button,
+#root .window-sign,
+#root .account-trigger {
+  color: #ffffff !important;
+}
+#root .btn.primary { color: #000000 !important; }
+
+/* Keep product artwork readable while page lettering is black. */
+#root .studio-page .ftw-preview-art { background: var(--color-surface-muted) !important; color: var(--color-text) !important; }
+#root .offer-share-tabs { background: var(--color-surface) !important; border-color: var(--color-border-subtle) !important; }
+#root .offer-share-tabs button { color: var(--color-text) !important; }
+#root .offer-share-tabs button.on { background: var(--color-accent-soft) !important; color: #000000 !important; }
+
+/* Keep text fill black as well as color, except on dark buttons and the
+   black account menu / slab artwork. */
+#root :where(
+  p, span, small, strong, em, b, i, h1, h2, h3, h4, h5, h6,
+  li, dt, dd, th, td, label, legend, summary, blockquote, figcaption,
+  a, button, input, select, textarea, option, time, code
+):not(.account-panel *, .slab-card *, .trade-snapshot-card *, .account-trigger, .account-trigger *, .window-page .window-sign, .window-page .window-sign *) {
+  -webkit-text-fill-color: var(--color-text-fill) !important;
+}
+#root .btn:not(.ghost):not(.secondary):not(.primary),
+#root .wallet-connect,
+#root .wallet-slush,
+#root .wallet-sui,
+#root .wallet-generic,
+#root .test-wallet-cta,
+#root .enoki-button,
+#root .window-sign,
+#root .account-trigger {
+  -webkit-text-fill-color: #ffffff !important;
+}
+#root .btn.primary { -webkit-text-fill-color: #000000 !important; }
+#root .account-trigger { -webkit-text-fill-color: var(--color-account-trigger-ink) !important; }
+#root .landing-auth-row .btn {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* The black account menu and slab artwork stay in their own palette, but get
+   the same heavier lettering. */
+.account-panel :where(p, span, small, strong, em, b, i, button, a, label) {
+  font-weight: 700 !important;
+}
+.studio-page .slab-card :where(p, span, small, strong, em, b, i, button, a, label) {
+  font-weight: 700 !important;
+}
+
+/* ============================================================
+   Trade page surface scale.
+   White objects sit on a barely-there green off-white canvas.
+   ============================================================ */
+.app .trade-window {
+  background: var(--color-surface-muted) !important;
+  border-color: var(--color-border) !important;
+}
+.app .trade-window .side {
+  background: var(--color-surface) !important;
+  border-color: var(--color-border-subtle) !important;
+}
+.app .trade-window .participant {
+  background: var(--color-surface) !important;
+  border-color: var(--color-border-subtle) !important;
+}
+.app .trade-window .participant.you {
+  background: var(--color-surface-muted) !important;
+  border-color: var(--color-accent) !important;
+}
+.app .trade-window .slot {
+  background: var(--color-surface) !important;
+  border-color: var(--color-border-subtle) !important;
+}
+.app .trade-window .slot.empty-add {
+  background: var(--color-surface-muted) !important;
+  border-color: #c7a45c !important;
+}
+.app .trade-window .slot.filled,
+.app .trade-window .slot.picked {
+  border-color: var(--color-accent) !important;
+}
+.app .trade-window .slot.bundle {
+  border-color: #a855f7 !important;
+}
+.app .tracker {
+  background: var(--color-surface-muted) !important;
+  border-color: var(--color-border) !important;
+}
+.app .classic-layout > .trade-inventory {
+  background: var(--color-surface-muted) !important;
+  border-color: var(--color-border) !important;
+}
+.app .trade-window .actions {
+  background: var(--color-surface-muted) !important;
+}
+
+/* Portals outside #root: mobile tab bar and trade-history sheet. The tab bar
+   must set both color and text-fill here; its `button`/`.on` distinction was
+   lost when the contrast sweep set every label black. */
+.mobile-tabbar {
+  background: var(--color-surface-glass) !important;
+  border-top-color: var(--color-border) !important;
+  backdrop-filter: blur(18px);
+}
+.mobile-tabbar button {
+  color: var(--color-text-muted) !important;
+  -webkit-text-fill-color: var(--color-text-muted) !important;
+  font-weight: 700 !important;
+}
+.mobile-tabbar button.on {
+  color: var(--color-accent-deep) !important;
+  -webkit-text-fill-color: var(--color-accent-deep) !important;
+  font-weight: 800 !important;
+}
+.history-sheet :where(p, span, small, strong, em, b, i, h1, h2, h3, h4, h5, h6, a, button, code) {
+  color: var(--color-text-fill) !important;
+  font-weight: 700 !important;
+  -webkit-text-fill-color: var(--color-text-fill) !important;
+}
+.history-sheet h2 { font-weight: 800 !important; }
+.modal-close {
+  background: var(--color-surface) !important;
+  border-color: var(--color-border) !important;
+  color: var(--color-text-fill) !important;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12) !important;
+  -webkit-text-fill-color: var(--color-text-fill) !important;
+}
+.modal-close:hover, .modal-close:focus-visible {
+  background: var(--color-accent-soft) !important;
+  border-color: var(--color-accent) !important;
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+}
+
+/* Dark buttons: every child lettering/icon is white, not just the root. */
+#root .account-trigger,
+#root .account-trigger *,
+#root .btn:not(.ghost):not(.secondary):not(.primary),
+#root .btn:not(.ghost):not(.secondary):not(.primary) *,
+#root .wallet-connect,
+#root .wallet-connect *,
+#root .wallet-slush,
+#root .wallet-slush *,
+#root .wallet-sui,
+#root .wallet-sui *,
+#root .wallet-generic,
+#root .wallet-generic *,
+#root .test-wallet-cta,
+#root .test-wallet-cta *,
+#root .enoki-button,
+#root .enoki-button *,
+#root .window-sign,
+#root .window-sign *,
+#root .landing-auth-row .btn,
+#root .landing-auth-row .btn * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Higher-specificity white text for dark button descendants. */
+#root .account-trigger .mono,
+#root .account-trigger .account-chevron,
+#root .app.landing-shell .landing-auth-row .btn *,
+#root .app .wallet-connect *,
+#root .app .wallet-slush *,
+#root .app .wallet-sui *,
+#root .app .wallet-generic *,
+#root .app .test-wallet-cta *,
+#root .app .enoki-button *,
+#root .app .window-sign *,
+#root .window-page .window-sign *,
+#root .window-page .enoki-button *,
+#root .authority-page .wallet-connect *,
+#root .authority-page .enoki-button * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* ============================================================
+   Same surface scale for inventory, studio and market sections.
+   White page → faint green section cards → white fields/objects.
+   ============================================================ */
+.app .studio-page .page-head,
+.app .studio-page .collection-head,
+.app .studio-page .panel,
+.app .studio-page .record-strip,
+.app .studio-page .inventory,
+.app .studio-page .generic-mint,
+.app .studio-page .meme-mint,
+.app .studio-page .ftw-mint,
+.app .market-page .collection-head,
+.app .market-page .market-col,
+.app .market-page .tape,
+.app .market-page .flywheel-strip,
+.app .market-page .tape-strip {
+  background: var(--color-surface-muted) !important;
+  border-color: var(--color-border) !important;
+}
+.app .studio-page .section-head {
+  border-bottom-color: var(--color-border) !important;
+}
+.app .studio-page .mint-card,
+.app .studio-page .ftw-brand,
+.app .studio-page .ftw-preview,
+.app .market-page .listing,
+.app .market-page .tape-row,
+.app .studio-page .slot {
+  background: var(--color-surface) !important;
+  border-color: var(--color-border-subtle) !important;
+}
+.app .studio-page .ftw-brand.active,
+.app .studio-page .ftw-brand:hover {
+  background: var(--color-surface-muted) !important;
+  border-color: #c7a45c !important;
+}
+.app .studio-page .generic-mint .input,
+.app .studio-page .meme-mint .input,
+.app .studio-page .ftw-mint .input,
+.app .studio-page .collection-head .input,
+.app .studio-page .inventory .input {
+  background: var(--color-surface) !important;
+}
+
+/* Mobile inventory sheet is a black surface: its chrome and token headings
+   must be white; the white item/token cards inside stay black. */
+#root .mobile-item-sheet:not(.local-inventory) :where(
+  p, span, small, strong, em, b, i, h1, h2, h3, h4, h5, h6, a, button, label, summary, code
+):not(.slot *):not(.trade-token-card *):not(.listing *) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+#root .mobile-item-sheet:not(.local-inventory) header { background: #0d131a !important; }
+#root .mobile-item-sheet:not(.local-inventory) .inventory-head h2 { color: #ffffff !important; }
+#root .mobile-item-sheet:not(.local-inventory) .mobile-inventory-brand { color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+#root .mobile-item-sheet:not(.local-inventory) .mobile-inventory-brand span { color: #efcd86 !important; -webkit-text-fill-color: #efcd86 !important; }
+#root .mobile-item-sheet:not(.local-inventory) .open-market-toggle,
+#root .mobile-item-sheet:not(.local-inventory) .btn.ghost { color: #ffffff !important; border-color: #4a5a66 !important; }
+/* The Dec 20 surface cleanup removed the broad card-white rule. These
+   sheet-local picker cards are outside .trade-window, so without this they
+   fall back to the dark foundation surface while their labels stay black. */
+#root .mobile-item-sheet:not(.local-inventory) .inventory-grid .slot:not(.bundle),
+#root .mobile-item-sheet:not(.local-inventory) .trade-token-card {
+  background: var(--color-surface) !important;
+  border-color: var(--color-border-subtle) !important;
+  color: var(--color-text) !important;
+  box-shadow: none !important;
+}
+
+/* Local pairing screen: white inputs and dark buttons with white labels. */
+#root .local-page .input {
+  background: var(--color-surface) !important;
+  border-color: var(--color-border) !important;
+  color: var(--color-text-fill) !important;
+}
+#root .local-page .input::placeholder { color: var(--color-text-muted) !important; opacity: 1 !important; }
+#root .local-page .btn:not(.primary) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+#root .local-page .btn.primary { color: #000000 !important; -webkit-text-fill-color: #000000 !important; }
+
+/* Magnifier on item slots: dark gold-bordered control with a white icon. */
+#root .slot-expand:not(.account-panel *),
+#root .slot-expand:not(.account-panel *) svg {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+#root .slot-expand:hover:not(.account-panel *),
+#root .slot-expand:hover:not(.account-panel *) svg {
+  color: #241b12 !important;
+  -webkit-text-fill-color: #241b12 !important;
+}
+
+/* Desktop inventory/collection tiles: use the full square. Artwork fills the
+   tile and the labels anchor at the bottom; mobile sheet tiles stay compact. */
+@media (min-width: 621px) {
+  .studio-page .inventory-grid .slot {
+    aspect-ratio: 1 / 1;
+    height: auto;
+    min-height: 0;
+    justify-content: flex-start;
+    padding: 0 0 8px;
+    gap: 3px;
+  }
+  .studio-page .inventory-grid .slot-img {
+    flex: 1 1 0;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    object-fit: cover;
+    border-radius: 8px 8px 0 0;
+  }
+  .studio-page .inventory-grid .slot-name,
+  .studio-page .inventory-grid .slot-sub,
+  .studio-page .inventory-grid .slot-type {
+    flex: 0 0 auto;
+    width: 100%;
+    padding: 0 7px;
+  }
+  .studio-page .inventory-grid .slot-name { margin-top: auto; }
+  .studio-page .inventory-grid .slot.bundle .slot-img { height: auto; }
+}
+
+/* Desktop NFT tiles: full-bleed artwork, labels overlaid at the bottom. */
+@media (min-width: 621px) {
+  .studio-page .inventory-grid .slot:not(.slab-slot) {
+    aspect-ratio: 1 / 1;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    gap: 0;
+    justify-content: flex-end;
+    align-items: stretch;
+  }
+  .studio-page .inventory-grid .slot:not(.slab-slot) .slot-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    flex: none;
+    min-height: 0;
+    object-fit: cover;
+    border-radius: 0;
+  }
+  .studio-page .inventory-grid .slot:not(.slab-slot) .slot-name,
+  .studio-page .inventory-grid .slot:not(.slab-slot) .slot-sub,
+  .studio-page .inventory-grid .slot:not(.slab-slot) .slot-type {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 auto;
+    width: 100%;
+    margin: 0;
+    padding: 4px 7px;
+    background: var(--color-surface-glass);
+  }
+  .studio-page .inventory-grid .slot:not(.slab-slot) .slot-name {
+    margin-top: auto;
+    padding-top: 6px;
+    line-height: 1.1;
+  }
+  .studio-page .inventory-grid .slot:not(.slab-slot) .slot-sub,
+  .studio-page .inventory-grid .slot:not(.slab-slot) .slot-type {
+    padding-bottom: 7px;
+    font-size: 9px;
+    line-height: 1.2;
+  }
+}
+
+/* Trade-window inventory picker: same full-square NFT tile treatment as the
+   collection page. Offer-side slots are intentionally separate. */
+@media (min-width: 621px) {
+  .trade-inventory .inventory-grid .slot:not(.slab-slot) {
+    aspect-ratio: 1 / 1;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    gap: 0;
+    justify-content: flex-end;
+    align-items: stretch;
+  }
+  .trade-inventory .inventory-grid .slot:not(.slab-slot) .slot-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    flex: none;
+    min-height: 0;
+    object-fit: cover;
+    border-radius: 0;
+  }
+  .trade-inventory .inventory-grid .slot:not(.slab-slot) .slot-name,
+  .trade-inventory .inventory-grid .slot:not(.slab-slot) .slot-sub,
+  .trade-inventory .inventory-grid .slot:not(.slab-slot) .slot-type {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 auto;
+    width: 100%;
+    margin: 0;
+    padding: 4px 7px;
+    background: var(--color-surface-glass);
+  }
+  .trade-inventory .inventory-grid .slot:not(.slab-slot) .slot-name {
+    margin-top: auto;
+    padding-top: 6px;
+    line-height: 1.1;
+  }
+  .trade-inventory .inventory-grid .slot:not(.slab-slot) .slot-sub,
+  .trade-inventory .inventory-grid .slot:not(.slab-slot) .slot-type {
+    padding-bottom: 7px;
+    font-size: 9px;
+    line-height: 1.2;
+  }
+}
+
+/* Publish / open / accept actions on the light Book page: white lettering on
+   the dark-brown action buttons. */
+#root .window-page .window-sign,
+#root .window-page .window-sign * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Recovery dialog. It portals to <body> (outside .app), so the app-scoped
+   light rules never reached it and the old dark-surface colours carried over. */
+.recover-backdrop {
+  background: rgba(17, 24, 32, 0.35);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.recover-panel {
+  background: var(--color-surface);
+  border-color: var(--color-border-subtle);
+  color: var(--color-text);
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.16);
+}
+.recover-head h2 { color: var(--color-text); }
+.recover-head .eyebrow { color: var(--color-accent-deep); }
+.recover-panel .hint { color: var(--color-text-muted); }
+.recover-form .input {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+.recover-form .input::placeholder { color: var(--color-text-muted); }
+.recover-form .btn.secondary {
+  background: transparent;
+  border-color: var(--color-accent);
+  color: var(--color-accent-deep);
+}
+.recover-form .btn.secondary:hover:not(:disabled) {
+  background: #f7f3ea;
+  border-color: var(--color-accent-deep);
+  color: var(--color-text);
+}
+.recover-form .btn.ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-text-muted);
+}
+.recover-form .btn.ghost:hover:not(:disabled) {
+  background: #f7f3ea;
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+.recover-row { color: var(--color-text-muted); }
+.recover-row strong { color: var(--color-accent-deep); }
+.recover-mine-row {
+  background: var(--color-surface);
+  border-color: var(--color-border-subtle);
+  color: var(--color-text);
+}
+.recover-mine-row:hover {
+  background: #f7f3ea;
+  border-color: var(--color-accent);
+  color: var(--color-text);
+}
+
+@media (max-width: 700px) {
+  .recover-head {
+    background: var(--color-surface);
+    border-bottom-color: var(--color-border-subtle);
+  }
+  .recover-panel::before { background: var(--color-border); }
+  .recover-collapse {
+    background: var(--color-surface);
+    border-top-color: var(--color-border-subtle);
+    color: var(--color-accent-deep);
+  }
+}
+
+/* Leave is always reachable from a live room: the sidebar version drops
+   below the fold once the classic layout stacks at <=1000px. */
+.room-topbar-leave-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.app .btn.secondary.room-topbar-leave {
+  min-height: 32px;
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-accent-deep);
+  border-color: transparent;
+  background: transparent;
+}
+.app .btn.secondary.room-topbar-leave:hover:not(:disabled) {
+  background: #f7f3ea;
+  border-color: transparent;
+  color: var(--color-text);
+}
+.app .btn.secondary.room-topbar-leave:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  background: #f7f3ea;
+  color: var(--color-text);
+}
+
+/* Room tools live in the room header at every desktop width. They used to
+   be tucked into the inventory rail, where they fell below the fold once the
+   layout stacked — easy to forget they were there at all. */
+.room-topbar-tools { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; margin-right: auto; }
+.room-topbar-tools .btn { min-height: 32px; padding: 5px 8px; font-size: 11px; }
+.app .room-topbar-code {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-height: 32px;
+  padding: 5px 9px;
+  border: 1px solid var(--color-border);
+  border-radius: 5px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+.app .room-topbar-code span {
+  color: var(--color-text-muted);
+  font: 700 8px/1 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.app .room-topbar-code strong { font-size: 13px; letter-spacing: 0.06em; }
+.app .room-topbar-code:hover { border-color: var(--color-accent); background: #f7f3ea; }
+.room-topbar-tools .room-topbar-sound { display: inline-grid; place-items: center; width: 32px; padding: 4px; }
+.room-topbar-tools .room-topbar-sound svg { width: 16px; height: 16px; }
+
+/* Desktop now has the canonical tools at the top of the room; the copy inside
+   the inventory rail was a duplicate (mobile's sheet still uses it). */
+.classic-layout > .trade-inventory .inventory-room-actions { display: none; }
+
+
+/* Local-mode surfaces keep their own classical paper palette (the global
+   black-ink typography pass had turned their light-on-dark text black).
+   The local inventory's sticky header is still the dark sheet header, so
+   its lettering and Close/Done outline go white. */
+#root .mobile-item-sheet.local-inventory > header:first-child :where(
+  p, span, small, strong, em, b, i, h1, h2, h3, h4, h5, h6, button
+) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+#root .mobile-item-sheet.local-inventory > header:first-child .btn {
+  border-color: #f2ead9 !important;
+}
+
+/* The LOCAL SWAP badge is an ink block with cream lettering by design; the
+   light-theme black-ink pass had turned its text black. */
+#root .local-swap-screen .local-swap-top .local-swap-mode {
+  color: #f2ead9 !important;
+  -webkit-text-fill-color: #f2ead9 !important;
+}
+
+/* Participant addresses: short at rest, full address + copy on open. */
+.address-chip { position: relative; display: inline-flex; align-items: center; max-width: 100%; }
+.address-chip-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  font-family: var(--font-mono);
+  font-size: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--color-border);
+  text-underline-offset: 2px;
+}
+#root .address-chip .address-chip-toggle { color: var(--color-text) !important; -webkit-text-fill-color: currentColor !important; }
+#root .address-chip .address-chip-toggle:hover,
+#root .address-chip .address-chip-toggle[aria-expanded='true'] { color: var(--color-accent-deep) !important; text-decoration-color: currentColor; }
+.address-chip-icon { flex: 0 0 auto; width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0.6; }
+.address-chip-pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 80;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 32px));
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  box-shadow: 0 12px 30px rgba(17, 24, 32, 0.14);
+  text-align: left;
+}
+.address-chip-full { flex: 1 1 100%; font-size: 11px; line-height: 1.5; overflow-wrap: anywhere; user-select: text; }
+.address-chip-copy {
+  margin-left: auto;
+  padding: 5px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-text);
+  font: 700 11px/1 var(--font-sans);
+  cursor: pointer;
+}
+#root .address-chip .address-chip-copy { color: var(--color-action-inverse-ink) !important; -webkit-text-fill-color: var(--color-action-inverse-ink) !important; }
+
+.mobile-room-peer { display: none; }
+@media (max-width: 600px) {
+  .mobile-room-peer { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 2px 10px; }
+  #root .mobile-room-peer .participant-role { color: var(--color-text-muted) !important; }
+}
+
+/* The image zoom hint sits on a dark scrim over the preview. The global
+   black-ink rule must not turn its label black. */
+#root .preview-image-button .preview-zoom-hint {
+  color: var(--color-accent-edge) !important;
+  -webkit-text-fill-color: var(--color-accent-edge) !important;
+  background: rgba(20, 15, 10, 0.88) !important;
+  border-color: rgba(240, 212, 148, 0.5) !important;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+}
+
+/* Offer panel headings can include a short participant address. Allow them
+   to wrap instead of pushing the title past the panel edge. */
+#root .side h3 { overflow-wrap: anywhere; }
+
+/* Before-you-sign summary: the grid cells used a dark translucent fill with
+   light-theme ink. Match the quiet white cards used elsewhere. */
+.app .trade-terms-grid { background: var(--color-border-subtle) !important; border-color: var(--color-border-subtle) !important; }
+.app .trade-terms-grid > div { background: var(--color-surface) !important; }
+
+/* Single-item offer photos: labels sit on a dark gradient over the image.
+   The global dark-ink pass made them black; keep the original light ink. */
+@media (min-width: 601px) {
+  #root .trade-window .side .grid.items-1 .slot-name {
+    color: #f5efe2 !important;
+    -webkit-text-fill-color: #f5efe2 !important;
+  }
+  #root .trade-window .side .grid.items-1 .slot-type {
+    color: #c9bda9 !important;
+    -webkit-text-fill-color: #c9bda9 !important;
+  }
+}
+
+/* The potential-trade snapshot now shares the white/gold surface language.
+   It remains a downloadable image, so its ink is explicit rather than
+   inherited from the page. */
+#root .trade-snapshot-card {
+  aspect-ratio: auto;
+  background: var(--color-surface) !important;
+  border-color: var(--color-border-subtle) !important;
+  color: var(--color-text) !important;
+  border-radius: 24px;
+}
+#root .trade-snapshot-card .snapshot-sides { min-height: 150px; padding-bottom: 10px; }
+#root .trade-snapshot-card .snapshot-top { color: var(--color-text-muted) !important; }
+#root .trade-snapshot-card .snapshot-top span:first-child { color: var(--color-accent-deep) !important; }
+#root .trade-snapshot-card .snapshot-side { border-top-color: var(--color-border-subtle) !important; }
+#root .trade-snapshot-card .snapshot-label { color: var(--color-accent-deep) !important; }
+#root .trade-snapshot-card .snapshot-item strong { color: var(--color-text) !important; }
+#root .trade-snapshot-card .snapshot-item img,
+#root .trade-snapshot-card .snapshot-item i { border-color: var(--color-border-subtle) !important; background: var(--color-surface-muted); }
+#root .trade-snapshot-card .snapshot-side p { color: var(--color-text-muted) !important; }
+#root .trade-snapshot-card .snapshot-vs { color: var(--color-accent-strong) !important; }
+#root .trade-snapshot-card .snapshot-foot { border-top-color: var(--color-border-subtle) !important; color: var(--color-text-muted) !important; }
+
+/* Cash-added feedback sits on a white page; give it a light surface too. */
+#root .cash-flash { border-color: #52b68f !important; background: #ecfbf3 !important; color: #155e45 !important; box-shadow: 0 8px 24px rgba(17, 24, 32, 0.1) !important; }
+#root .cash-flash strong { color: #116a4a !important; }
+#root .cash-flash.removed { border-color: #dc7a88 !important; background: #fff1f3 !important; color: #8f2538 !important; }
+#root .cash-flash.removed strong { color: #8f2538 !important; }
+
+/* Settlement proof panel: quiet neutral with an explicit success/warning state. */
+#root .settlement-proof { border-color: var(--color-border-subtle) !important; background: var(--color-surface-muted) !important; color: var(--color-text) !important; }
+#root .settlement-proof strong { color: var(--color-text) !important; }
+#root .settlement-proof small { color: var(--color-text-muted) !important; }
+#root .settlement-proof a { color: var(--color-accent-deep) !important; }
+#root .settlement-proof.ok { border-color: #b8e0cc !important; background: #effaf3 !important; }
+#root .settlement-proof.ok strong { color: #116a4a !important; }
+#root .settlement-proof.warn { border-color: #f0b7b7 !important; background: #fff1f2 !important; }
+#root .settlement-proof.warn strong { color: #8f2538 !important; }
+
+/* Check token dialog: its detail grid kept the old dark cell fill. */
+#root .token-detail-grid { border-color: var(--color-border-subtle) !important; background: var(--color-border-subtle) !important; }
+#root .token-detail-grid > div { background: var(--color-surface-muted) !important; color: var(--color-text) !important; }
+#root .token-detail-grid span { color: var(--color-text-muted) !important; }
+#root .token-detail-grid strong { color: var(--color-text) !important; }
+#root .token-detail-grid code { color: var(--color-accent-deep) !important; }
+#root .token-detail-grid .ok { color: #116a4a !important; }
+#root .token-detail-grid .warn { color: var(--color-accent-deep) !important; }
+#root .token-inspect-warning { border-left-color: #c98a45 !important; background: #fff8eb !important; }
+#root .token-inspect-warning strong { color: var(--color-accent-deep) !important; }
+#root .token-inspect-warning p { color: var(--color-text) !important; }
+#root .token-inspect-modal .token-verification.verified { color: var(--color-accent-ink) !important; -webkit-text-fill-color: var(--color-accent-ink) !important; }
+#root .token-inspect-modal .token-verification.unverified { color: #8a4b0f !important; }
+
+/* Inventory gallery polish: the filter row is a real toolbar, not four
+   inline inputs replacing the top of the card grid. Cards get a larger square
+   artwork area, a dedicated caption band, and quiet hover/focus feedback. */
+.app .studio-page .inventory {
+  padding: 22px 22px 20px;
+  border-radius: 20px;
+}
+.app .studio-page .inventory-head {
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.app .studio-page .inventory-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  min-width: 0;
+}
+.app .studio-page .inventory-title h2 {
+  font-size: 26px;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+.app .studio-page .price-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-muted);
+  font-size: 11px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.app .studio-page .price-live i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34a853;
+  box-shadow: 0 0 0 3px rgba(52, 168, 83, 0.12);
+}
+.app .studio-page .price-live.error i { background: #d9534f; box-shadow: 0 0 0 3px rgba(217, 83, 79, 0.12); }
+.app .studio-page .inventory-actions {
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-left: auto;
+}
+.app .studio-page .inventory-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 16px;
+  padding: 10px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 14px;
+  background: var(--color-surface);
+  box-shadow: 0 1px 2px rgba(17, 24, 32, 0.03);
+}
+.app .studio-page .inventory-tools > .input {
+  height: 40px;
+  min-height: 40px;
+  margin: 0;
+  padding: 0 12px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 12px;
+  line-height: 1.2;
+  box-shadow: none;
+}
+.app .studio-page .inventory-tools > input.input { flex: 1 1 240px; min-width: 200px; }
+.app .studio-page .inventory-tools > select.input { flex: 0 1 158px; min-width: 132px; padding-right: 32px; }
+.app .studio-page .inventory-tools > .inventory-summary {
+  margin-left: auto;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted);
+  font-size: 11px;
+  font-weight: 550;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+.app .studio-page .inventory-filter-clear {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #6f5424;
+  padding: 4px 2px;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+@media (max-width: 620px) {
+  .app .studio-page .inventory { padding: 16px 12px 14px; border-radius: 16px; }
+  .app .studio-page .inventory-head { gap: 10px; }
+  .app .studio-page .inventory-tools { padding: 8px; gap: 8px; margin-bottom: 12px; border-radius: 12px; }
+  .app .studio-page .inventory-tools > input.input { flex-basis: 100%; }
+  .app .studio-page .inventory-tools > select.input { flex: 1 1 calc(50% - 4px); min-width: 0; }
+  .app .studio-page .inventory-tools > .inventory-summary { margin-left: 0; }
+}
+
+@media (min-width: 621px) {
+  .app .studio-page .inventory-grid {
+    grid-template-columns: repeat(auto-fill, minmax(178px, 1fr));
+    gap: 14px;
+    align-items: stretch;
+  }
+  .app .studio-page .inventory-grid .slot:not(.slab-slot):not(.bundle) {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    aspect-ratio: auto;
+    height: auto;
+    min-height: 0;
+    padding: 0;
+    gap: 0;
+    border: 1px solid var(--color-border-subtle) !important;
+    border-radius: 16px;
+    background: var(--color-surface) !important;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(17, 24, 32, 0.04);
+    transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  }
+  .app .studio-page .inventory-grid .slot:not(.slab-slot):not(.bundle):hover {
+    transform: translateY(-2px);
+    border-color: #c8a85b !important;
+    box-shadow: 0 10px 26px rgba(17, 24, 32, 0.1);
+  }
+  .app .studio-page .inventory-grid .slot:not(.slab-slot):not(.bundle):focus-visible {
+    outline: 2px solid #b18a44;
+    outline-offset: 2px;
+  }
+  .app .studio-page .inventory-grid .slot:not(.slab-slot):not(.bundle) .slot-img {
+    position: relative;
+    inset: auto;
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    flex: none;
+    min-height: 0;
+    object-fit: cover;
+    border-radius: 0;
+    background: var(--color-surface-muted);
+  }
+  .app .studio-page .inventory-grid .slot:not(.slab-slot):not(.bundle) .slot-name {
+    position: relative;
+    z-index: 1;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    width: 100%;
+    margin: 0;
+    padding: 12px 12px 0;
+    background: transparent;
+    color: var(--color-text) !important;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.005em;
+    text-align: left;
+    word-break: break-word;
+  }
+  .app .studio-page .inventory-grid .slot:not(.slab-slot):not(.bundle) .slot-sub {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    margin: 0;
+    padding: 3px 12px 12px;
+    background: transparent;
+    color: var(--color-text-muted) !important;
+    font-size: 10.5px;
+    line-height: 1.35;
+    letter-spacing: 0.01em;
+    text-align: left;
+  }
+  .app .studio-page .inventory-grid .slot:not(.slab-slot):not(.bundle) .slot-expand {
+    top: 10px;
+    right: 10px;
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    background: rgba(18, 18, 22, 0.66);
+    backdrop-filter: blur(8px);
+  }
+  .app .studio-page .inventory-grid .slot.labeled-art .slot-img { object-view-box: inset(12% 0 17% 0); }
+}
+
+/* Object-preview fact strip: the light theme's global ink override left black
+   text on the dark pill. Keep the strip dark and its labels/values white. */
+#root .app .preview-facts {
+  background: #26221f !important;
+  border-color: #3d3833 !important;
+}
+#root .app .preview-facts span,
+#root .app .preview-facts b {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+#root .app .preview-facts span { font-size: 11px; line-height: 1.35; }
+#root .app .preview-facts b {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-size: 10.5px;
+}
+
+/* Inventory token board: a white financial-instrument surface, not a flat grey
+   slab. Recognition is shown explicitly (exact coin type), and the token icon
+   only shows the canonical logo when the type is actually recognized. */
+#root .studio-page .collection-token-lines { gap: 14px; align-items: stretch; }
+#root .studio-page .collection-token-card {
+  gap: 14px;
+  padding: 18px 20px;
+  border: 1px solid var(--color-border-subtle) !important;
+  border-radius: 18px;
+  background:
+    radial-gradient(420px 150px at 100% 0%, hsla(var(--token-hue), 70%, 55%, 0.09), transparent 65%),
+    linear-gradient(180deg, var(--color-surface) 0%, var(--color-surface-muted) 100%) !important;
+  box-shadow: 0 1px 2px rgba(17, 24, 32, 0.04), 0 8px 22px rgba(17, 24, 32, 0.035);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+#root .studio-page .collection-token-card:hover,
+#root .studio-page .collection-token-card.burn-open {
+  border-color: #c8a85b !important;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(17, 24, 32, 0.09);
+}
+#root .studio-page .collection-token-card .token-card-top { gap: 12px; }
+#root .studio-page .collection-token-card .token-card-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  font-size: 12px;
+}
+#root .studio-page .collection-token-card .token-card-name { gap: 0; }
+#root .studio-page .collection-token-card .token-card-name strong {
+  color: var(--color-text) !important;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+#root .studio-page .collection-token-card .token-card-name small { color: var(--color-text-muted) !important; font-size: 11px; }
+#root .studio-page .collection-token-card .token-verification { margin-left: auto; }
+#root .studio-page .collection-token-card .token-card-balance { gap: 8px; }
+#root .studio-page .collection-token-card .token-card-balance strong {
+  color: var(--color-text) !important;
+  font-size: 31px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums;
+}
+#root .studio-page .collection-token-card .token-card-balance span {
+  color: var(--color-text-muted) !important;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+#root .studio-page .collection-token-card .token-card-mint {
+  width: 100%;
+  min-width: 0;
+  padding: 7px 10px;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 9px;
+  background: var(--color-surface-muted);
+  color: var(--color-text-muted) !important;
+  font-size: 11px;
+}
+#root .studio-page .collection-token-card .token-card-mint button {
+  color: var(--color-accent-deep) !important;
+  -webkit-text-fill-color: var(--color-accent-deep) !important;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 650;
+}
+#root .studio-page .collection-token-card .token-card-mint button:hover { color: var(--color-text) !important; }
+#root .studio-page .collection-token-card .token-card-actions { flex-wrap: wrap; justify-content: flex-start; gap: 8px; }
+#root .studio-page .collection-token-card .token-card-actions .hint {
+  margin-left: auto;
+  color: var(--color-text-muted) !important;
+  font-size: 10px;
+}
+#root .studio-page .collection-token-card .token-burn-panel { border-top-color: var(--color-border-subtle) !important; }
+@media (max-width: 600px) {
+  #root .studio-page .collection-token-lines { grid-template-columns: 1fr; gap: 10px; }
+  #root .studio-page .collection-token-card { padding: 14px; gap: 11px; }
+  #root .studio-page .collection-token-card .token-card-balance strong { font-size: 27px; }
+}
+
+/* Bundle contents sit on a purple surface. The global light-theme ink rule
+   also sets -webkit-text-fill-color on nested span/code/button children,
+   so every text descendant in this block needs both light ink properties.
+   The child address is a full, wrapping copy button. */
+#root .bundle-contents {
+  background: #211a33 !important;
+  border-color: #a855f7 !important;
+}
+#root .bundle-contents .bundle-flag {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+#root .bundle-contents .bundle-title {
+  color: #d7c9ff !important;
+  -webkit-text-fill-color: #d7c9ff !important;
+}
+#root .bundle-contents .bundle-row-name,
+#root .bundle-contents .bundle-actions a,
+#root .bundle-contents .bundle-actions .hint {
+  color: #f5f3ff !important;
+  -webkit-text-fill-color: #f5f3ff !important;
+}
+
+/* All object cards share the premium token hover: quiet lift, gold edge,
+   soft depth. Covers inventory bundles/slabs, trade pickers and market lots. */
+#root .slot.filled {
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+@media (hover: hover) {
+  #root .slot.filled:not(:disabled):hover,
+  #root .market-page .listing:hover {
+    transform: translateY(-2px);
+    border-color: #c8a85b !important;
+    box-shadow: 0 12px 28px rgba(17, 24, 32, 0.09);
+  }
+}
+
+/* Bundle children are objects, not text links: show their own artwork and
+   identity in the preview, Item page and unbundle panel. */
+#root .bundle-contents .bundle-row,
+#root .unbundle-panel .bundle-row {
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom-color: rgba(167, 139, 250, 0.16);
+}
+#root .bundle-contents .bundle-child-art,
+#root .unbundle-panel .bundle-child-art {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid rgba(196, 181, 253, 0.28);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.07);
+  color: #e9d5ff !important;
+  -webkit-text-fill-color: #e9d5ff !important;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.03em;
+}
+#root .bundle-contents .bundle-child-art img,
+#root .unbundle-panel .bundle-child-art img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+#root .bundle-contents .bundle-child-main,
+#root .unbundle-panel .bundle-child-main {
+  display: grid;
+  gap: 2px;
+  flex: 1 1 140px;
+  min-width: 0;
+}
+#root .bundle-contents .bundle-child-main .bundle-row-name,
+#root .unbundle-panel .bundle-child-main .bundle-row-name { white-space: normal; }
+#root .bundle-contents .bundle-child-meta,
+#root .unbundle-panel .bundle-child-meta {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.35;
+}
+#root .bundle-contents .bundle-child-meta code,
+#root .unbundle-panel .bundle-child-meta code {
+  color: inherit !important;
+  -webkit-text-fill-color: inherit !important;
+}
+#root .bundle-contents .bundle-child-address,
+#root .unbundle-panel .bundle-child-address {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+#root .bundle-contents .bundle-child-address-value,
+#root .unbundle-panel .bundle-child-address-value {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-decoration-color: rgba(255, 255, 255, 0.55);
+  text-underline-offset: 2px;
+}
+#root .bundle-contents .bundle-child-copy,
+#root .unbundle-panel .bundle-child-copy {
+  margin-left: 6px;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-family: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+#root .bundle-contents .bundle-child-address:hover .bundle-child-address-value,
+#root .unbundle-panel .bundle-child-address:hover .bundle-child-address-value {
+  text-decoration-color: #ffffff;
+}
+#root .bundle-contents .bundle-explorer-link,
+#root .unbundle-panel .bundle-explorer-link {
+  color: #f5f3ff !important;
+  -webkit-text-fill-color: #f5f3ff !important;
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: none;
+  white-space: nowrap;
+}
+#root .bundle-contents .bundle-explorer-link:hover,
+#root .unbundle-panel .bundle-explorer-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+#root .unbundle-panel .bundle-row-name,
+#root .unbundle-panel .bundle-actions a,
+#root .unbundle-panel .bundle-actions .hint { color: #f5f3ff !important; -webkit-text-fill-color: #f5f3ff !important; }
+#root .unbundle-panel .hint { color: #d7c9ff !important; -webkit-text-fill-color: #d7c9ff !important; }
+#root .unbundle-panel .unbundle-title { color: #f5f3ff !important; -webkit-text-fill-color: #f5f3ff !important; }
+#root .unbundle-panel .btn.ghost {
+  color: #f5f3ff !important;
+  -webkit-text-fill-color: #f5f3ff !important;
+  border-color: rgba(245, 243, 255, 0.26) !important;
+}
+#root .unbundle-panel .btn.ghost:hover {
+  background: rgba(245, 243, 255, 0.14) !important;
+}
+
+/* Connection recovery banner: readable warning on the light room surfaces,
+   with an explicit action once the automatic reconnect budget is exhausted. */
+#root .room-connection-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: #5f4a22 !important;
+  background: #fff8e1 !important;
+  border-color: var(--color-accent) !important;
+}
+#root .room-connection-banner.is-error {
+  color: #7a1f1f !important;
+  background: #fff1f1 !important;
+  border-color: #c62828 !important;
+}
+
+/* The account trigger becomes a gold control in dark mode; keep its ink the
+   inverse-action ink rather than the white fill used on dark filled buttons. */
+#root .account-trigger, #root .account-trigger * {
+  color: var(--color-account-trigger-ink) !important;
+  -webkit-text-fill-color: var(--color-account-trigger-ink) !important;
+}
+
+#root .account-trigger .mono, #root .account-trigger .account-chevron {
+  color: var(--color-account-trigger-ink) !important;
+  -webkit-text-fill-color: var(--color-account-trigger-ink) !important;
+}

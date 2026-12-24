@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and testnet discussion
+    url: https://github.com/ftw-ag/fair-trade-window-public/discussions
+    about: Ask a question, share a testnet experience, or propose an idea.
+  - name: Security report
+    url: https://github.com/ftw-ag/fair-trade-window-public/blob/main/SECURITY.md
+    about: Please report vulnerabilities privately, not in a public issue.

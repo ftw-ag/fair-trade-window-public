@@ -1,0 +1,88 @@
+# FTW.AG — peer-to-peer settlement on Sui testnet
+
+FTW is a non-custodial venue for atomic, wallet-owned settlement of unique
+assets on Sui testnet.
+
+This repository contains the source for the live testnet venue:
+
+```text
+app/            Vite + React trading interface, room server and APIs
+settlement-v2/  current live settlement contracts
+docs/           local setup and the live fee policy
+```
+
+**[Open the testnet →](https://ftw.ag)** · [Self-host guide](docs/self-host.md) ·
+[Contribute](CONTRIBUTING.md)
+
+**First time here? [Start with the one-page testnet quickstart →](QUICKSTART.md)**
+— [printable PDF](QUICKSTART.pdf)
+
+## Try the testnet
+
+1. Open [ftw.ag](https://ftw.ag) on Sui testnet.
+2. Connect a Sui wallet and accept the one-time room sign-in.
+3. Create or join a room, publish an offer, and test the trade flow with
+   testnet SUI and testnet USDC.
+4. Tell us what worked and what broke by
+   [opening an issue](https://github.com/ftw-ag/fair-trade-window-public/issues).
+
+FTW is testnet software. Use only testnet assets: do not send real funds. The
+contracts do not yet have a completed external audit. Current settlement-v2
+authority uses a 2-of-3 multisig, and two legacy capabilities were revoked on
+2026-12-24. See [Security and status](#security-and-status).
+
+## Run it locally
+
+```bash
+npm --prefix app ci
+npm --prefix app run build
+```
+
+The local setup and configuration variables are in
+[docs/self-host.md](docs/self-host.md). The app can generate a local test
+wallet; never put a wallet secret in a `VITE_*` variable.
+
+## Fees
+
+The live FTW.AG V2 testnet deployment charges the maker a settlement fee:
+
+```text
+0.25 USDC + 10 bps × max(0, cash leg − 500 USDC)
+```
+
+The minimum is 0.25 USDC, there is no per-item fee, and the cap is 2,000,000
+USDC. The canonical schedule is in [docs/fee-minimums.md](docs/fee-minimums.md).
+
+Open-source forks are independent deployments and may set their own fee
+policy. The fee is a rule of the hosted FTW.AG deployment, not a requirement of
+the MIT-licensed code.
+
+## Security and status
+
+The public code is available for review, but this is not a claim of a completed
+audit or production readiness. The current public status is:
+
+```text
+network          Sui testnet
+external audit   not complete
+admin custody    2-of-3 multisig on settlement-v2; legacy caps revoked 2026-12-24
+token            none
+```
+
+Read [SECURITY.md](SECURITY.md) for responsible disclosure.
+
+Each public release includes [SHA256SUMS](SHA256SUMS) for the files in that
+release.
+
+## Contact
+
+Questions, partnerships and press: [hello@ftw.ag](mailto:hello@ftw.ag).
+
+For security reports, use GitHub's private vulnerability reporting form or
+email [hello@ftw.ag](mailto:hello@ftw.ag) — please do not open a public issue.
+
+## License
+
+The source code is licensed under the MIT License. See [LICENSE](LICENSE).
+Use of the FTW.AG name, logo, or other brand identifiers is not granted by the
+code license.

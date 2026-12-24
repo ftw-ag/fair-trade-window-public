@@ -1,0 +1,9 @@
+{
+  "role": "maker",
+  "address": "0x5507cdebfd376f6bbf8f97de3c5fc5bc34ca9539295cd63a1bace9df9fa424be",
+  "kioskId": "0xf7dc11f9952e350d9b2c91d591a0b5030c824163e583484097ff05741e9b8bee",
+  "capId": "0x45963f71148b234541ae8294ef3aa44d569d930b128e0afd78af0ffdcbcf2488",
+  "nftId": "0xcc5844b2c7ade71c8109ea4e9e9ff1b9b3e245be0fa88595daeee89978a22aa3",
+  "policyId": "0x5f40fe503ecae98ff08c871d3d37167dc570e1a006f124c4b2fc9b7c535d3110",
+  "locked": true
+}

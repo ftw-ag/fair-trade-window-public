@@ -1,0 +1,399 @@
+/* Local Mode is part of the same white/gold interface as the rest of the app.
+   The older Roman paper frame is replaced with quiet surfaces, thin lines and
+   the same black type used elsewhere. */
+
+body:has(.local-swap-screen) { background: var(--color-surface); }
+
+.local-swap-screen {
+  --local-rule: #e5e5ea;
+  --local-brass: #e5e5ea;
+  background: var(--color-surface) !important;
+  color: var(--color-text);
+  padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+}
+
+.local-swap-screen .local-swap-top {
+  border-bottom: 1px solid var(--color-border-subtle);
+  padding: 2px 0 12px;
+  gap: 8px;
+}
+.local-swap-screen .local-swap-wordmark {
+  font-family: var(--font-sans) !important;
+  font-size: 19px !important;
+  letter-spacing: -0.03em !important;
+}
+#root .local-swap-screen .local-swap-top .local-swap-mode {
+  background: #111820;
+  border-color: #111820;
+  border-radius: 6px;
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.14em !important;
+}
+.local-swap-screen .local-swap-end {
+  border: 1px solid var(--color-border) !important;
+  border-radius: 9px !important;
+  background: var(--color-surface) !important;
+  padding: 7px 12px !important;
+  font: 700 12px/1 var(--font-sans) !important;
+  letter-spacing: 0.04em !important;
+}
+.local-swap-screen .local-swap-end:hover {
+  border-color: var(--color-accent) !important;
+  background: #f7f3ea !important;
+}
+.local-swap-screen .local-swap-peer {
+  padding: 10px 0 14px;
+  color: var(--color-text-muted) !important;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  letter-spacing: 0;
+}
+.local-swap-screen .local-swap-peer b { color: var(--color-text) !important; }
+.local-swap-screen .local-swap-label,
+.local-swap-screen .local-swap-you-head {
+  font-family: var(--font-sans) !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.1em !important;
+}
+.local-swap-screen .local-swap-label { color: var(--color-text) !important; }
+
+/* No framed boxes: the open white space is the empty state. */
+.local-swap-screen .local-swap-hero {
+  flex: 1 1 auto !important;
+  border: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+}
+.local-swap-screen .local-swap-hero::after { display: none !important; }
+.local-swap-screen .local-swap-waiting,
+.local-swap-screen .local-swap-grid.empty {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.local-swap-screen .local-swap-grid.empty {
+  align-content: stretch;
+  grid-template-rows: 1fr;
+}
+.local-swap-screen .local-swap-waiting {
+  height: 100%;
+  border-radius: 18px;
+  background: var(--color-surface-muted) !important;
+}
+.local-swap-screen .local-swap-waiting strong {
+  font: 700 21px/1.2 var(--font-sans) !important;
+  letter-spacing: -0.02em;
+}
+.local-swap-screen .local-swap-waiting span {
+  font: 500 12px/1.4 var(--font-sans) !important;
+  letter-spacing: 0;
+}
+
+.local-swap-screen .local-swap-item {
+  border: 1px solid var(--color-border-subtle) !important;
+  border-radius: 14px !important;
+  background: var(--color-surface) !important;
+  box-shadow: none !important;
+}
+.local-swap-screen .local-swap-item img,
+.local-swap-screen .local-swap-item-fallback {
+  background: var(--color-surface-muted) !important;
+}
+.local-swap-screen .local-swap-item .token-card-icon {
+  border: 0 !important;
+  border-radius: 14px 14px 0 0 !important;
+  background: var(--color-surface-muted) !important;
+}
+.local-swap-screen .local-swap-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  grid-auto-rows: max-content;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  scroll-behavior: smooth;
+}
+.local-swap-screen .local-swap-grid::-webkit-scrollbar { display: none; }
+.local-swap-screen .local-swap-grid:focus-visible { outline: 2px solid var(--color-accent); outline-offset: -2px; }
+.local-swap-screen .local-swap-item-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 8px;
+  min-width: 0;
+}
+.local-swap-screen .local-swap-item-title strong { padding: 0; min-width: 0; }
+.local-swap-screen .local-swap-item-title .token-verification { margin-top: 0; }
+.local-swap-offer-more {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 76px;
+  padding-bottom: 2px;
+  background: linear-gradient(to bottom, transparent, var(--color-surface) 82%);
+  pointer-events: none;
+}
+.local-swap-offer-more button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  pointer-events: auto;
+}
+.local-swap-offer-more button:hover { border-color: var(--color-accent); color: var(--color-accent-deep); }
+.local-swap-offer-more button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.local-swap-offer-more svg { width: 18px; height: 18px; animation: local-swap-offer-nudge 1.8s ease-in-out infinite; }
+@keyframes local-swap-offer-nudge {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .local-swap-screen .local-swap-grid { scroll-behavior: auto; }
+  .local-swap-offer-more svg { animation: none; }
+}
+
+.local-swap-screen .local-swap-you {
+  flex: 0 0 auto !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin-top: 16px !important;
+}
+.local-swap-screen .local-swap-you-head { margin-bottom: 10px !important; }
+.local-swap-screen .local-swap-room-code {
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: var(--color-surface-muted) !important;
+  padding: 5px 8px !important;
+  font-size: 12px !important;
+  letter-spacing: 0.02em !important;
+}
+.local-swap-screen .local-swap-thumb img,
+.local-swap-screen .local-swap-thumb > span,
+.local-swap-screen .local-swap-thumb .token-card-icon {
+  border: 1px solid var(--color-border-subtle) !important;
+  border-radius: 12px !important;
+  background: var(--color-surface-muted) !important;
+  box-shadow: none !important;
+}
+.local-swap-screen .local-swap-empty {
+  border: 0 !important;
+  border-radius: 14px !important;
+  background: var(--color-surface-muted) !important;
+  box-shadow: none !important;
+  color: var(--color-text) !important;
+  font: 700 13px/1 var(--font-sans) !important;
+  letter-spacing: 0 !important;
+}
+.local-swap-screen .local-swap-empty:hover { background: #ededf0 !important; }
+
+/* Local inventory sheet follows the swap surface rather than the paper theme. */
+.mobile-item-sheet.local-inventory {
+  color: var(--color-text);
+  background: var(--color-surface) !important;
+  border: 1px solid var(--color-border-subtle) !important;
+  border-radius: 20px 20px 0 0 !important;
+  box-shadow: 0 -20px 60px rgba(0, 0, 0, 0.14) !important;
+}
+.mobile-item-sheet.local-inventory header {
+  background: var(--color-surface) !important;
+  border-bottom-color: var(--color-border-subtle) !important;
+}
+#root .mobile-item-sheet.local-inventory > header:first-child :where(
+  p, span, small, strong, em, b, i, h1, h2, h3, h4, h5, h6, button
+) {
+  color: var(--color-text) !important;
+  -webkit-text-fill-color: var(--color-text) !important;
+}
+#root .mobile-item-sheet.local-inventory > header:first-child .eyebrow {
+  color: var(--color-accent-deep) !important;
+  -webkit-text-fill-color: var(--color-accent-deep) !important;
+  font-family: var(--font-sans) !important;
+  letter-spacing: 0.14em !important;
+}
+.mobile-item-sheet.local-inventory header h2 {
+  font-family: var(--font-sans) !important;
+  letter-spacing: -0.025em !important;
+}
+.mobile-item-sheet.local-inventory .btn {
+  border: 1px solid var(--color-border) !important;
+  border-radius: 8px !important;
+  background: var(--color-surface) !important;
+}
+.mobile-item-sheet.local-inventory .inventory-grid .slot {
+  border: 1px solid var(--color-border-subtle) !important;
+  border-radius: 12px !important;
+  background: var(--color-surface) !important;
+  box-shadow: none !important;
+}
+.mobile-item-sheet.local-inventory .inventory-room-code { border-bottom-color: var(--color-border-subtle) !important; }
+.mobile-item-sheet.local-inventory .inventory-room-code button {
+  border: 0 !important;
+  border-radius: 10px !important;
+  background: var(--color-surface-muted) !important;
+}
+.mobile-item-sheet.local-inventory .inventory-room-actions { border-top-color: var(--color-border-subtle) !important; }
+.mobile-item-sheet.local-inventory .inventory-room-actions .btn {
+  border-color: var(--color-border-subtle) !important;
+  border-radius: 10px !important;
+}
+
+/* Local pairing landing: on a phone the two entry actions belong in the
+   thumb zone. The header and intro hold the top; the pairing block hugs the
+   bottom of the screen. */
+#root .local-page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: 0 20px calc(24px + env(safe-area-inset-bottom)) !important;
+  background: var(--color-surface) !important;
+}
+#root .local-page .local-header {
+  width: 100%;
+  padding: 16px 0 14px;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+#root .local-page .local-intro { width: 100%; padding: 30px 0 20px; }
+#root .local-page .local-intro h1 { letter-spacing: -0.055em; }
+#root .local-page .local-pairing {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 24px;
+}
+#root .local-page .local-card {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+#root .local-page .local-step {
+  color: var(--color-text-muted) !important;
+  font-family: var(--font-sans) !important;
+  font-size: 12px !important;
+  letter-spacing: 0.12em !important;
+}
+#root .local-page .local-card .btn {
+  width: 100%;
+  margin-top: 10px;
+  min-height: 56px;
+  border-radius: 16px;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+#root .local-page .local-or {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 0;
+  color: var(--color-text-muted);
+  font: 700 12px/1 var(--font-sans);
+  letter-spacing: 0.12em;
+}
+#root .local-page .local-or::before,
+#root .local-page .local-or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--color-border-subtle);
+}
+#root .local-page .local-join { flex-wrap: wrap; gap: 8px; }
+#root .local-page .local-join .input {
+  flex: 1 1 100%;
+  min-width: 0;
+  min-height: 54px;
+  padding: 0 16px;
+  border-radius: 16px !important;
+  font-size: 16px !important;
+}
+#root .local-page .local-join .btn { flex: 1 1 100%; }
+#root .local-page .local-exit { font-size: 12px !important; }
+#root .local-page .eyebrow { font-size: 12px !important; }
+
+/* Local Mode renders outside the .app shell, so light-theme rules scoped to
+   `#root .app` do not reach its item preview or token field. This is the
+   local contrast contract: every label, value and placeholder uses the light
+   ink on a light surface (or white on the dark fact strip), never inherited
+   dark-theme input ink. Keep these local-scoped and covered by axe. */
+#root .local-mode .preview-facts { background: #26221f !important; border-color: #3d3833 !important; }
+#root .local-mode .preview-facts span,
+#root .local-mode .preview-facts b {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+#root .local-mode .preview-facts span { font-size: 12px; line-height: 1.4; }
+#root .local-mode .preview-facts b { font-size: 12px; }
+#root .local-mode .modal .hint { font-size: 12px !important; }
+#root .local-mode .preview-zoom-hint { font-size: 12px; }
+#root .local-mode .modal p.hint.mono { overflow-wrap: anywhere; word-break: break-word; }
+
+#root .mobile-item-sheet.local-inventory .trade-token-add .input {
+  min-height: 42px;
+  background: var(--color-surface) !important;
+  border-color: #4b5563 !important;
+  color: var(--color-text) !important;
+  -webkit-text-fill-color: var(--color-text) !important;
+  font-size: 14px !important;
+}
+#root .mobile-item-sheet.local-inventory .trade-token-add .input::placeholder {
+  color: var(--color-text-secondary) !important;
+  -webkit-text-fill-color: var(--color-text-secondary) !important;
+  opacity: 1 !important;
+}
+
+#root .local-swap-screen .local-swap-item small,
+#root .local-swap-screen .local-swap-thumb small { font-size: 12px !important; line-height: 1.25; }
+#root .local-swap-screen .local-swap-actions .hint,
+#root .local-swap-screen .local-swap-actions p { font-size: 12px !important; }
+
+#root .mobile-item-sheet.local-inventory .eyebrow,
+#root .mobile-item-sheet.local-inventory .slot-name,
+#root .mobile-item-sheet.local-inventory .slot-type,
+#root .mobile-item-sheet.local-inventory .token-lines-head,
+#root .mobile-item-sheet.local-inventory .token-hide,
+#root .mobile-item-sheet.local-inventory .token-card-name small,
+#root .mobile-item-sheet.local-inventory .token-card-balance span,
+#root .mobile-item-sheet.local-inventory .token-verification { font-size: 12px !important; }
+#root .mobile-item-sheet.local-inventory .inventory-grid .slot {
+  width: 100% !important;
+  height: auto !important;
+  min-height: 104px;
+  padding: 6px;
+}
+#root .mobile-item-sheet.local-inventory .inventory-grid .slot-name {
+  line-height: 1.25 !important;
+  -webkit-line-clamp: 3;
+}
+
+/* Disabled controls stay visibly inactive, but their labels must remain
+   readable on the local light surfaces (the base .btn:disabled opacity
+   dropped black text to a near-invisible grey). */
+#root .local-page .btn:disabled,
+#root .local-mode .btn:disabled {
+  opacity: 1 !important;
+  background: var(--color-border-subtle) !important;
+  border-color: #c7c7cc !important;
+  color: var(--color-text-secondary) !important;
+  -webkit-text-fill-color: var(--color-text-secondary) !important;
+}

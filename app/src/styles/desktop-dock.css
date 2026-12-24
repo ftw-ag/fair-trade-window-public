@@ -1,0 +1,134 @@
+/* Desktop primary navigation: a centred floating dock below the page.
+   The top header keeps the brand on the left and the wallet on the right. */
+.desktop-dock { display: none; }
+
+@media (min-width: 701px) {
+  .app.has-dock { padding-bottom: 100px; }
+
+  .desktop-dock {
+    display: flex;
+    justify-content: center;
+    position: fixed;
+    left: 50%;
+    bottom: max(18px, env(safe-area-inset-bottom, 0px) + 12px);
+    transform: translateX(-50%);
+    z-index: 44;
+    pointer-events: none;
+  }
+  .desktop-dock-inner {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    padding: 5px 7px;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 22px;
+    background: var(--color-surface-glass);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.13), 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+    -webkit-backdrop-filter: blur(20px) saturate(1.4);
+    backdrop-filter: blur(20px) saturate(1.4);
+    pointer-events: auto;
+  }
+  .desktop-dock-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    width: 76px;
+    height: 56px;
+    padding: 6px 8px 5px;
+    border: 0;
+    border-radius: 15px;
+    background: transparent;
+    color: var(--color-text-muted);
+    font-family: var(--font-sans);
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    transform-origin: 50% 100%;
+    transition: transform 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.15), background-color 0.15s ease, color 0.15s ease;
+  }
+  .desktop-dock-item svg { display: block; width: 20px; height: 20px; }
+  .desktop-dock-item:hover,
+  .desktop-dock-item:focus-visible {
+    transform: translateY(-10px) scale(1.12);
+    background-color: var(--color-surface-muted);
+    color: var(--color-text);
+    z-index: 2;
+    outline: none;
+  }
+  .desktop-dock-item:focus-visible { box-shadow: 0 0 0 2px var(--gold); }
+  .desktop-dock-item.on { color: var(--color-accent-deep); }
+  .desktop-dock-item.on::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 4px;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #b98a3d;
+    transform: translateX(-50%);
+  }
+  .desktop-dock-item.on:hover,
+  .desktop-dock-item.on:focus-visible { color: var(--color-text); }
+
+  /* The wallet stays right-aligned now that the tab strip no longer pushes it. */
+  .app .nav .account-menu { margin-left: auto !important; }
+
+  /* Keep the page's last row and transient bottom UI clear of the dock. */
+  .app.has-dock .consent-banner { bottom: 96px; }
+  .app.has-dock .copy-toast { bottom: 102px; }
+  .app.has-dock .cart-bar { bottom: 96px; }
+}
+
+@media (min-width: 701px) and (prefers-reduced-motion: reduce) {
+  .desktop-dock-item { transition: background-color 0.12s ease, color 0.12s ease; }
+  .desktop-dock-item:hover,
+  .desktop-dock-item:focus-visible { transform: none; }
+}
+
+/* In a live trade room the bottom centre belongs to the deal window, so the
+   dock moves into the empty centre of the header. Other pages keep it below. */
+@media (min-width: 701px) {
+  body:has(.app.trade-room-active) .desktop-dock {
+    top: 10px;
+    bottom: auto;
+    z-index: 41;
+  }
+  body:has(.app.trade-room-active) .desktop-dock-inner {
+    gap: 4px;
+    padding: 3px 5px;
+    border-radius: 17px;
+  }
+  body:has(.app.trade-room-active) .desktop-dock-item {
+    width: 64px;
+    height: 44px;
+    gap: 3px;
+    padding: 4px 6px 3px;
+    border-radius: 11px;
+    font-size: 8px;
+  }
+  body:has(.app.trade-room-active) .desktop-dock-item svg { width: 16px; height: 16px; }
+  body:has(.app.trade-room-active) .desktop-dock-item:hover,
+  body:has(.app.trade-room-active) .desktop-dock-item:focus-visible {
+    transform: translateY(3px) scale(1.08);
+  }
+  body:has(.app.trade-room-active) .desktop-dock-item.on::after {
+    bottom: 2px;
+    width: 3px;
+    height: 3px;
+  }
+  /* The room page no longer needs the bottom-dock clearance. */
+  body:has(.app.trade-room-active) .app.has-dock { padding-bottom: 0; }
+}
+
+@media (min-width: 701px) and (prefers-reduced-motion: reduce) {
+  body:has(.app.trade-room-active) .desktop-dock-item:hover,
+  body:has(.app.trade-room-active) .desktop-dock-item:focus-visible { transform: none; }
+}

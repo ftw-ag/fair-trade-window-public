@@ -1,0 +1,130 @@
+.beast-demo { border: 1px solid var(--line); background: radial-gradient(circle at 82% 0%, rgba(201,162,39,.15), transparent 42%), linear-gradient(140deg, rgba(244,239,230,.05), rgba(244,239,230,.015)); border-radius: 18px; padding: 22px; margin: 0 0 18px; }
+.beast-head { display: flex; justify-content: space-between; gap: 20px; align-items: flex-start; }
+.beast-head h2 { font-family: var(--serif); font-size: 34px; font-weight: 400; margin: 4px 0; }
+.beast-sub { color: #8b857a; font-size: 11px; line-height: 1.5; max-width: 480px; }
+.beast-counter { text-align: right; color: var(--gold); white-space: nowrap; }
+.beast-counter strong { display: block; font-family: var(--serif); font-size: 30px; font-weight: 400; line-height: 1; }
+.beast-counter span { display: block; font-size: 8px; letter-spacing: .14em; text-transform: uppercase; color: #8b857a; margin-top: 4px; }
+.beast-counter small { display: block; color: #8b857a; font-size: 8px; margin-top: 8px; }
+.beast-claim-row { display: flex; align-items: center; gap: 16px; margin: 18px 0 20px; flex-wrap: wrap; }
+.beast-claim-button span { display: block; font-size: 12px; letter-spacing: .02em; }
+.beast-claim-button small { display: block; font-size: 8px; font-weight: 600; opacity: .7; margin-top: 2px; }
+.beast-hint { color: #8b857a; font-size: 9px; max-width: 280px; line-height: 1.5; }
+@keyframes beast-shine { to { background-position: -220% 0; } }
+@media (max-width: 560px) { .beast-head { flex-direction: column; } .beast-counter { text-align: left; } }
+.beast-demo-compact { padding: 20px 22px; }
+.beast-demo-compact .beast-claim-row { margin-bottom: 0; }
+.beast-demo-compact .beast-claim-button { min-width: 230px; }
+/* Holographic mint control */
+.beast-claim-button {
+  isolation: isolate;
+  overflow: hidden;
+  padding: 15px 28px;
+  min-width: 248px;
+  border: 1px solid rgba(255, 244, 196, .8);
+  color: #17120a;
+  background:
+    linear-gradient(112deg, #fff3bf 0%, #f0c95e 18%, #ffdf8d 36%, #c99a2e 54%, #ffe9a8 72%, #e2b447 88%, #fff0b4 100%);
+  background-size: 280% 100%;
+  box-shadow:
+    0 0 0 1px rgba(255, 248, 216, .55),
+    0 0 18px rgba(255, 220, 120, .75),
+    0 0 42px rgba(201, 162, 39, .45),
+    0 0 74px rgba(255, 142, 199, .18),
+    inset 0 1px 0 rgba(255, 255, 255, .85),
+    inset 0 -8px 18px rgba(120, 74, 8, .2);
+  animation: beast-shine 2.8s linear infinite, beast-glow 2.4s ease-in-out infinite alternate;
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+  filter: saturate(1.08);
+}
+.beast-claim-button::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -70%;
+  width: 38%;
+  height: 200%;
+  transform: rotate(20deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.78), transparent);
+  animation: beast-sheen 3.1s ease-in-out infinite;
+  pointer-events: none;
+}
+.beast-claim-button span, .beast-claim-button small { position: relative; z-index: 1; }
+.beast-claim-button span { font-size: 13px; letter-spacing: .035em; text-shadow: 0 1px 0 rgba(255,255,255,.35); }
+.beast-claim-button small { font-size: 8px; font-weight: 700; opacity: .68; }
+.beast-claim-button:hover:not(:disabled) {
+  transform: translateY(-2px) scale(1.015);
+  filter: saturate(1.2) brightness(1.04);
+  box-shadow:
+    0 0 0 1px rgba(255, 248, 216, .75),
+    0 0 24px rgba(255, 230, 150, .95),
+    0 0 58px rgba(201, 162, 39, .62),
+    0 0 96px rgba(255, 142, 199, .25),
+    inset 0 1px 0 rgba(255, 255, 255, .9);
+}
+.beast-claim-button:active:not(:disabled) { transform: translateY(0) scale(.99); }
+.beast-claim-button:focus-visible { outline: 2px solid #fff3bf; outline-offset: 4px; }
+.beast-claim-button:disabled { filter: grayscale(.7) saturate(.3); opacity: .55; animation: none; }
+@keyframes beast-glow {
+  0% { box-shadow: 0 0 0 1px rgba(255,248,216,.45), 0 0 14px rgba(255,220,120,.55), 0 0 34px rgba(201,162,39,.35), 0 0 60px rgba(255,142,199,.12), inset 0 1px 0 rgba(255,255,255,.8); }
+  100% { box-shadow: 0 0 0 1px rgba(255,248,216,.85), 0 0 28px rgba(255,235,160,.9), 0 0 62px rgba(201,162,39,.55), 0 0 92px rgba(142,197,255,.2), inset 0 1px 0 rgba(255,255,255,.9); }
+}
+@keyframes beast-sheen { 0% { left: -70%; } 55%, 100% { left: 135%; } }
+@media (prefers-reduced-motion: reduce) {
+  .beast-claim-button, .beast-claim-button::after { animation: none; }
+}
+.beast-claim-button {
+  border-color: rgba(255, 255, 255, .92);
+  box-shadow:
+    0 0 0 1px rgba(255, 248, 216, .6),
+    0 0 16px rgba(255, 230, 150, .8),
+    0 0 26px rgba(142, 197, 255, .38),
+    0 0 42px rgba(255, 142, 199, .34),
+    0 0 74px rgba(201, 162, 39, .42),
+    inset 0 1px 0 rgba(255, 255, 255, .95);
+}
+.beast-claim-button::before {
+  content: "✦  ✧  ✦";
+  position: absolute;
+  top: 7px;
+  right: 16px;
+  z-index: 2;
+  color: #fff;
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-shadow: 0 0 8px #fff, 0 0 14px rgba(255, 230, 150, .9);
+  animation: beast-twinkle 1.9s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+@keyframes beast-twinkle { from { opacity: .35; transform: translateY(1px) scale(.92); } to { opacity: 1; transform: translateY(0) scale(1.05); } }
+.demo-faucet-panel { display: flex; justify-content: space-between; gap: 22px; align-items: center; border: 1px solid rgba(201,162,39,.28); background: linear-gradient(120deg, rgba(201,162,39,.08), rgba(11,13,14,.5)); border-radius: 14px; padding: 16px 20px; margin: 0 0 14px; }
+.demo-faucet-copy h2 { font-family: var(--serif); font-size: 24px; font-weight: 400; margin: 3px 0 8px; }
+.demo-faucet-balances { display: flex; gap: 18px; }
+.demo-faucet-balances span { display: flex; align-items: baseline; gap: 5px; }
+.demo-faucet-balances small { color: #8b857a; font-size: 8px; letter-spacing: .1em; }
+.demo-faucet-balances strong { font-family: var(--serif); color: var(--paper); font-size: 20px; font-weight: 400; }
+.demo-faucet-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+.demo-faucet-button { min-width: 210px !important; padding: 11px 20px !important; }
+.demo-faucet-actions .beast-hint { text-align: right; max-width: 270px; }
+.demo-wallet-group { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.demo-wallet-group .balance-group { display: flex; gap: 5px; }
+.demo-wallet-group .balance-chip { font-size: 8px; color: #8b857a; }
+@media (max-width: 640px) { .demo-faucet-panel { flex-direction: column; align-items: stretch; } .demo-faucet-actions { align-items: stretch; } .demo-faucet-actions .beast-hint { text-align: left; } .demo-wallet-group { margin-left: auto; } }
+.beast-owned-list { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; }
+.beast-owned-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; }
+.beast-owned-head strong { font-size: 10px; font-weight: 600; }
+.beast-owned-head span { color: #8b857a; font-size: 9px; }
+.beast-refresh { border: 0; background: transparent; color: var(--gold); font-size: 9px; cursor: pointer; text-decoration: underline; }
+.beast-owned-serial { color: var(--gold); font-family: ui-monospace, monospace; font-size: 9px; }
+.beast-owned-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+.beast-owned-card { border: 1px solid rgba(244,239,230,.13); border-radius: 12px; overflow: hidden; background: rgba(0,0,0,.16); transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+.beast-owned-card:hover { transform: translateY(-3px); border-color: rgba(201,162,39,.55); box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+.beast-owned-art { position: relative; aspect-ratio: 1; background: #090a0b; }
+.beast-owned-art img { width: 100%; height: 100%; display: block; object-fit: cover; }
+.beast-owned-art span { position: absolute; top: 7px; left: 7px; border-radius: 999px; background: rgba(9,10,11,.8); border: 1px solid rgba(244,239,230,.18); color: var(--gold); font: 8px ui-monospace, monospace; padding: 3px 6px; }
+.beast-owned-meta { padding: 9px 10px 11px; }
+.beast-owned-meta strong { display: block; font-size: 12px; font-weight: 600; }
+.beast-owned-meta span { display: block; color: #8b857a; font-size: 8px; text-transform: uppercase; letter-spacing: .09em; margin-top: 2px; }
+.beast-owned-meta code { display: block; color: #5f5a52; font-size: 8px; margin-top: 5px; }
+@media (max-width: 800px) { .beast-owned-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 430px) { .beast-owned-grid { grid-template-columns: 1fr; } }

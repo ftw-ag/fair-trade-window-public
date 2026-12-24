@@ -1,0 +1,8 @@
+{
+  "schema": "ftw.token-registry.public.v1",
+  "network": "sui:testnet",
+  "governanceStatus": "unsigned",
+  "manifestHash": "9e7cf1c9ae223dd630d762b4f388fb4ca94cbf69f37a1588897bf4d5ad3c196a",
+  "signatures": 0,
+  "entries": []
+}

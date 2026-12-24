@@ -1,0 +1,12 @@
+# Third-party software
+
+This repository uses open-source dependencies. Each dependency remains subject
+to its own license terms.
+
+Primary dependencies include:
+
+- Sui SDKs and Move framework — Apache-2.0
+- React and Vite — MIT
+
+See `app/package.json` and `app/package-lock.json` for the full dependency list
+and the license information distributed with each package.

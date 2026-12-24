@@ -1,0 +1,22 @@
+const DATA_IMAGE = /^data:image\/(?:png|jpeg|jpg|webp|gif|avif);base64,[a-z0-9+/=\s]+$/i;
+
+/**
+ * Image metadata is user-controlled. Allow HTTPS (or loopback HTTP in local
+ * development) and raster data images, but never javascript:, SVG, or other
+ * HTML-capable data URLs.
+ */
+export function safeImageUrl(value: unknown): string {
+  const raw = String(value ?? '').trim();
+  if (!raw) return '';
+  if (DATA_IMAGE.test(raw)) return raw.replace(/\s+/g, '');
+  try {
+    const url = new URL(raw, typeof window !== 'undefined' ? window.location.origin : 'https://ftw.ag');
+    if (url.protocol === 'http:') {
+      if (url.hostname === 'localhost' || url.hostname === '127.0.0.1') return url.toString();
+      url.protocol = 'https:';
+    }
+    return url.protocol === 'https:' ? url.toString() : '';
+  } catch {
+    return '';
+  }
+}

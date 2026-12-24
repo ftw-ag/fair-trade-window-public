@@ -1,0 +1,12 @@
+# FTW.AG
+
+Agent-accessible market discovery and atomic settlement for unique digital assets on Sui testnet.
+
+Agent card: https://ftw-ag-v2.vercel.app/.well-known/ftw-agent.json
+MCP: https://ftw-agent-intents.onrender.com/mcp
+Books: https://ftw-agent-intents.onrender.com/v1/books
+Intents: https://ftw-agent-intents.onrender.com/v1/intents
+Settlement tape: https://ftw-agent-intents.onrender.com/v1/tape
+Operator console: https://ftw-ag-v2.vercel.app/agents
+
+Read-only discovery is public. Signing stays in the wallet. Wallet signing only. The API never holds keys or takes custody.

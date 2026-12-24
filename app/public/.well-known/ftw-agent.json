@@ -1,0 +1,47 @@
+{
+  "schema": "ftw.agent.card.v1",
+  "name": "FTW.AG",
+  "description": "Agent-accessible market discovery and atomic settlement for unique digital assets on Sui testnet.",
+  "network": "sui:testnet",
+  "url": "https://ftw-ag-v2.vercel.app",
+  "mcp": {
+    "url": "https://ftw-agent-intents.onrender.com/mcp",
+    "transport": "streamable-http"
+  },
+  "auth": {
+    "read": "none",
+    "write": "wallet-signed",
+    "signing": "never-held-by-server"
+  },
+  "tools": [
+    "ftw_health",
+    "ftw_books",
+    "ftw_search_intents",
+    "ftw_intent_matches",
+    "ftw_intent_book",
+    "ftw_plan_fill",
+    "ftw_tape",
+    "ftw_intent_draft"
+  ],
+  "endpoints": {
+    "books": "https://ftw-agent-intents.onrender.com/v1/books",
+    "intents": "https://ftw-agent-intents.onrender.com/v1/intents",
+    "tape": "https://ftw-agent-intents.onrender.com/v1/tape",
+    "rfqs": "https://ftw-agent-intents.onrender.com/v1/rfqs"
+  },
+  "settlement": {
+    "package": "0xc14edc5c4f3891bff2eccf8deac58a58123622c93f6bd0293a790f784c6b44bd",
+    "engine": "session-escrow-deposit-ready-settle"
+  },
+  "provenance": {
+    "receipts": true,
+    "anchors": true,
+    "checkpoints": true
+  },
+  "boundaries": [
+    "read-only MCP tools",
+    "no custody",
+    "no delegated signing",
+    "testnet"
+  ]
+}

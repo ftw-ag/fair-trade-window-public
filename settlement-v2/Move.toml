@@ -1,0 +1,10 @@
+[package]
+name = "settlement_v2"
+edition = "2024.beta"
+version = "0.1.0"
+
+[dependencies]
+Sui = { git = "https://github.com/MystenLabs/sui.git", subdir = "crates/sui-framework/packages/sui-framework", rev = "testnet-v1.83.0" }
+
+[addresses]
+settlement_v2 = "0x0"

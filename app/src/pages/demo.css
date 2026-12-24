@@ -1,0 +1,31 @@
+.demo-shell { min-height: 100vh; background: #090a0b; color: #f4efe6; padding: 0 24px 40px; }
+.demo-header { max-width: 1180px; margin: 0 auto; display: flex; align-items: center; gap: 18px; border-bottom: 1px solid rgba(244,239,230,.13); padding: 18px 0; }
+.demo-id { display: flex; align-items: center; gap: 8px; font-size: 10px; letter-spacing: .14em; }
+.demo-id strong { font-weight: 700; }
+.demo-id small { color: #8b857a; font-size: 8px; margin-left: 3px; }
+.demo-dot { width: 6px; height: 6px; border-radius: 50%; background: #c9a227; box-shadow: 0 0 10px rgba(201,162,39,.8); }
+.demo-tabs { display: flex; gap: 4px; margin-left: auto; }
+.demo-tabs button { border: 1px solid transparent; background: transparent; color: #8b857a; border-radius: 6px; padding: 7px 11px; font: inherit; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; }
+.demo-tabs button.on { color: #c9a227; border-color: rgba(244,239,230,.15); background: rgba(201,162,39,.08); }
+.demo-wallet { border: 1px solid rgba(244,239,230,.16); background: transparent; color: #8b857a; border-radius: 999px; padding: 7px 10px; font: inherit; font-size: 9px; cursor: pointer; }
+.demo-connect { max-width: 760px; margin: 12vh auto 0; text-align: center; }
+.demo-kicker { color: #c9a227; font-size: 9px; letter-spacing: .18em; font-weight: 700; }
+.demo-connect h1 { font-family: Georgia, serif; font-size: clamp(38px, 6vw, 64px); font-weight: 400; letter-spacing: -.04em; margin: 14px 0 10px; }
+.demo-lede { color: #8b857a; max-width: 520px; margin: 0 auto 24px; font-size: 12px; line-height: 1.65; }
+.demo-test-grid { max-width: 620px; margin: 0 auto; }
+.demo-fine { color: #625e56; font-size: 8px; margin-top: 16px; }
+.demo-footer { max-width: 1180px; margin: 40px auto 0; border-top: 1px solid rgba(244,239,230,.1); padding-top: 12px; display: flex; justify-content: space-between; color: #5f5a52; font-size: 8px; letter-spacing: .08em; text-transform: uppercase; }
+.demo-invalid { display: grid; place-items: center; padding: 24px; }
+.demo-card { max-width: 460px; text-align: center; }
+.demo-card h1 { font-family: Georgia, serif; font-size: 42px; font-weight: 400; margin: 12px 0; }
+.demo-card p { color: #8b857a; font-size: 12px; }
+html[data-demo="1"] .brand, html[data-demo="1"] .nav, html[data-demo="1"] .site-footer { display: none !important; }
+.demo-shell .collection-head .eyebrow, .demo-shell .collection-head h1 { color: #f4efe6; }
+.demo-shell .collection { max-width: 1180px; margin: 0 auto; }
+.demo-shell .trade-page { max-width: 1180px; margin: 0 auto; }
+@media (max-width: 640px) { .demo-shell { padding: 0 14px 30px; } .demo-header { gap: 10px; flex-wrap: wrap; } .demo-tabs { order: 3; width: 100%; margin-left: 0; } .demo-wallet { margin-left: auto; } }
+/* Private demo: remove the remaining FTW hero copy. */
+.demo-shell .otc-heading,
+.demo-shell .otc-hero > .eyebrow {
+  display: none !important;
+}

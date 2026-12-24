@@ -1,0 +1,28 @@
+name: Testnet feedback
+description: Share what worked, what confused you, or where the testnet flow broke
+labels: [testnet-feedback]
+body:
+  - type: textarea
+    id: tried
+    attributes:
+      label: What did you try?
+      description: The room, trade flow or page you were testing.
+    validations: { required: true }
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations: { required: true }
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+    validations: { required: true }
+  - type: input
+    id: environment
+    attributes:
+      label: Wallet, browser and device
+  - type: input
+    id: version
+    attributes:
+      label: Commit or version, if visible
