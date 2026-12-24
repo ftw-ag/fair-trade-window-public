@@ -3,13 +3,14 @@ import { useDialogA11y } from '../lib/useDialogA11y';
 import { useI18n } from '../lib/i18n';
 import type { TradeItem } from '../lib/types';
 import TokenIcon from './TokenIcon';
+import { safeImageUrl } from '../lib/safeUrl';
 
 const SNAPSHOT_IMAGE_PLACEHOLDER = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
   '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#f5f5f7"/><path d="M18 22h28v6H18zm0 14h20v6H18z" fill="#b98a3d" opacity=".55"/></svg>',
 )}`;
 
 function SnapshotItemIcon({ item }: { item: TradeItem }) {
-  if (item.image) return <img src={item.image} alt="" />;
+  if (item.image) return <img src={safeImageUrl(item.image)} alt="" />;
   if (item.coin) return <TokenIcon symbol={(item.name.split(' ').pop() || '').toUpperCase()} />;
   return <i />;
 }

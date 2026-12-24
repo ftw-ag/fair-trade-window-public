@@ -183,8 +183,8 @@ async function setup() {
     ready = true;
     console.log('bridge: ready');
   } catch (e) {
-    setupError = e instanceof Error ? e.message : String(e);
-    console.error('bridge setup failed:', setupError);
+    setupError = 'bridge setup failed';
+    console.error('bridge setup failed:', e);
   }
 }
 
@@ -277,7 +277,7 @@ const server = createServer(async (req, res) => {
     json(res, 404, { error: 'not found' });
   } catch (e) {
     console.error('bridge request failed:', e);
-    json(res, 400, { error: e instanceof Error ? e.message : String(e) });
+    json(res, 400, { error: 'bridge request failed' });
   }
 });
 

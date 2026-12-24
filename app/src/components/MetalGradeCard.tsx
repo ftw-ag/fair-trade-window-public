@@ -1,5 +1,6 @@
 import { gradeLabel, gradeSymbol } from '../lib/grading';
 import { shortAddress } from '../lib/sui';
+import { safeImageUrl } from '../lib/safeUrl';
 
 export default function MetalGradeCard({
   score,
@@ -26,7 +27,7 @@ export default function MetalGradeCard({
         </div>
         <div className="slab-art">
           {image ? (
-            <img referrerPolicy="no-referrer" src={image} alt="" />
+            <img referrerPolicy="no-referrer" src={safeImageUrl(image)} alt="" />
           ) : (
             <span>{gradeSymbol(score)}</span>
           )}
