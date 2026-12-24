@@ -10,7 +10,10 @@ export function roomHttpOrigin(env: Record<string, unknown> = import.meta.env as
   const websocket = String(env.VITE_ROOM_WS_URL || '').trim();
   if (websocket) {
     try {
-      return new URL(websocket, typeof window !== 'undefined' ? window.location.origin : 'https://ftw.ag').origin;
+      const url = new URL(websocket, typeof window !== 'undefined' ? window.location.origin : 'https://ftw.ag');
+      if (url.protocol === 'wss:') url.protocol = 'https:';
+      else if (url.protocol === 'ws:') url.protocol = 'http:';
+      return url.origin;
     } catch {}
   }
 
