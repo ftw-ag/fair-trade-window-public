@@ -26,4 +26,5 @@ jobs:
       - run: npm run build
       - run: npm run test:room-security
       - run: npm run test:content
+      - run: npm run test:room-http
       - run: npm audit --omit=dev
