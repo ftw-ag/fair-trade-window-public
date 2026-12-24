@@ -4,6 +4,7 @@ import { gradeLabel, gradeSymbol } from '../lib/grading';
 import { shortType } from '../lib/sui';
 import type { TradeItem } from '../lib/types';
 import { useI18n } from '../lib/i18n';
+import { safeImageUrl } from '../lib/safeUrl';
 
 type Props = {
   item?: TradeItem & { image?: string };
@@ -56,7 +57,7 @@ export default function OfferSlot({ item, onClick, title, onPreview }: Props) {
     >
       {item ? (
         <>
-          {item.image ? <img referrerPolicy="no-referrer" className="slot-img" src={item.image} alt="" /> : null}
+          {item.image ? <img referrerPolicy="no-referrer" className="slot-img" src={safeImageUrl(item.image)} alt="" /> : null}
           {slab && <span className="slot-slab-frame" />}
           <span className="slot-name">{item.name}</span>
           {slab && (

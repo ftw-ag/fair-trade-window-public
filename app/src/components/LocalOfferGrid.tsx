@@ -3,6 +3,7 @@ import type { TradeItem } from '../lib/types';
 import { tokenVerification, useTokenRecognition } from '../lib/verifiedTokens';
 import TokenIcon from './TokenIcon';
 import TokenVerificationBadge from './TokenVerificationBadge';
+import { safeImageUrl } from '../lib/safeUrl';
 
 function coinSymbol(item: TradeItem) {
   return (item.name.split(' ').pop() || 'TOKEN').toUpperCase();
@@ -73,7 +74,7 @@ export default function LocalOfferGrid({
           return (
             <button type="button" key={item.objectId} className="local-swap-item" onClick={() => onPreview(item)}>
               {item.image ? (
-                <img src={item.image} alt="" />
+                <img src={safeImageUrl(item.image)} alt="" />
               ) : item.coin ? (
                 <TokenIcon symbol={coinSymbol(item)} verified={verification?.verified ?? false} />
               ) : (

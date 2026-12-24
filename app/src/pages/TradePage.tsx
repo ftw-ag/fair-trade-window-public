@@ -4,6 +4,7 @@ import { CLOCK_ID, EXPLORER_OBJECT, EXPLORER_TX, SUI_CHAIN_ID, SUI_NETWORK_LABEL
 import { useOwnedTokens, type TokenOption } from '../lib/useOwnedItems';
 import { useRoom } from '../lib/room';
 import { trackEvent } from '../lib/analytics';
+import { safeImageUrl } from '../lib/safeUrl';
 import RecoverSession from '../components/RecoverSession';
 import {
   buildDeposit,
@@ -2615,7 +2616,7 @@ export default function TradePage({ address, onViewInventory, onRoomActiveChange
               {localItems.map((item, index) => (
                 <div className="local-swap-thumb-wrap" key={`${item.objectId}-${item.type}-${index}`}>
                   <button type="button" className="local-swap-thumb" onClick={() => setPreview(item)}>
-                    {item.image ? <img src={item.image} alt="" /> : item.coin ? <TokenIcon symbol={(item.name.split(' ').pop() || '').toUpperCase()} /> : <span>{item.name.slice(0, 2)}</span>}
+                    {item.image ? <img src={safeImageUrl(item.image)} alt="" /> : item.coin ? <TokenIcon symbol={(item.name.split(' ').pop() || '').toUpperCase()} /> : <span>{item.name.slice(0, 2)}</span>}
                     <small>{item.name}</small>
                   </button>
                   {stage === 'lobby' && (
