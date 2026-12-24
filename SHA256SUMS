@@ -1,10 +1,11 @@
-9786029c647a5db243c3c9d216244bcca3bf87380c41fb51f403aab7513b4ad3  ./.github/CODEOWNERS
+534fd9e3f1013daf19dea74dd5353052868ae55b8f6c46a2a3677017bafd7a27  ./.github/CODEOWNERS
 bbcbcc0187a4f99ccc43e1a01aecc667035738ea841d468ca92dd934628b6b5b  ./.github/ISSUE_TEMPLATE/bug.yml
 9937eb1b27b0af0fae0d939b40cc936ea608ff7ace977c9dff369595797083cc  ./.github/ISSUE_TEMPLATE/config.yml
 a9e52ca754dcf8c2353cb9b9d9e521f36cb9c47432b967cda26269a113ae127b  ./.github/ISSUE_TEMPLATE/feature.yml
 6e9e1a8aa226f1b72cb783db424add88991bb8902a1bd48a2e0ce79f297624b9  ./.github/ISSUE_TEMPLATE/testnet-feedback.yml
 f0bb18019ecb76c65dd44c3b2e920520b8fcec7555329d0a201ce1a0a0054a7f  ./.github/pull_request_template.md
-3127a548dad466c94cae53ca77c324839fdd508083277f1af10c3f37164ff62c  ./.github/workflows/public-ci.yml
+e72dc88cd505a5cc045e84d7988b5ddfeaad0319f07ded760eea3f0cc17f8e59  ./.github/workflows/codeql.yml
+0e3ae69410ef20c7565b04406c0e3796173b7d5514bb8336a9c2433c289470cd  ./.github/workflows/public-ci.yml
 43aae00c0b4c3b7d5c209569433e0634f4bf15a457ba57bb6414ac5e3c94b6d4  ./CODE_OF_CONDUCT.md
 4e8d1010a932565df127af735585d9fee6c693e10b3751c66b338bfe0080b37c  ./CONTRIBUTING.md
 67706686de0c168ee77c38df932d8b1910ca8f0f3baa0394de94fbe64ed86f7f  ./DCO.md
