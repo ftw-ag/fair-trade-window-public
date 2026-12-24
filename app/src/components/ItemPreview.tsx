@@ -10,6 +10,7 @@ import BundleChildRow from './BundleChildRow';
 import TokenIcon from './TokenIcon';
 import TokenVerificationBadge from './TokenVerificationBadge';
 import { tokenVerification, useTokenRecognition } from '../lib/verifiedTokens';
+import { safeImageUrl } from '../lib/safeUrl';
 
 export default function ItemPreview({
   item,
@@ -92,7 +93,7 @@ export default function ItemPreview({
             aria-label={zoomed ? 'Click to fit image' : 'Click to magnify image'}
             title={zoomed ? 'Click to fit' : 'Click to magnify'}
           >
-            <img referrerPolicy="no-referrer" className="preview-img" src={item.image} alt={item.name} />
+            <img referrerPolicy="no-referrer" className="preview-img" src={safeImageUrl(item.image)} alt={item.name} />
             <span className="preview-zoom-hint">{zoomed ? 'Click to fit' : 'Click to magnify'}</span>
           </button>
         ) : (

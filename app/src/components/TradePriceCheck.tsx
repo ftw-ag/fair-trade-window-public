@@ -4,6 +4,7 @@ import { useDialogA11y } from '../lib/useDialogA11y';
 import { formatUsdc, relativeTime, summarizeItemPrice } from '../lib/prices';
 import type { Clear } from '../lib/tape';
 import type { TradeItem } from '../lib/types';
+import { safeImageUrl } from '../lib/safeUrl';
 
 export default function TradePriceCheck({
   mine,
@@ -57,7 +58,7 @@ export default function TradePriceCheck({
                   title={price ? 'Open price history' : 'No clears yet'}
                 >
                   {item.image ? (
-                    <img referrerPolicy="no-referrer" src={item.image} alt="" />
+                    <img referrerPolicy="no-referrer" src={safeImageUrl(item.image)} alt="" />
                   ) : (
                     <span className="price-check-art">{item.name.slice(0, 2)}</span>
                   )}

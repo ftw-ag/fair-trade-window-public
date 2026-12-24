@@ -603,7 +603,8 @@ async function handleRequest(req, res) {
       });
       return res.end(svg);
     } catch (error) {
-      return send(res, 500, { error: error instanceof Error ? error.message : String(error) });
+      console.error('[agent-api] slab lookup failed', error);
+      return send(res, 500, { error: 'slab image unavailable' });
     }
   }
   if (url.pathname === '/health') return send(res, 200, { ok: true });
@@ -618,7 +619,8 @@ async function handleRequest(req, res) {
         source: 'chain',
       });
     } catch (error) {
-      return send(res, 500, { error: error instanceof Error ? error.message : String(error) });
+      console.error('[agent-api] agents lookup failed', error);
+      return send(res, 500, { error: 'agent data unavailable' });
     }
   }
   const reputationMatch = url.pathname.match(/^\/v1\/agents\/(0x[0-9a-fA-F]+)\/reputation$/);
@@ -629,7 +631,8 @@ async function handleRequest(req, res) {
       if (!data) return send(res, 404, { error: 'agent not found' });
       return send(res, 200, data);
     } catch (error) {
-      return send(res, 500, { error: error instanceof Error ? error.message : String(error) });
+      console.error('[agent-api] reputation lookup failed', error);
+      return send(res, 500, { error: 'agent reputation unavailable' });
     }
   }
   if (url.pathname.startsWith('/v1/agents/')) {
@@ -641,7 +644,8 @@ async function handleRequest(req, res) {
       if (!agent) return send(res, 404, { error: 'agent not found' });
       return send(res, 200, { agent, source: 'chain' });
     } catch (error) {
-      return send(res, 500, { error: error instanceof Error ? error.message : String(error) });
+      console.error('[agent-api] agent lookup failed', error);
+      return send(res, 500, { error: 'agent data unavailable' });
     }
   }
   if (url.pathname === '/v1/tape/schema') return send(res, 200, SCHEMA);
@@ -664,7 +668,8 @@ async function handleRequest(req, res) {
       cacheSet(washCache, itemId, { at: Date.now(), data }, 2000);
       return send(res, 200, data);
     } catch (error) {
-      return send(res, 500, { error: error instanceof Error ? error.message : String(error) });
+      console.error('[agent-api] wash lookup failed', error);
+      return send(res, 500, { error: 'wash data unavailable' });
     }
   }
   if (url.pathname === '/v1/tape') {
@@ -688,7 +693,8 @@ async function handleRequest(req, res) {
         source: indexed.length ? 'chain+indexer' : 'chain',
       });
     } catch (error) {
-      return send(res, 500, { error: error instanceof Error ? error.message : String(error) });
+      console.error('[agent-api] tape lookup failed', error);
+      return send(res, 500, { error: 'tape data unavailable' });
     }
   }
   return send(res, 404, { error: 'not found' });
