@@ -2,6 +2,10 @@ import { useRef, useState } from 'react';
 import { safeImageUrl } from '../lib/safeUrl';
 import { copyText } from '../lib/clipboard';
 
+const OFFER_IMAGE_PLACEHOLDER = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#f5f5f7"/><path d="M18 22h28v6H18zm0 14h20v6H18z" fill="#b98a3d" opacity=".55"/></svg>',
+)}`;
+
 export type ShareOffer = {
   id: string;
   give: string;
@@ -31,10 +35,37 @@ export default function OfferShareCard({ offer, onClose }: { offer: ShareOffer; 
   async function trackShare() {
     try { await fetch(`/ftw-intents/${offer.id}/share`, { method: 'POST' }); } catch {}
   }
+  async function localImageDataUrl(source: string): Promise<string | undefined> {
+    if (!source) return undefined;
+    try {
+      const image = new Image();
+      image.crossOrigin = 'anonymous';
+      image.src = source;
+      await image.decode();
+      if (!image.naturalWidth || !image.naturalHeight) return undefined;
+      const scale = Math.min(1, 1200 / Math.max(image.naturalWidth, image.naturalHeight));
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.round(image.naturalWidth * scale);
+      canvas.height = Math.round(image.naturalHeight * scale);
+      const context = canvas.getContext('2d');
+      if (!context) return undefined;
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      return canvas.toDataURL('image/png');
+    } catch {
+      return undefined;
+    }
+  }
   async function makePng() {
     if (!cardRef.current) throw new Error('Card not ready');
     const { toPng } = await import('html-to-image');
-    return toPng(cardRef.current, { pixelRatio: 2, cacheBust: false, backgroundColor: '#080604' });
+    const imagePlaceholder = await localImageDataUrl(safeImageUrl(offer.image));
+    return toPng(cardRef.current, {
+      pixelRatio: 2,
+      cacheBust: false,
+      backgroundColor: '#080604',
+      imagePlaceholder: imagePlaceholder || OFFER_IMAGE_PLACEHOLDER,
+      onImageErrorHandler: () => undefined,
+    });
   }
 
   async function download() {
