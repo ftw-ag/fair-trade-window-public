@@ -120,7 +120,7 @@ c4d3deb734a27e6d0dc7a6b464779f70ba1c272e26287860a14e35e85acb5b76  ./app/public/f
 a51b6594bdda5d76e047259fb1fcaf7af2eb227cac553b4eb1cffa8328784c9c  ./app/public/fonts/ibm-plex-mono-latin-700-normal.woff2
 710ddd91f10abb228d071369b185393ea3f85f3619e27e55c5c6744cbb263f5d  ./app/public/icon-192.png
 6ca38c1664c2912195392a88b337e38ac04d33a7cbef6bd2e81aaba4498e3f3c  ./app/public/icon-512.png
-c0c86808a4741053157b7e57385fffdbd65448cbe9bb37a7392d2d2025d813e5  ./app/public/llms.txt
+3fd2fdca38310424c8fc07cec04d8d3776b6ee903ac0068a2daf79ee7cc61579  ./app/public/llms.txt
 9f44c32016894515e97874ffeb17b9d117aec6da482ee9445000108fae983f61  ./app/public/proposals/additive-upgrade.b64
 c68072edfeee0a9de1b5b58e4f1b79c3d578ba1aecde5f82d48464aedfe1059b  ./app/public/proposals/config-timelock-create.b64
 932c980b8e0d5d349244d2a395eba43a4382d5f238f6ed524dd9c268da0525d8  ./app/public/proposals/config-timelock-v4.b64
@@ -141,7 +141,7 @@ fee3a6663fd891255eca17960a848e22bf6e958c7ff0d1d1b1179dd24e80be79  ./app/public/w
 2521690b7339fd47badd26fe80011133bfb4e51eaaf425bf29923d4e489d2946  ./app/scripts/.cart-fixture.json
 ae03a3fba7899074fd8846b7ccf30d98c445ed3ec1442e8f3f049abe9a2a310d  ./app/scripts/.kiosk-fixture.json
 481dd79ea6c76e9c2b984d6a6485a9455f258913815b5303d680e2afb0f38bf5  ./app/scripts/_movecap.mjs
-81a1a16cde668c1970c301768b4304955a38ab7e268fd967d21e20141479c44a  ./app/scripts/a11y-smoke.mjs
+6203fe1b341b0a922330e452d47b2fdcd1ddeac46813217ade23cb63b7f47513  ./app/scripts/a11y-smoke.mjs
 1f99de14ce4cab6f8eeabcee8b50884f0bcbd25fa8d9298097c4cbbcf207529c  ./app/scripts/analytics-summary.mjs
 8c453779574c07d2e4ad18492df25d4f8084d51953a0ca8f9c829775ef349ced  ./app/scripts/brand-fixture.mjs
 bd4d2013b1a18175135677f465bc108dce666804d6e8b97549ae1bb8774149eb  ./app/scripts/brand-icons.py
@@ -198,7 +198,7 @@ beb6371be6fa5eb6fb9dd0e0e53705c45a94d4da15e2b4bbeedca173ef964dc6  ./app/shared/R
 9d653d42f5d5eadc59f03d346c898f0a9af74813edc4ed291c90ab571dc3b454  ./app/shared/settlement-v2.json
 572c0253dddd1899aa7cf3ca0a5ce85efa8c1e00560f19dd37b8574913313777  ./app/shared/signature-domain.js
 559c530e8d17fe71a503a8cddb1aadf0cafec08e59854d9d15ae694ecb7afaf2  ./app/shared/sui-networks.json
-e13140118207e60a0438cc032f9d7ca778bea13b30293e8a33439e87800724de  ./app/src/App.tsx
+3fa95f464e03192b419570652fe854f1aab3cffbf3b7a518f19622f8ce58e200  ./app/src/App.tsx
 39b9004c8abb910ebd62429c069bdc4748882ad17a8afaac24bd4eea1171de29  ./app/src/clientRegistry.ts
 d1186ab78807974698eb13b64d14268952adfeefc40f8ab8abfcb7931a16bffc  ./app/src/components/AccountMenu.tsx
 12ff36dfb549a77514d61c8b2a1a33730b6b629dcd5a5b80ee37e4495c161211  ./app/src/components/AddressChip.tsx
@@ -304,7 +304,7 @@ e069c9aaef2ba794c45d558ba50b7896ba50ef89eca52f937650ed41206bed4b  ./app/src/page
 823a0c434a1b2d5858637c7bfef63861e85a1eb1a1887f793c5a6959515699cf  ./app/src/pages/ChatPage.tsx
 5da84ce99cba0475b7f62be934639db515c6e2c38cac931a6aeaa3958733da31  ./app/src/pages/CollectionPage.tsx
 f7451f582939b94a359383b5320a518dc1f8af3adefe9f727d234b781821ebb5  ./app/src/pages/DemoPage.tsx
-683b71a8f1d40a4a1c85f5131e9faf189052f27af21c405762a4ad9019dca614  ./app/src/pages/DocsPage.tsx
+4efc1fdb8e540f64769a2a4d26b1d11bbb83ef57945da915c40d65b3e020cc42  ./app/src/pages/DocsPage.tsx
 2ac9b3df3995cab5e65087260b448fab6e183d4dc1e842eadd73b42981ac38f9  ./app/src/pages/ItemPage.tsx
 83255431277ea719877193a68aa5ce83a65a9b232c16c3a7e0a63092301444d4  ./app/src/pages/ItemPassportPage.tsx
 e5f7ca4eebe60e61a6a192ca51ba10dd8d164bf16346bae1e2ab5070015ae5b7  ./app/src/pages/MarketPage.tsx
@@ -315,12 +315,14 @@ e5f7ca4eebe60e61a6a192ca51ba10dd8d164bf16346bae1e2ab5070015ae5b7  ./app/src/page
 809bbc090ad27b3715983863929733813f03d5ea95de6ef4fad69cb2e231d3a8  ./app/src/pages/TermsPage.tsx
 cd16301f391faf986145ec3795b5da1cad0038fb1ea3853a468c88548711ff6d  ./app/src/pages/TradePage.tsx
 265d01d6e16c56aaed7a7fc55767ff449937ed2604ecf28399fdefedad3a8bdc  ./app/src/pages/TrustPage.tsx
+4a629409082c2567b1f75ed9bbd67299c840b6137192ea32fd9219deac5464e6  ./app/src/pages/WardPage.tsx
 f8a6edbf9bd0d9d6ad7f01c19012d8c4e767995b3d7825dbcb4cf8116c5080b8  ./app/src/pages/WindowPage.tsx
 95e10b117c31874f06ebb00612ecd51222b6c1a54849695c78e68def3c7ce41a  ./app/src/pages/authority.css
 768a413892978822c95ae2cd8f26368ceb683a7e10db316efc91f9400e236ba7  ./app/src/pages/collection.css
 ed146eb13b2413734fc60c8ed2bc93482af2aa5f30dfed5102d63067d0ed168e  ./app/src/pages/demo.css
 534390dc39f6999e40e95e607929fdbff4b844ad8de65a7a688fa63de279a78e  ./app/src/pages/docs.css
 474976377aa3a84f22b31f8081c44415b72f1841821c36ccb93eb40cc72ddf6a  ./app/src/pages/passport.css
+3b704a3484da51de07f15eefa1f62535085b517a6e6a51c31d96fc61d6a33a1b  ./app/src/pages/ward.css
 770bbe7100fcdec63526419621fc1b2874427492301fb35bcc0e8b9e369936e6  ./app/src/pages/window.css
 80cd6b2ef788e1a89e90f251f17e5ec040defd3dae1a2e7f324ad99b1fb2b4a6  ./app/src/styles.css
 8937b346cf87e170d7ca5d6ac2a775078f7dffff43b8338bf179a99513400660  ./app/src/styles/chat.css
@@ -334,7 +336,7 @@ e53515d69dbe42137fef60f49a8b78190398341b9b27183c90e16888f54f7c04  ./app/src/styl
 b385169623c3ab658570728c98c4cea92deeefff495ec06a6d391df50934bc90  ./app/src/styles/studio.css
 16b986aa8119644363c310d9b820fa3d0a4878685b0e0144b869bac3488abc16  ./app/src/styles/theme.css
 5d36f142aeca74e9ecf0d217fd2bd5d6ffd6e9e5716ff4be6e0d94097cc43ce8  ./app/tsconfig.json
-670907d1f7d4cd219bf5ff582843aca872b2515b84fa5a0de851a4b8f9e5c417  ./app/vercel.json
+4c1e06113bb47f794e0a7188155aed0a6b228411a26ca8ba7010f57dff73d958  ./app/vercel.json
 520678e46ed2096e1405ed076845aafff7f336fad73254a1401110a25a1977f5  ./app/vite.config.ts
 5577d6d22a120761f7a6b527afb1d6bba4ae35f453cf52b09bfd074b4dbaa8cc  ./docs/fee-minimums.md
 584b28c584c5b4946428fbe12f23fd8bf1e323e2480579c6dbaad64070fed091  ./docs/self-host.md

@@ -1,0 +1,71 @@
+.ward-page { min-height: 100vh; }
+.ward-page .skip-link { position: absolute; left: -999px; }
+.ward-page .skip-link:focus { left: 16px; top: 12px; z-index: 30; }
+.ward-content { max-width: 1080px; margin: 0 auto; padding: 52px 28px 96px; }
+.ward-hero { display: grid; grid-template-columns: minmax(0, 1fr) 430px; align-items: center; gap: 56px; padding-bottom: 48px; border-bottom: 1px solid var(--color-border-subtle); }
+.ward-kicker { margin: 0 0 12px; color: var(--color-accent); font: 700 10px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .16em; text-transform: uppercase; }
+.ward-title { margin: 0; color: var(--color-text); font: 400 clamp(50px, 5.9vw, 82px)/.94 var(--serif, Georgia, serif); letter-spacing: -.055em; }
+.ward-title em { color: var(--color-accent); font-style: normal; }
+.ward-lede { max-width: 610px; margin: 26px 0 0; color: var(--color-text-secondary); font-size: 19px; line-height: 1.58; }
+.ward-status { margin: 22px 0 0; color: var(--color-text-muted); font: 10px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; }
+.ward-figure { margin: 0; }
+.ward-sigil { display: block; width: 100%; height: auto; max-width: 470px; margin: 0 auto; overflow: visible; }
+.ward-figure figcaption { margin-top: 8px; color: var(--color-text-muted); font: 10px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; text-align: center; }
+.ward-figure figcaption span { color: var(--color-accent); margin-right: 8px; }
+.ward-ring, .ward-shield, .ward-window, .ward-window-line, .ward-axis, .ward-eye, .ward-core-line, .ward-core-ring { stroke: var(--color-text); }
+.ward-ring { opacity: .16; stroke-width: 1; }
+.ward-ring-outer { stroke-width: 1.5; opacity: .24; }
+.ward-shield { opacity: .12; stroke-width: 1.2; }
+.ward-window { fill: color-mix(in srgb, var(--color-accent) 6%, transparent); stroke: var(--color-accent); stroke-width: 2; }
+.ward-window-line { opacity: .3; stroke-width: 1; }
+.ward-eye { fill: var(--color-accent); stroke: none; }
+.ward-axis { opacity: .28; stroke-width: 1; }
+.ward-orbit { transform-origin: 320px 320px; animation: ward-turn 120s linear infinite; }
+.ward-orbit-line { stroke: var(--color-accent); stroke-width: 1.4; stroke-dasharray: 1 15; opacity: .55; }
+.ward-core { opacity: .62; }
+.ward-core-ring { stroke: var(--color-accent); stroke-width: 1.1; }
+.ward-core-line { stroke: var(--color-accent); stroke-width: 1.1; }
+.ward-node circle { fill: var(--color-surface); stroke: var(--color-accent); stroke-width: 1.2; }
+.ward-node text { fill: var(--color-text); font: 700 15px/1 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.ward-invocation { padding: 52px 0 54px; border-bottom: 1px solid var(--color-border-subtle); }
+.ward-invocation h2, .ward-section h2, .ward-honest h2, .ward-check h2 { margin: 0; color: var(--color-text); font: 400 clamp(34px, 4.2vw, 54px)/1.03 var(--serif, Georgia, serif); letter-spacing: -.04em; }
+.ward-invocation blockquote { margin: 28px 0 18px; padding: 0 0 0 26px; border-left: 2px solid var(--color-accent); }
+.ward-invocation blockquote p { margin: 0; color: var(--color-text); font: 400 clamp(24px, 3vw, 36px)/1.45 var(--serif, Georgia, serif); letter-spacing: -.02em; }
+.ward-small { margin: 0; color: var(--color-text-muted); font-size: 12px; line-height: 1.6; }
+.ward-section { padding: 52px 0 0; }
+.ward-section-lede { max-width: 690px; margin: 18px 0 0; color: var(--color-text-secondary); font-size: 15px; line-height: 1.65; }
+.ward-seals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 26px 0 0; background: var(--color-border-subtle); border: 1px solid var(--color-border-subtle); }
+.ward-seal { min-width: 0; padding: 20px 21px 22px; background: var(--color-surface); }
+.ward-seal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+.ward-seal-numeral { color: var(--color-accent); font: 700 11px/1 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .08em; }
+.ward-seal-mark { color: var(--color-accent); font-size: 13px; opacity: .7; }
+.ward-seal h3, .ward-outer h3 { margin: 0 0 10px; color: var(--color-text); font: 600 17px/1.2 var(--serif, Georgia, serif); letter-spacing: -.02em; }
+.ward-seal p, .ward-outer p { margin: 0; color: var(--color-text-secondary); font-size: 12px; line-height: 1.65; }
+.ward-seal code { display: block; margin-top: 16px; color: var(--color-text-muted); font: 9px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; overflow-wrap: anywhere; }
+.ward-outer-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; margin-top: 26px; background: var(--color-border-subtle); border: 1px solid var(--color-border-subtle); }
+.ward-outer { padding: 22px 24px; background: var(--color-surface); }
+.ward-outer h3 { font-size: 20px; }
+.ward-honest, .ward-check { display: grid; grid-template-columns: 1fr 1fr; gap: 44px; margin-top: 52px; padding: 30px 0; border-top: 1px solid var(--color-border-subtle); border-bottom: 1px solid var(--color-border-subtle); }
+.ward-honest p:not(.ward-kicker), .ward-check p:not(.ward-kicker) { margin: 16px 0 0; color: var(--color-text-secondary); font-size: 13px; line-height: 1.7; }
+.ward-honest h2, .ward-check h2 { font-size: clamp(28px, 3.2vw, 42px); }
+.ward-check pre { margin: 0; padding: 16px; overflow: auto; border: 1px solid var(--color-border-subtle); background: var(--color-surface-muted); }
+.ward-check code { color: var(--color-text); font: 11px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.ward-check .docs-links { margin-top: 14px; }
+@keyframes ward-turn { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+@media (max-width: 860px) {
+  .ward-hero { grid-template-columns: 1fr; gap: 28px; }
+  .ward-figure { max-width: 380px; margin: 0 auto; }
+  .ward-seals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .ward-content { padding: 34px 18px 64px; }
+  .ward-lede { font-size: 16px; }
+  .ward-seals, .ward-outer-grid, .ward-honest, .ward-check { grid-template-columns: 1fr; }
+  .ward-honest, .ward-check { gap: 0; }
+  .ward-check > div + div { margin-top: 22px; }
+  .ward-invocation blockquote p { font-size: 25px; }
+  .ward-invocation blockquote { padding-left: 18px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ward-orbit { animation: none; }
+}

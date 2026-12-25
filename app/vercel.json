@@ -166,6 +166,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/ward",
+      "destination": "/index.html"
+    },
+    {
       "source": "/agents",
       "destination": "/index.html"
     },

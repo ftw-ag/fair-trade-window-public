@@ -26,6 +26,7 @@ import TermsPage from './pages/TermsPage';
 import RecoveryPage from './pages/RecoveryPage';
 import ItemPassportPage from './pages/ItemPassportPage';
 import DocsPage from './pages/DocsPage';
+import WardPage from './pages/WardPage';
 import FeeSchedule from './components/FeeSchedule';
 import AccountMenu from './components/AccountMenu';
 import MobileTabBar from './components/MobileTabBar';
@@ -167,6 +168,7 @@ export default function App() {
   if (window.location.pathname === '/recover') return <RecoveryPage />;
   if (/^\/passport\/[0-9a-f]{64}$/.test(window.location.pathname)) return <ItemPassportPage />;
   if (window.location.pathname === '/docs') return <DocsPage />;
+  if (window.location.pathname === '/ward') return <WardPage />;
   {
     const offerPath = window.location.pathname.match(/^\/offer\/([0-9a-f]{64})$/i);
     if (offerPath) {

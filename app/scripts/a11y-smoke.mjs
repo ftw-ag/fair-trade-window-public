@@ -34,7 +34,7 @@ try {
   const context = await browser.newContext({ viewport: { width: 1200, height: 900 } });
   const page = await context.newPage();
   let failures = 0;
-  for (const path of ['/', '/trust', '/docs']) {
+  for (const path of ['/', '/trust', '/docs', '/ward']) {
     await page.goto(BASE + path, { waitUntil: 'networkidle', timeout: 60_000 });
     await page.waitForTimeout(500);
     const results = await new AxeBuilder({ page })

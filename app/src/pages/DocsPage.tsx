@@ -29,6 +29,10 @@ export default function DocsPage() {
               {group.items.map(([id, label]) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{label}</a>)}
             </section>
           ))}
+          <section>
+            <h2>The Ward</h2>
+            <a href="/ward" onClick={() => setOpen(false)}>Protocol ward</a>
+          </section>
           <div className="docs-nav-foot"><a href="/trust">Trust center</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></div>
         </aside>
         <article className="docs-body">
