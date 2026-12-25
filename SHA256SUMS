@@ -110,6 +110,7 @@ efb47a125a979b755401374c094df75ca1c08dbe19a93c3553f5686697d8a5d4  ./app/public/d
 e391f913cb9f6390733f06543d4397ce9706e226a05e3dae316c0c304670d9fd  ./app/public/demo/beasts/8.svg
 e1e175e33e6e33a68f65525c7d77979906ef2022da5c5c6faa6b63cc703a5b04  ./app/public/demo/beasts/9.jpg
 03f17a9be4862a5a391ea66339b0ada69daecc3dea047e3337a8092b6998d341  ./app/public/demo/beasts/9.svg
+fcfb64b65bb7b0e6f5d6c17ff9d95d1417c6ec3b27111c8c76c3e7c65ba9695b  ./app/public/docs/ftw-protocol-white-paper-v0.6.pdf
 3bfc49fa5b99d194988beeea6049de57ef852c2cad87e926d8ad7a449fba56e5  ./app/public/favicon-16.png
 260a12d346fe0b18c5b5a2a60f12dea370106ca172bbc343600696741818874c  ./app/public/favicon-32.png
 8ae4d1bbe47983be5ecff211b2f06cba4885b8e44778ea657093d40cf2b343f9  ./app/public/favicon.ico
@@ -120,7 +121,7 @@ c4d3deb734a27e6d0dc7a6b464779f70ba1c272e26287860a14e35e85acb5b76  ./app/public/f
 a51b6594bdda5d76e047259fb1fcaf7af2eb227cac553b4eb1cffa8328784c9c  ./app/public/fonts/ibm-plex-mono-latin-700-normal.woff2
 710ddd91f10abb228d071369b185393ea3f85f3619e27e55c5c6744cbb263f5d  ./app/public/icon-192.png
 6ca38c1664c2912195392a88b337e38ac04d33a7cbef6bd2e81aaba4498e3f3c  ./app/public/icon-512.png
-c0c86808a4741053157b7e57385fffdbd65448cbe9bb37a7392d2d2025d813e5  ./app/public/llms.txt
+538a4632f02eb489d0bb1c81c3128d3b11677b31d869e4da368bb18723715246  ./app/public/llms.txt
 9f44c32016894515e97874ffeb17b9d117aec6da482ee9445000108fae983f61  ./app/public/proposals/additive-upgrade.b64
 c68072edfeee0a9de1b5b58e4f1b79c3d578ba1aecde5f82d48464aedfe1059b  ./app/public/proposals/config-timelock-create.b64
 932c980b8e0d5d349244d2a395eba43a4382d5f238f6ed524dd9c268da0525d8  ./app/public/proposals/config-timelock-v4.b64
@@ -304,7 +305,7 @@ e069c9aaef2ba794c45d558ba50b7896ba50ef89eca52f937650ed41206bed4b  ./app/src/page
 823a0c434a1b2d5858637c7bfef63861e85a1eb1a1887f793c5a6959515699cf  ./app/src/pages/ChatPage.tsx
 5da84ce99cba0475b7f62be934639db515c6e2c38cac931a6aeaa3958733da31  ./app/src/pages/CollectionPage.tsx
 f7451f582939b94a359383b5320a518dc1f8af3adefe9f727d234b781821ebb5  ./app/src/pages/DemoPage.tsx
-683b71a8f1d40a4a1c85f5131e9faf189052f27af21c405762a4ad9019dca614  ./app/src/pages/DocsPage.tsx
+26a10f3ff2eb299d11eb9f6824a4235c4c4fffc5b9d99128df829bb8ec18b856  ./app/src/pages/DocsPage.tsx
 2ac9b3df3995cab5e65087260b448fab6e183d4dc1e842eadd73b42981ac38f9  ./app/src/pages/ItemPage.tsx
 83255431277ea719877193a68aa5ce83a65a9b232c16c3a7e0a63092301444d4  ./app/src/pages/ItemPassportPage.tsx
 e5f7ca4eebe60e61a6a192ca51ba10dd8d164bf16346bae1e2ab5070015ae5b7  ./app/src/pages/MarketPage.tsx
