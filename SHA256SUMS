@@ -227,7 +227,7 @@ a828f4fd30fc288585efe9dd31be4dbc544d48c31a78a87eb2eb7bbbe7cb6756  ./app/src/comp
 8353addd3e70b1d5b747c80b783c7167cf8c20bc4ae388b613248cee5c019ae2  ./app/src/components/MetalGradeCard.tsx
 ce537507d52baab8e5c4f965f1ac4d765051d1cad8b571af23b548cfa53fcc94  ./app/src/components/MobileTabBar.tsx
 65d86b1d8f36cb1e93a7bec4fa319a8fae19f3ae83d64cb89d638194ea1584ed  ./app/src/components/OfferGrid.tsx
-2a9570e76a7e6b5a7d6a085f9dc522ba1fd6a0f960d6b6f6cc14a01bb4b05ac1  ./app/src/components/OfferShareCard.tsx
+5c511919bcf7b827099a0abf2e2b2c488e2751a44993df4de50276b3fa6127e2  ./app/src/components/OfferShareCard.tsx
 bdb6c17a494ca89c3e5d7aa368e9321f13a4a68226cd663cf3e4761a7301232a  ./app/src/components/OfferSlot.tsx
 a9f3cb39245d3e16488a4dab62ecefffc25ec7b3cc80bb99dc51dc3642d9738a  ./app/src/components/ParticipantsBar.tsx
 5f6386db69b12bcfe0fead0734c864679e42d0a86d22ed9646bccef12e5b5638  ./app/src/components/PriceList.tsx
