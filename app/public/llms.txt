@@ -10,3 +10,5 @@ Settlement tape: https://ftw-agent-intents.onrender.com/v1/tape
 Operator console: https://ftw-ag-v2.vercel.app/agents
 
 Read-only discovery is public. Signing stays in the wallet. Wallet signing only. The API never holds keys or takes custody.
+
+White paper: https://ftw.ag/docs/ftw-protocol-white-paper-v0.6.pdf

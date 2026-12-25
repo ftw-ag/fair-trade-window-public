@@ -1796,6 +1796,12 @@ export default function TradePage({ address, onViewInventory, onRoomActiveChange
         <div className="lobby-card otc-hero lobby-square-card">
           <div className="lobby-brand">FAIR TRADE <span>WINDOW</span></div>
           <div className="lobby-square-grabber" aria-hidden="true" />
+          {windowHandoff && (
+            <div className="intent-handoff-banner" role="status">
+              <div><span className="eyebrow">OFFER TERMS · FOR REFERENCE</span><strong>{windowHandoff.give} → {windowHandoff.want}</strong><small>{windowHandoff.pair} · {windowHandoff.rate} · {windowHandoff.age} · Build the same basket and sign a Trade Window to settle.</small></div>
+              <button className="btn ghost small" onClick={() => { sessionStorage.removeItem('ftw-window-handoff'); setWindowHandoff(null); }}>Dismiss</button>
+            </div>
+          )}
           <div className="lobby-mobile-tabs" role="group" aria-label={t('lobby.newTrade')}>
             <button type="button" className={lobbyMobileTab === 'create' ? 'on' : ''} aria-pressed={lobbyMobileTab === 'create'} onClick={() => setLobbyMobileTab('create')}>
               {t('lobby.createTab')}
@@ -2171,7 +2177,7 @@ export default function TradePage({ address, onViewInventory, onRoomActiveChange
     <main className={`trade-page classic-layout${localMode ? ' local-mode' : ''}`}>
       {windowHandoff && (
         <div className="intent-handoff-banner" role="status">
-          <div><span className="eyebrow">FROM THE WINDOW</span><strong>{windowHandoff.give} → {windowHandoff.want}</strong><small>{windowHandoff.pair} · {windowHandoff.rate} · {windowHandoff.age}</small></div>
+          <div><span className="eyebrow">OFFER TERMS · FOR REFERENCE</span><strong>{windowHandoff.give} → {windowHandoff.want}</strong><small>{windowHandoff.pair} · {windowHandoff.rate} · {windowHandoff.age} · Build the same basket and sign a Trade Window to settle.</small></div>
           <button className="btn ghost small" onClick={() => { sessionStorage.removeItem('ftw-window-handoff'); setWindowHandoff(null); }}>Dismiss</button>
         </div>
       )}
