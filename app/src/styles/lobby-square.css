@@ -212,7 +212,8 @@
 }
 .lobby-square-card .recent-room:hover:not(:disabled) {
   border-color: var(--gold);
-  background: #f7f3ea;
+  background: var(--color-surface-muted);
+  color: var(--color-text);
 }
 
 @media (max-width: 700px) {
