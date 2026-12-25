@@ -4,6 +4,7 @@ import { suiClient } from '../lib/sui';
 import { useWallet } from '../lib/wallet';
 import { MEME_TEMPLATE } from '../lib/memeTemplate';
 import { rememberCurrency } from '../lib/coinRegistry';
+import { FAUCET_URL } from '../config';
 
 /**
  * Testnet memecoin maker. Each user publishes their own `MEME` package from a
@@ -24,6 +25,7 @@ export default function MemeMint({
   const [supply, setSupply] = useState('1000000000');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+  const [needsGas, setNeedsGas] = useState(false);
   const [note, setNote] = useState('');
   const [created, setCreated] = useState('');
 
@@ -37,6 +39,7 @@ export default function MemeMint({
     }
     setBusy(true);
     setError('');
+    setNeedsGas(false);
     setNote('Publishing your token package…');
     setCreated('');
     try {
@@ -92,7 +95,13 @@ export default function MemeMint({
       setNote(`Created ${cleanSymbol} · ${cleanName}`);
       await onMinted();
     } catch (e) {
-      setError(e instanceof Error ? e.message : String(e));
+      const message = e instanceof Error ? e.message : String(e);
+      if (/insufficient SUI|gas selection|required budget/i.test(message)) {
+        setNeedsGas(true);
+        setError('This wallet is short on testnet SUI for launch gas. Top up from the testnet faucet and try again.');
+      } else {
+        setError(message);
+      }
       setNote('');
     } finally {
       setBusy(false);
@@ -136,7 +145,14 @@ export default function MemeMint({
           Approve both signatures — publish, then mint and register.
         </p>
       </div>
-      {error && <div className="error">{error}</div>}
+      {error && (
+        <div className="error">
+          {error}
+          {needsGas && (
+            <> <a href={FAUCET_URL} target="_blank" rel="noreferrer">Open the testnet faucet ↗</a></>
+          )}
+        </div>
+      )}
       {note && <p className="hint mono">{note}</p>}
       {created && (
         <div className="meme-created">
@@ -147,6 +163,9 @@ export default function MemeMint({
       <p className="hint generic-mint-note">
         Testnet only. Publishing costs gas. Supply is burn-only and admin caps are consumed;
         FTW never takes mint authority. The coin is registered natively with Sui.
+      </p>
+      <p className="hint">
+        Need testnet SUI for gas? <a href={FAUCET_URL} target="_blank" rel="noreferrer">Open the Sui testnet faucet ↗</a>
       </p>
     </section>
   );
