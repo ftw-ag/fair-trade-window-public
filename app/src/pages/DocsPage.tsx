@@ -1,15 +1,27 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import './docs.css';
 
 const NAV = [
   { group: 'Getting started', items: [['overview', 'Overview'], ['quickstart', 'Quickstart'], ['settlement', 'Offers & settlement']] },
   { group: 'Trust & evidence', items: [['passport', 'Item passports'], ['authentication', 'Authentication'], ['custody', 'Custody'], ['receipts', 'Receipts & lineage']] },
   { group: 'Build', items: [['agents', 'Agents & MCP'], ['tokens', 'Token registry'], ['api', 'API reference']] },
+  { group: 'Research', items: [['paper', 'Protocol paper']] },
   { group: 'Safety', items: [['security', 'Security model'], ['legal', 'Legal']] },
 ];
 
 export default function DocsPage() {
   const [open, setOpen] = useState(false);
+  useEffect(() => {
+    const go = () => {
+      if (!window.location.hash) return;
+      const id = decodeURIComponent(window.location.hash.slice(1));
+      const target = document.getElementById(id);
+      if (target) requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+    };
+    go();
+    window.addEventListener('hashchange', go);
+    return () => window.removeEventListener('hashchange', go);
+  }, []);
   return (
     <main className="docs-page">
       <header className="docs-header">
@@ -17,6 +29,7 @@ export default function DocsPage() {
         <nav className="docs-tabs" aria-label="Documentation sections">
           <a className="on" href="/docs">Documentation</a>
           <a href="/agents">API reference</a>
+          <a href="/docs/ftw-protocol-white-paper-v0.6.pdf" target="_blank" rel="noreferrer">White paper ↗</a>
         </nav>
         <button className="docs-menu-toggle" type="button" onClick={() => setOpen((value) => !value)} aria-expanded={open}>Sections</button>
       </header>
@@ -36,6 +49,14 @@ export default function DocsPage() {
           <h1>FTW Docs</h1>
           <p className="docs-lede">Non-custodial offers and atomic settlement for unique digital assets on Sui.</p>
           <div className="docs-callout"><strong>Testnet only.</strong> These docs describe the pre-audit interface. Do not use real funds or treat any record as legal title.</div>
+
+          <section id="paper">
+            <p className="docs-kicker">PROTOCOL PAPER · V0.6</p>
+            <h2>The Fair Trade Window Protocol</h2>
+            <p>Settlement for assets that can’t be listed. A plain-language working paper on the model, rules, guarantee, issuer boundary and public tape behind FTW.</p>
+            <p className="docs-note">Published by <strong>FTW Protocol Research</strong>. Created and conceived by <strong>Frank Vanguard</strong>. 23 pages · PDF.</p>
+            <div className="docs-links"><a href="/docs/ftw-protocol-white-paper-v0.6.pdf" target="_blank" rel="noreferrer">Read the paper — PDF ↗</a><a href="mailto:hello@ftw.ag?subject=Protocol%20white%20paper%20review">Send review notes</a></div>
+          </section>
 
           <section id="overview">
             <h2>Overview</h2>
@@ -110,7 +131,7 @@ export default function DocsPage() {
 
           <section id="tokens">
             <h2>Token registry</h2>
-            <p>Recognition is an exact Move-type allowlist, not a symbol check. Recognized tokens show a <strong>gold seal</strong> beside the ticker—press it for a quick verification summary—while other tokens are labeled <strong>Unrecognized</strong>. The full coin type is always exposed.</p>
+            <p>Recognition is an exact Move-type allowlist, not a symbol check. Recognized tokens show the <strong>FTW security mark</strong> beside the ticker—press it for a quick verification summary—while other tokens are labeled <strong>Unrecognized</strong>. The full coin type is always exposed.</p>
             <p>A 2-of-3 multisig governs registry changes. An unsigned manifest is ignored by the runtime; the compiled release fallback remains.</p>
             <div className="docs-links"><a href="/.well-known/token-registry.json">View the public registry JSON →</a></div>
           </section>
