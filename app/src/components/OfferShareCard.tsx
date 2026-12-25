@@ -59,10 +59,11 @@ export default function OfferShareCard({ offer, onClose }: { offer: ShareOffer; 
     if (!cardRef.current) throw new Error('Card not ready');
     const { toPng } = await import('html-to-image');
     const imagePlaceholder = await localImageDataUrl(safeImageUrl(offer.image));
+    const backgroundColor = window.getComputedStyle(cardRef.current).backgroundColor || '#080604';
     return toPng(cardRef.current, {
       pixelRatio: 2,
       cacheBust: false,
-      backgroundColor: '#080604',
+      backgroundColor,
       imagePlaceholder: imagePlaceholder || OFFER_IMAGE_PLACEHOLDER,
       onImageErrorHandler: () => undefined,
     });
