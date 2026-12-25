@@ -12,7 +12,6 @@ export type ShareOffer = {
   want: string;
   image?: string;
   signer?: string;
-  privacy?: string;
   views?: number;
   shares?: number;
   takes?: number;
@@ -137,12 +136,12 @@ export default function OfferShareCard({ offer, onClose }: { offer: ShareOffer; 
             </div>
           </div>
           <div className="offer-share-foot">
-            <a className="offer-share-foot-link" href={url} target="_blank" rel="noreferrer">{cardMode === 'wanted' ? 'OFFERING THIS' : 'TAKE THE OTHER SIDE'} →</a>
+            <a className="offer-share-foot-link" href={url} target="_blank" rel="noreferrer">VIEW THIS OFFER →</a>
             <a className="offer-share-link" href={url} target="_blank" rel="noreferrer">{displayUrl}</a>
           </div>
         </div>
-        <p className="offer-share-note">A signed OTC offer. No gas to share. Settlement happens only when both sides accept.</p>
-        <p className="offer-share-stats">{offer.views ?? 0} views · {offer.shares ?? 0} shares · {offer.takes ?? 0} takes · {offer.settled ?? 0} settled</p>
+        <p className="offer-share-note">A signed intent. No gas to share. Settlement happens only in a Trade Window.</p>
+        <p className="offer-share-stats">{offer.views ?? 0} views · {offer.shares ?? 0} shares · {offer.takes ?? 0} claims · {offer.settled ?? 0} settled</p>
         <div className="offer-share-actions">
           <a className="btn primary" onClick={() => void trackShare()} href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`} target="_blank" rel="noreferrer">Share to X</a>
           <a className="btn secondary" onClick={() => void trackShare()} href={`https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}`} target="_blank" rel="noreferrer">Telegram</a>

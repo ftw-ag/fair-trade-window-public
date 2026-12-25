@@ -31,8 +31,8 @@ export default function TokenVerificationGuide({ verification, onClose }: { veri
             <img
               className="token-verification-guide-seal"
               src={sealZoomed
-                ? '/brand/ftw-recognized-seal-large.png?v=20261222-ftw-pattern'
-                : '/brand/ftw-recognized-seal.png?v=20261222-ftw-pattern'}
+                ? '/brand/ftw-recognized-seal-large.png?v=20261225-security-mark'
+                : '/brand/ftw-recognized-seal.png?v=20261225-security-mark'}
               alt=""
               width={sealZoomed ? 512 : 56}
               height={sealZoomed ? 512 : 56}
@@ -63,7 +63,7 @@ export default function TokenVerificationGuide({ verification, onClose }: { veri
         <p className="token-verification-caveat">Identity verified — not a safety guarantee. Price, liquidity and issuer controls still need your own review.</p>
 
         <div className="token-verification-links">
-          <a href="/docs#tokens">Read the registry rules →</a>
+          <a href="/docs#tokens">How token recognition works →</a>
         </div>
       </div>
     </div>,
