@@ -17,9 +17,14 @@
   .side { padding: 7px; border-radius: 8px; }
   .side h3, .side-total { display: none; }
   .side .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: auto; gap: 4px; }
-  .side .grid.items-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .side .grid.items-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: auto; }
+  .side .grid.items-4 .slot { height: auto; aspect-ratio: 1; min-height: 0; }
   .side .slot { width: 100%; height: 58px; min-height: 58px; border-radius: 6px; }
   .side .slot-img { height: 26px; }
+  .side .slot.has-image { display: block; padding: 0; background: #17120b; }
+  .side .slot.has-image .slot-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 0; }
+  .side .slot.has-image::after { content: ''; position: absolute; inset: 38% 0 0; background: linear-gradient(180deg, transparent, rgba(8,6,3,.9)); pointer-events: none; z-index: 1; }
+  .side .slot.has-image .slot-name { position: absolute; left: 5px; right: 5px; bottom: 4px; z-index: 2; text-align: left; font-size: 7px; color: #f5efe2; text-shadow: 0 1px 6px rgba(0,0,0,.8); }
   .side .slot-name { font-size: 7px; -webkit-line-clamp: 2; }
   .side .slot-sub, .side .slot-type { display: none; }
   .side .trade-add-item { font-size: var(--font-micro); padding: 2px 0; }
@@ -830,16 +835,16 @@
   .trade-window .side .grid.items-9 .slot-img { height: 58px; }
 }
 
-/* Single-item web offer: full-bleed image, metadata overlaid. */
+/* Image-bearing offer cells: full-bleed image, metadata overlaid. */
 @media (min-width: 601px) {
-  .trade-window .side .grid.items-1 .slot {
+  .trade-window .side .grid .slot.has-image {
     display: block;
     padding: 0;
     min-height: 0;
     aspect-ratio: 1;
     background: #17120b;
   }
-  .trade-window .side .grid.items-1 .slot-img {
+  .trade-window .side .grid .slot.has-image .slot-img {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -848,7 +853,7 @@
     border-radius: 0;
     z-index: 0;
   }
-  .trade-window .side .grid.items-1 .slot::after {
+  .trade-window .side .grid .slot.has-image::after {
     content: '';
     position: absolute;
     inset: 45% 0 0;
@@ -856,7 +861,7 @@
     pointer-events: none;
     z-index: 1;
   }
-  .trade-window .side .grid.items-1 .slot-name {
+  .trade-window .side .grid .slot.has-image .slot-name {
     position: absolute;
     left: 10px;
     right: 10px;
@@ -867,7 +872,7 @@
     color: #f5efe2;
     text-shadow: 0 1px 8px rgba(0,0,0,.8);
   }
-  .trade-window .side .grid.items-1 .slot-type {
+  .trade-window .side .grid .slot.has-image .slot-type {
     position: absolute;
     left: 10px;
     right: 10px;
@@ -876,7 +881,7 @@
     text-align: left;
     color: #c9bda9;
   }
-  .trade-window .side .grid.items-1 .slot-expand {
+  .trade-window .side .grid .slot.has-image .slot-expand {
     top: 8px;
     right: 8px;
     z-index: 3;
