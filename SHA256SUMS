@@ -325,7 +325,7 @@ ed146eb13b2413734fc60c8ed2bc93482af2aa5f30dfed5102d63067d0ed168e  ./app/src/page
 770bbe7100fcdec63526419621fc1b2874427492301fb35bcc0e8b9e369936e6  ./app/src/pages/window.css
 80cd6b2ef788e1a89e90f251f17e5ec040defd3dae1a2e7f324ad99b1fb2b4a6  ./app/src/styles.css
 8937b346cf87e170d7ca5d6ac2a775078f7dffff43b8338bf179a99513400660  ./app/src/styles/chat.css
-dc9726a3d3b4ffca748b4d787d08eaf599a9f162b5c02c60866e26c524ba7464  ./app/src/styles/components.css
+48e35a48e5a08a9480fd2145b1c82d865e772e6793cf678894eb6c0f3184fb74  ./app/src/styles/components.css
 d3c188953c6c74bc51f067d34f4e3237c956c49e5e153a5f7253853de8ab3c35  ./app/src/styles/desktop-dock.css
 a089c557debb309e0f08ba7663aab0595b21bffb7b5702ac693bb33786648119  ./app/src/styles/foundation.css
 e9a792cf058a4cc4b1586a5e550f595883214c2a873bcd7a659be7ba63be1d89  ./app/src/styles/light-theme.css
