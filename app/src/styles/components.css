@@ -17,6 +17,7 @@
   .side { padding: 7px; border-radius: 8px; }
   .side h3, .side-total { display: none; }
   .side .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: auto; gap: 4px; }
+  .side .grid.items-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .side .slot { width: 100%; height: 58px; min-height: 58px; border-radius: 6px; }
   .side .slot-img { height: 26px; }
   .side .slot-name { font-size: 7px; -webkit-line-clamp: 2; }

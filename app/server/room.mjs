@@ -43,7 +43,7 @@ const ROOM_USE_PG = Boolean(ROOM_PG_URL);
 let pgPool = null;
 let pgListener = null;
 const ROOM_TTL_MS = Number(process.env.ROOM_TTL_MS || 24 * 60 * 60 * 1000);
-const MAX_ITEMS = 9;
+const MAX_ITEMS = 4;
 const SUI_NETWORK = process.env.SUI_NETWORK === 'mainnet' ? 'mainnet' : 'testnet';
 const SUI_NETWORK_DEFAULTS = JSON.parse(readFileSync(new URL('../shared/sui-networks.json', import.meta.url), 'utf8'))[SUI_NETWORK];
 const SUI_RPC_URL = process.env.SUI_RPC_URL || SUI_NETWORK_DEFAULTS.rpc;

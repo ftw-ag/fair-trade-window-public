@@ -168,7 +168,7 @@ e56e5ac722c2cea743618e7795e93a89929a529e706b47948150da561d9d8468  ./app/scripts/
 404c04838c6b99f88d5ab907860429fbd45dc6c5baae004b1be74b37ad38f502  ./app/scripts/room-http.test.mjs
 8a34653ac093845ca43a313e40a977cbeab9768d79f4bf355ba3619e86935a24  ./app/scripts/room-sale-fixture.mjs
 f1c1ce15e33b0c3a4e6d57d1889709e6bca4398014e9419c56a5b6f1954ae814  ./app/scripts/room-security-regression.mjs
-081e8443e0a90e01aa255bf4a8da0c85453d7f87045a8f0c0be8b2d4374185c3  ./app/scripts/room-test.mjs
+854c1e7df3c10b9e9faafe2fa71e76f8fd1080d63e2d096d9c40d68d26efdd71  ./app/scripts/room-test.mjs
 ad1a1a5c0f629e7e9f21d2bfe6ece46163e27c0c302c29e5d3bd783dbb41a1fe  ./app/scripts/safe-url.test.mjs
 4b7ed290cea2c71511ba9cc254cb59bfb60ab66a6a1894998e2719ec9e60dfab  ./app/scripts/security-monitor.mjs
 12fa4791cc7e8b651e830f1b2d74b4b37884db91f1707676b7e3cad030d89030  ./app/scripts/security-smoke.mjs
@@ -191,7 +191,7 @@ d61b177220dc09d78a9aa108dad389e0431be76a9eca6a15a78bdcbb397c3d11  ./app/server/r
 ad2562eb1f3509a5c6e1cbafc4b9de2809b3ade644c56b710091f56ad225482f  ./app/server/rfq.test.mjs
 aa00b1c178e4f45dc74675704c4a80bf484c9adb8240067313440dbfb450ed02  ./app/server/room-item.mjs
 6f1a5e033a91c8fc8653936093e1e29e7dc2c2ddca65d614d102c72302164625  ./app/server/room-item.test.mjs
-c2c32c2daf650e854bc492d56d4ba273802e1c089d55d312d736a30fe802619e  ./app/server/room.mjs
+f53cb8bed297f60a22161133352bb8fc0460ee2992ee09225f507e19c0a82e27  ./app/server/room.mjs
 243711630b8b4a592fca47810c4e97eb52740502852cbcef0cb1d21170919c11  ./app/server/session-terms.mjs
 2ef763c61c9639f7d7003c9cb68edc60b3fe04c17b6af1982dcc2b318ef78c3d  ./app/server/session-terms.test.mjs
 beb6371be6fa5eb6fb9dd0e0e53705c45a94d4da15e2b4bbeedca173ef964dc6  ./app/shared/README.md
@@ -314,7 +314,7 @@ cecf8bff9233dc8199f867240e80cb7a26c440fef3fdfeed36534dfcd3d5ad39  ./app/src/page
 33cd89d75b6bddc5fc65d8b0408ccf4fd530ac280894b4bf3ca9dd681537b00f  ./app/src/pages/PublicKeyPage.tsx
 9ea95355ab23ee8fbd7ebb16dc20b7fb4a3916b23ba792b8d1c4e66dd8c55c11  ./app/src/pages/RecoveryPage.tsx
 809bbc090ad27b3715983863929733813f03d5ea95de6ef4fad69cb2e231d3a8  ./app/src/pages/TermsPage.tsx
-37792ccf6cdfccf6e92fe969700741114c537eee355b4587feed8e0b2de5f966  ./app/src/pages/TradePage.tsx
+f4bf896ef6afcc2f3d45c40fbad6a87292db4e977300a049e748ecd62be3aaab  ./app/src/pages/TradePage.tsx
 265d01d6e16c56aaed7a7fc55767ff449937ed2604ecf28399fdefedad3a8bdc  ./app/src/pages/TrustPage.tsx
 c56c1c8597f46d569cb0eeab0f2d64dfcb1df078062a43060c60d1606af92182  ./app/src/pages/WindowPage.tsx
 95e10b117c31874f06ebb00612ecd51222b6c1a54849695c78e68def3c7ce41a  ./app/src/pages/authority.css
@@ -325,9 +325,9 @@ ed146eb13b2413734fc60c8ed2bc93482af2aa5f30dfed5102d63067d0ed168e  ./app/src/page
 770bbe7100fcdec63526419621fc1b2874427492301fb35bcc0e8b9e369936e6  ./app/src/pages/window.css
 80cd6b2ef788e1a89e90f251f17e5ec040defd3dae1a2e7f324ad99b1fb2b4a6  ./app/src/styles.css
 8937b346cf87e170d7ca5d6ac2a775078f7dffff43b8338bf179a99513400660  ./app/src/styles/chat.css
-ff49a3b5aa231f75c138d0b4feb16634726c1dce280b45a4dd8121f99f9b13dd  ./app/src/styles/components.css
+1762a442cdfae0864e163320ec3214cb77dc94fc250de6f43cda5f3b8b3df2fc  ./app/src/styles/components.css
 d3c188953c6c74bc51f067d34f4e3237c956c49e5e153a5f7253853de8ab3c35  ./app/src/styles/desktop-dock.css
-1c127f7a353fa047c152389cc95d2350fe836490ec5cb8fb1d194a57eb138993  ./app/src/styles/foundation.css
+a089c557debb309e0f08ba7663aab0595b21bffb7b5702ac693bb33786648119  ./app/src/styles/foundation.css
 eea38a03113d26802f134d8d6045d98aeff74032f4f6dc46556667857ca49d2f  ./app/src/styles/light-theme.css
 b08d663616a4c6965c487c9b7978a92371f41bdee86136958894c166933ab372  ./app/src/styles/lobby-square.css
 d804b45a270de53d68338ea64ad04aa5eb2552ff9c413eb3c237434fa90ab6d1  ./app/src/styles/local-swap-light.css
