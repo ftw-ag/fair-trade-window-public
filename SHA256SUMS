@@ -229,7 +229,7 @@ a828f4fd30fc288585efe9dd31be4dbc544d48c31a78a87eb2eb7bbbe7cb6756  ./app/src/comp
 ce537507d52baab8e5c4f965f1ac4d765051d1cad8b571af23b548cfa53fcc94  ./app/src/components/MobileTabBar.tsx
 b335d4919c62a4c88220f858921c84a752cca054961f21689282020f4ea11460  ./app/src/components/OfferGrid.tsx
 02155a10205d6da48756e0311ce3a940ec1fcbe7e3f950f9f747f225709d6322  ./app/src/components/OfferShareCard.tsx
-9d8f256512064256ab271f04770f44c5bd4be7cf8d21e4babe204378e10ccc65  ./app/src/components/OfferSlot.tsx
+21ad17d0dfe73d12e7b4b034ffc54b839e3c47661cc64c29d93e8bc0245d2ced  ./app/src/components/OfferSlot.tsx
 a9f3cb39245d3e16488a4dab62ecefffc25ec7b3cc80bb99dc51dc3642d9738a  ./app/src/components/ParticipantsBar.tsx
 5f6386db69b12bcfe0fead0734c864679e42d0a86d22ed9646bccef12e5b5638  ./app/src/components/PriceList.tsx
 f60ad1be8f64b6850b4249c06be4d1db4eae496aa2ccac87225581f597545a64  ./app/src/components/PriceSheet.tsx
@@ -325,10 +325,10 @@ ed146eb13b2413734fc60c8ed2bc93482af2aa5f30dfed5102d63067d0ed168e  ./app/src/page
 770bbe7100fcdec63526419621fc1b2874427492301fb35bcc0e8b9e369936e6  ./app/src/pages/window.css
 80cd6b2ef788e1a89e90f251f17e5ec040defd3dae1a2e7f324ad99b1fb2b4a6  ./app/src/styles.css
 8937b346cf87e170d7ca5d6ac2a775078f7dffff43b8338bf179a99513400660  ./app/src/styles/chat.css
-1762a442cdfae0864e163320ec3214cb77dc94fc250de6f43cda5f3b8b3df2fc  ./app/src/styles/components.css
+dc9726a3d3b4ffca748b4d787d08eaf599a9f162b5c02c60866e26c524ba7464  ./app/src/styles/components.css
 d3c188953c6c74bc51f067d34f4e3237c956c49e5e153a5f7253853de8ab3c35  ./app/src/styles/desktop-dock.css
 a089c557debb309e0f08ba7663aab0595b21bffb7b5702ac693bb33786648119  ./app/src/styles/foundation.css
-eea38a03113d26802f134d8d6045d98aeff74032f4f6dc46556667857ca49d2f  ./app/src/styles/light-theme.css
+e9a792cf058a4cc4b1586a5e550f595883214c2a873bcd7a659be7ba63be1d89  ./app/src/styles/light-theme.css
 b08d663616a4c6965c487c9b7978a92371f41bdee86136958894c166933ab372  ./app/src/styles/lobby-square.css
 d804b45a270de53d68338ea64ad04aa5eb2552ff9c413eb3c237434fa90ab6d1  ./app/src/styles/local-swap-light.css
 e53515d69dbe42137fef60f49a8b78190398341b9b27183c90e16888f54f7c04  ./app/src/styles/room.css

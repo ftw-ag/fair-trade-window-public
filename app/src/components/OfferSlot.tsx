@@ -38,7 +38,7 @@ export default function OfferSlot({ item, onClick, title, onPreview, addLabel = 
   return (
     <button
       type="button"
-      className={`slot${item ? ' filled' : ''}${!item && onClick ? ' empty-add' : ''}${item?.bundle ? ' bundle' : ''}${slab ? ` slab-slot slab-${item?.slabScore != null ? gradeLabel(item.slabScore).toLowerCase() : 'gold'}` : ''}`}
+      className={`slot${item ? ' filled' : ''}${item?.image ? ' has-image' : ''}${!item && onClick ? ' empty-add' : ''}${item?.bundle ? ' bundle' : ''}${slab ? ` slab-slot slab-${item?.slabScore != null ? gradeLabel(item.slabScore).toLowerCase() : 'gold'}` : ''}`}
       onClick={() => {
         if (longPress.current) {
           longPress.current = false;

@@ -1115,17 +1115,15 @@ main { background-color: var(--color-surface) !important; color: var(--color-tex
 .app .trade-terms-grid { background: var(--color-border-subtle) !important; border-color: var(--color-border-subtle) !important; }
 .app .trade-terms-grid > div { background: var(--color-surface) !important; }
 
-/* Single-item offer photos: labels sit on a dark gradient over the image.
+/* Offer photo labels sit on a dark gradient over the image at every width.
    The global dark-ink pass made them black; keep the original light ink. */
-@media (min-width: 601px) {
-  #root .trade-window .side .grid.items-1 .slot-name {
-    color: #f5efe2 !important;
-    -webkit-text-fill-color: #f5efe2 !important;
-  }
-  #root .trade-window .side .grid.items-1 .slot-type {
-    color: #c9bda9 !important;
-    -webkit-text-fill-color: #c9bda9 !important;
-  }
+#root .trade-window .side .grid .slot.has-image .slot-name {
+  color: #f5efe2 !important;
+  -webkit-text-fill-color: #f5efe2 !important;
+}
+#root .trade-window .side .grid .slot.has-image .slot-type {
+  color: #c9bda9 !important;
+  -webkit-text-fill-color: #c9bda9 !important;
 }
 
 /* The potential-trade snapshot now shares the white/gold surface language.
