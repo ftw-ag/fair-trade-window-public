@@ -11,13 +11,13 @@ type Props = {
 
 export default function OfferGrid({ items, maxItems, onRemove, onPreview, onAdd }: Props) {
   const visible = items.filter((item) => !item.coin);
-  const slots = Math.max(1, visible.length);
-  const columns = Math.min(3, slots);
+  // A fixed-capacity tray keeps the offer panel and the guest/header area
+  // stationary while items come and go. Empty cells remain as quiet add slots.
+  const slots = Array.from({ length: maxItems }, (_, index) => visible[index]);
   return (
     <>
-      <div className={`grid grid-${columns} items-${slots}`}>
-        {Array.from({ length: slots }).map((_, index) => {
-          const item = visible[index];
+      <div className={`grid grid-3 items-${maxItems}`}>
+        {slots.map((item, index) => {
           return (
             <OfferSlot
               key={item?.objectId ?? `empty-${index}`}
@@ -29,8 +29,8 @@ export default function OfferGrid({ items, maxItems, onRemove, onPreview, onAdd 
           );
         })}
       </div>
-      {onAdd && visible.length > 0 && visible.length < maxItems && (
-        <button type="button" className="trade-add-item" onClick={onAdd}>
+      {onAdd && (
+        <button type="button" className="trade-add-item" onClick={onAdd} disabled={visible.length >= maxItems}>
           + Add item <span>{visible.length}/{maxItems}</span>
         </button>
       )}
