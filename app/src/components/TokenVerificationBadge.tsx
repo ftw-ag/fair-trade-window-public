@@ -27,7 +27,7 @@ export default function TokenVerificationBadge({ verification, className = '' }:
         title={label}
         onClick={() => setOpen(true)}
       >
-        <img className="token-verification-seal" src="/brand/ftw-recognized-seal.png?v=20261222-ftw-pattern" alt="" width={20} height={20} />
+        <img className="token-verification-seal" src="/brand/ftw-recognized-seal.png?v=20261225-security-mark" alt="" width={20} height={20} />
       </button>
       {open && <TokenVerificationGuide verification={verification} onClose={() => setOpen(false)} />}
     </>

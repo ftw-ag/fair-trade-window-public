@@ -11,6 +11,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
 import { cleanRfq } from './rfq.mjs';
 import { compareSideTerms } from './session-terms.mjs';
 import { normalizeRoomItems } from './room-item.mjs';
@@ -617,6 +618,10 @@ async function pgApplyRemoteRoom(roomId) {
   ]);
   const old = rooms.get(id);
   const sockets = old?.sockets || new Set();
+  const roomOffers = () => [...offers.values()]
+    .filter((offer) => String(offer.roomId || '') === id)
+    .sort((a, b) => String(a.id).localeCompare(String(b.id)));
+  const oldSnapshot = old ? { room: publicRoom(old), offers: roomOffers() } : null;
   if (!roomResult.rows[0]) {
     rooms.delete(id);
     return;
@@ -627,7 +632,9 @@ async function pgApplyRemoteRoom(roomId) {
     if (offer?.id && offer.roomId) offers.set(offer.id, offer);
   }
   const fresh = hydrateStoredRoom(roomResult.rows[0].state, sockets);
-  if (fresh) broadcast(fresh);
+  if (fresh && (!oldSnapshot || !isDeepStrictEqual(oldSnapshot, { room: publicRoom(fresh), offers: roomOffers() }))) {
+    broadcast(fresh);
+  }
 }
 
 let pgListenerRetry = null;

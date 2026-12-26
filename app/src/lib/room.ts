@@ -64,6 +64,7 @@ export function useRoom(address: string | null) {
   const wsRef = useRef<WebSocket | null>(null);
   const signRef = useRef(signPersonalMessage);
   signRef.current = signPersonalMessage;
+  const signingRef = useRef(false);
 
   const [status, setStatus] = useState<RoomStatus>('idle');
   const [room, setRoom] = useState<Room | null>(null);
@@ -300,10 +301,13 @@ export function useRoom(address: string | null) {
       setError('Preparing sign-in. Tap Sign in again.');
       return;
     }
+    if (signingRef.current) return;
+    signingRef.current = true;
     setStatus('authing');
     setSigning(true);
     setError('');
     const timer = window.setTimeout(() => {
+      signingRef.current = false;
       setSigning(false);
       setError('Wallet did not open a prompt. Reopen the app inside Slush and tap Sign in again.');
       setStatus('error');
@@ -319,10 +323,12 @@ export function useRoom(address: string | null) {
       } catch {}
       const { signature } = await signRef.current(new TextEncoder().encode(`${signatureDomain('ftw-room-auth')}:${nonce}`));
       window.clearTimeout(timer);
+      signingRef.current = false;
       setSigning(false);
       ws.send(JSON.stringify({ type: 'auth', address, signature }));
     } catch (e) {
       window.clearTimeout(timer);
+      signingRef.current = false;
       setSigning(false);
       setError(e instanceof Error ? e.message : String(e));
       setStatus('error');

@@ -58,7 +58,6 @@ export default function App() {
   // wallet-signed auth, and remounting would ask for that signature again.
   const [collectionMounted, setCollectionMounted] = useState(false);
   const [feeOpen, setFeeOpen] = useState(false);
-  const [windowHandoff, setWindowHandoff] = useState<any>(() => { try { const raw = sessionStorage.getItem('ftw-window-handoff'); return raw ? JSON.parse(raw) : null; } catch { return null; } });
   const [collectionRefresh, setCollectionRefresh] = useState(0);
   const [marketMounted, setMarketMounted] = useState(false);
   const [tradeRoomActive, setTradeRoomActive] = useState(false);
@@ -235,12 +234,6 @@ export default function App() {
           <div
             style={{ display: page === 'trade' && !itemId && !categoryId ? undefined : 'none' }}
           >
-            {windowHandoff && (
-              <div className="intent-handoff-banner" role="status">
-                <div><span className="eyebrow">FROM THE WINDOW</span><strong>{windowHandoff.give} → {windowHandoff.want}</strong><small>{windowHandoff.pair} · {windowHandoff.rate} · {windowHandoff.age}</small></div>
-                <button className="btn ghost small" onClick={() => { sessionStorage.removeItem('ftw-window-handoff'); setWindowHandoff(null); }}>Dismiss</button>
-              </div>
-            )}
             <TradePage address={account.address} onViewInventory={() => goTab('collection')} onRoomActiveChange={setTradeRoomActive} />
           </div>
           {page === 'messages' && !itemId && !categoryId && (

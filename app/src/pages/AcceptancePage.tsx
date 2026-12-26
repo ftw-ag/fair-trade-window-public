@@ -53,7 +53,7 @@ export default function AcceptancePage() {
       const res = await fetch(`/ftw-intents/${signedAcceptance.intentId}/accept`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ acceptor: signedAcceptance.acceptor, signature: signed.signature, createdAt: signedAcceptance.createdAt, expiresMs: signedAcceptance.expiresMs, origin: signedAcceptance.origin }) });
       const body = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(body.error || 'Acceptance failed.');
-      setDone(true); setStatus('Accepted and signed. No gas spent.');
+      setDone(true); setStatus('Acceptance recorded. No gas spent.');
     } catch (error) { setStatus(error instanceof Error ? error.message : String(error)); }
     finally { setBusy(false); }
   }
@@ -64,7 +64,7 @@ export default function AcceptancePage() {
       <section>
         <p className="window-eyebrow">WALLET APPROVAL</p>
         <h1>Accept this offer.<br /><em>Nothing moves yet.</em></h1>
-        <p className="window-sub">Signing accepts the offer terms and opens the trade window. It costs no gas and moves no funds.</p>
+        <p className="window-sub">Signing records your acceptance in the offer registry. It does not open a trade window or move funds.</p>
         {!acceptance ? <p className="window-note">This approval link is missing its acceptance data.</p> : (
           <div className="window-agent-sheet" style={{ marginTop: 22 }}>
             <div className="window-sheet-terms">
@@ -83,7 +83,7 @@ export default function AcceptancePage() {
             {!account && <div className="window-connect"><span>Connect the acceptor wallet.</span>{wallets.filter((w) => !isEnokiWallet(w)).slice(0, 2).map((wallet: any) => <button key={wallet.name} className={`window-sign wallet-connect ${walletBrandClass(wallet.name)}`} onClick={() => void connect(wallet)}>Connect {wallet.name}</button>)}{!IS_MAINNET && <button className="window-sign test-wallet-cta" onClick={() => connectTestWallet()}>Use test wallet</button>}<EnokiLogin compact /></div>}
             {!done && <button className="window-sign" disabled={!account || busy} onClick={signAcceptance}>{busy ? 'Signing…' : 'Accept and sign · no gas'}</button>}
             {status && <p className="window-note" role="status">{status}</p>}
-            {done && <div className="window-connect"><a className="window-sign" href="/">Open the trade room →</a><a className="window-info" href="/" style={{ textAlign: 'center', textDecoration: 'none' }}>Back to Offers</a></div>}
+            {done && <div className="window-connect"><a className="window-sign" href="/">Continue to the trade page →</a><a className="window-info" href="/" style={{ textAlign: 'center', textDecoration: 'none' }}>Back to Offers</a></div>}
           </div>
         )}
       </section>
