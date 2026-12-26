@@ -1275,7 +1275,7 @@
 @media (max-width: 600px) {
   .mobile-room-tools {
     display: flex;
-    gap: 6px;
+    gap: 4px;
     overflow-x: auto;
     padding: 0 0 8px;
     margin: 0 0 2px;
@@ -1284,7 +1284,7 @@
   .mobile-room-tools button {
     flex: 0 0 auto;
     min-height: 32px;
-    padding: 6px 9px;
+    padding: 6px 5px;
     border: 1px solid var(--line);
     border-radius: 5px;
     background: transparent;
@@ -1294,6 +1294,7 @@
     text-transform: uppercase;
   }
   .mobile-room-tools button:last-child { color: #d78a80; border-color: rgba(215,138,128,.45); }
+  .mobile-room-tools .mobile-room-sound { display: inline-flex; align-items: center; gap: 5px; }
 }
 
 /* Messages icon moved outside .nav-tabs: don't inherit the browser button chrome. */

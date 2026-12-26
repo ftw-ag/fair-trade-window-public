@@ -2420,6 +2420,16 @@ export default function TradePage({ address, onViewInventory, onRoomActiveChange
           <button type="button" onClick={() => setPriceCheckOpen(true)}>{t('room.priceCheck')}</button>
           <button type="button" onClick={() => void shareRoomLink()}>{t('room.shareLink')}</button>
           <button type="button" onClick={() => setSnapshotOpen(true)}>{t('room.snapshot')}</button>
+          <button
+            type="button"
+            className="mobile-room-sound"
+            onClick={toggleSound}
+            aria-label={soundOn ? 'Mute sound effects' : 'Unmute sound effects'}
+            aria-pressed={soundOn}
+            title={soundOn ? 'Sound effects on' : 'Sound effects off'}
+          >
+            <BellIcon muted={!soundOn} size={12} /> {soundOn ? 'Sound on' : 'Sound off'}
+          </button>
           <button type="button" onClick={leaveRoom}>{t('room.leave')}</button>
         </div>
 
