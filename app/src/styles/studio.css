@@ -1069,6 +1069,7 @@
   cursor: pointer;
 }
 .trade-add-item:hover { background: rgba(232, 192, 106, 0.08); border-color: var(--gold); }
+.trade-add-item:disabled { opacity: 0.5; cursor: default; }
 .trade-add-item span { color: var(--muted); font-size: var(--font-xs); letter-spacing: 0.04em; }
 @media (max-width: 620px) {
   .trade-window .grid.grid-1 { grid-template-columns: minmax(0, 150px); grid-auto-rows: 150px; }
