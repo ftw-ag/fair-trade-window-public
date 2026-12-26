@@ -172,6 +172,17 @@ export function useRoom(address: string | null) {
         return;
       }
 
+      if (msg.type === 'room_ended') {
+        pendingRoomEventRef.current = null;
+        roomRef.current = null;
+        if (!disposed) {
+          setRoom(null);
+          setRole(null);
+          setError(String(msg.reason || 'The host left the room.'));
+        }
+        return;
+      }
+
       if (msg.type === 'room') {
         if (disposed) return;
         const roomEvent = pendingRoomEventRef.current;
