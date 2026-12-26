@@ -274,7 +274,7 @@ h3 { margin: 0 0 var(--space-2); font-size: var(--font-xs); letter-spacing: 0.08
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   gap: 14px;
-  align-items: center;
+  align-items: stretch;
 }
 
 .side {
@@ -286,7 +286,7 @@ h3 { margin: 0 0 var(--space-2); font-size: var(--font-xs); letter-spacing: 0.08
 }
 .side h3 { font-size: 11px; }
 
-.vs { color: var(--gold-2); font-size: 22px; }
+.vs { color: var(--gold-2); font-size: 22px; align-self: center; }
 
 .grid {
   display: grid;

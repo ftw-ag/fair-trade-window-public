@@ -1,6 +1,6 @@
 /**
  * End-to-end test of the room protocol with two wallet-signed identities.
- * Does not touch the chain: it verifies presence, identity, 3x3 cap, and the
+ * Does not touch the chain: it verifies presence, identity, 2x2 cap, and the
  * two-stage Accept/Confirm handoff.
  */
 import { WebSocket } from 'ws';
@@ -129,7 +129,7 @@ a.send({
   items: Array.from({ length: 10 }, (_, i) => item(i + 1)),
 });
 const capError = await a.wait('error');
-assert(/9/.test(capError.error), 'server rejects more than 9 items');
+assert(/4/.test(capError.error), 'server rejects more than 4 items');
 
 a.flush();
 b.flush();

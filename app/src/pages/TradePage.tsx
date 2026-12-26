@@ -100,7 +100,7 @@ import TradePriceCheck from '../components/TradePriceCheck';
 import TradeSnapshot from '../components/TradeSnapshot';
 import LocalPairing from '../components/LocalPairing';
 
-const MAX_ITEMS = 9;
+const MAX_ITEMS = 4;
 
 function formatTokenBalance(balance: bigint, decimals: number): string {
   const value = Number(balance) / 10 ** decimals;
@@ -2452,7 +2452,7 @@ export default function TradePage({ address, onViewInventory, onRoomActiveChange
           />
           <div className="vs">⇄</div>
           <TradeOfferPanel
-            title={`Their offer · ${otherRole === 'maker' ? 'host' : 'guest'} · ${shortAddress(room[otherRole])}`}
+            title="Their offer"
             accepted={otherAccepted}
             total={theirsRef.priced ? `${theirsRef.coverage === 'full' ? '' : '~'}${refUsdc(theirsRef.total)} USDC` : '—'}
             unpriced={theirsRef.unpriced}
