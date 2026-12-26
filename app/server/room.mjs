@@ -1213,16 +1213,27 @@ async function handle(ws, msg, dbClient = null) {
     const leftRoom = getRoom(msg.roomId) || (ws.roomId ? getRoom(ws.roomId) : null);
     if (!leftRoom || !leftRoom.sockets.has(ws)) return fail(ws, 'You are not in that room.');
     leftRoom.sockets.delete(ws);
-    if (leftRoom.stage === 'lobby' && leftRoom.taker === ws.address) {
-      // The guest explicitly left before terms were locked. Free the seat so
-      // a different wallet can join, and drop their basket so it is not
-      // inherited by the next guest.
+    const guestOrHostLeavingLobby = leftRoom.stage === 'lobby'
+      && (leftRoom.taker === ws.address || leftRoom.maker === ws.address);
+    if (guestOrHostLeavingLobby) {
+      // The guest or host explicitly left before terms were locked. Free the
+      // guest seat so a different wallet can join, and drop the guest's basket
+      // so it is not inherited by the next guest. The host keeps their offer.
+      const previousGuest = leftRoom.taker;
       leftRoom.taker = null;
       leftRoom.items.taker = [];
       leftRoom.seen = { maker: 0, taker: 0 };
       resetAccepted(leftRoom);
       leftRoom.sessionId = null;
       leftRoom.deadlineMs = null;
+      if (leftRoom.maker === ws.address && previousGuest) {
+        for (const socket of [...leftRoom.sockets]) {
+          if (socket.address !== previousGuest) continue;
+          leftRoom.sockets.delete(socket);
+          socket.roomId = null;
+          send(socket, { type: 'room_ended', reason: 'The host left the room.' });
+        }
+      }
     }
     touch(leftRoom);
     broadcast(leftRoom);

@@ -191,7 +191,7 @@ d61b177220dc09d78a9aa108dad389e0431be76a9eca6a15a78bdcbb397c3d11  ./app/server/r
 ad2562eb1f3509a5c6e1cbafc4b9de2809b3ade644c56b710091f56ad225482f  ./app/server/rfq.test.mjs
 aa00b1c178e4f45dc74675704c4a80bf484c9adb8240067313440dbfb450ed02  ./app/server/room-item.mjs
 6f1a5e033a91c8fc8653936093e1e29e7dc2c2ddca65d614d102c72302164625  ./app/server/room-item.test.mjs
-be88bab33e5a2579ce36c6ad2e119fddfaf39b53d4bf968b887e54f0025968b5  ./app/server/room.mjs
+c2c32c2daf650e854bc492d56d4ba273802e1c089d55d312d736a30fe802619e  ./app/server/room.mjs
 243711630b8b4a592fca47810c4e97eb52740502852cbcef0cb1d21170919c11  ./app/server/session-terms.mjs
 2ef763c61c9639f7d7003c9cb68edc60b3fe04c17b6af1982dcc2b318ef78c3d  ./app/server/session-terms.test.mjs
 beb6371be6fa5eb6fb9dd0e0e53705c45a94d4da15e2b4bbeedca173ef964dc6  ./app/shared/README.md
@@ -275,7 +275,7 @@ b96c4aee9e2f79d306ef878f040b85c02155185fd0e10f3f61c6a3aae1301da5  ./app/src/lib/
 0c68aed05c2f1ed365825c235a2e91944f45204885167eaf8d02d5bde829fe5f  ./app/src/lib/memeTemplate.ts
 a810c19ec7506b5b51766b20409a354490eba6d5868ab7eed34ff5532e5e9ab1  ./app/src/lib/metrics.ts
 870da7a2b193a793bc71e79f3c61fef1fc2d20cd054dcb4d1c273a12d5cd51cb  ./app/src/lib/prices.ts
-708d2c070d4af7a121d8bbbda440785b1ab476dd1925a01b568a9e1526375159  ./app/src/lib/room.ts
+0b63caa49c52b2c04ca738731abb5926ba3f1a8853d6e93265e52d5963d311d8  ./app/src/lib/room.ts
 d1119c3a89155b37db925b92feb4e7ebc21f92a8745362c325202e6edfbf94f0  ./app/src/lib/roomHttp.ts
 a97bddabeb19f93e18f1a23f74652be25042ded833cea530f42f69434a769b8d  ./app/src/lib/safeUrl.ts
 cdc27e2ee77e0f19b44ebbe121f2e1845a4aff79764d881dc27aecb5daca8aff  ./app/src/lib/sessionHistory.ts
