@@ -40,7 +40,7 @@ body:has(.local-swap-screen) { background: var(--color-surface); }
 }
 .local-swap-screen .local-swap-end:hover {
   border-color: var(--color-accent) !important;
-  background: #f7f3ea !important;
+  background: var(--color-surface-muted) !important;
 }
 .local-swap-screen .local-swap-peer {
   padding: 10px 0 14px;

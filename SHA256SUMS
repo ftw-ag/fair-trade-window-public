@@ -328,9 +328,9 @@ ed146eb13b2413734fc60c8ed2bc93482af2aa5f30dfed5102d63067d0ed168e  ./app/src/page
 6f6a14ff100a32daf851b7b2198a2ea3e1f490571df36a0888b36f50a948d72a  ./app/src/styles/components.css
 d3c188953c6c74bc51f067d34f4e3237c956c49e5e153a5f7253853de8ab3c35  ./app/src/styles/desktop-dock.css
 1c127f7a353fa047c152389cc95d2350fe836490ec5cb8fb1d194a57eb138993  ./app/src/styles/foundation.css
-b737c15361fec6f3f25e26cd433d5b480beed2feff80743ae4e2050a7a7fec41  ./app/src/styles/light-theme.css
+eea38a03113d26802f134d8d6045d98aeff74032f4f6dc46556667857ca49d2f  ./app/src/styles/light-theme.css
 b08d663616a4c6965c487c9b7978a92371f41bdee86136958894c166933ab372  ./app/src/styles/lobby-square.css
-4bf88b482dc4256073603fc30fdbf0056bdb2d868f6551d26089a4313a92538a  ./app/src/styles/local-swap-light.css
+d804b45a270de53d68338ea64ad04aa5eb2552ff9c413eb3c237434fa90ab6d1  ./app/src/styles/local-swap-light.css
 e53515d69dbe42137fef60f49a8b78190398341b9b27183c90e16888f54f7c04  ./app/src/styles/room.css
 b385169623c3ab658570728c98c4cea92deeefff495ec06a6d391df50934bc90  ./app/src/styles/studio.css
 16b986aa8119644363c310d9b820fa3d0a4878685b0e0144b869bac3488abc16  ./app/src/styles/theme.css
