@@ -1213,8 +1213,18 @@ async function handle(ws, msg, dbClient = null) {
     const leftRoom = getRoom(msg.roomId) || (ws.roomId ? getRoom(ws.roomId) : null);
     if (!leftRoom || !leftRoom.sockets.has(ws)) return fail(ws, 'You are not in that room.');
     leftRoom.sockets.delete(ws);
-    leftRoom.updatedAt = now();
-    persist(leftRoom);
+    if (leftRoom.stage === 'lobby' && leftRoom.taker === ws.address) {
+      // The guest explicitly left before terms were locked. Free the seat so
+      // a different wallet can join, and drop their basket so it is not
+      // inherited by the next guest.
+      leftRoom.taker = null;
+      leftRoom.items.taker = [];
+      leftRoom.seen = { maker: 0, taker: 0 };
+      resetAccepted(leftRoom);
+      leftRoom.sessionId = null;
+      leftRoom.deadlineMs = null;
+    }
+    touch(leftRoom);
     broadcast(leftRoom);
     ws.roomId = null;
     send(ws, { type: 'left' });
