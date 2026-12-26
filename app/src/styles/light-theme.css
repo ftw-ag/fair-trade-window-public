@@ -912,7 +912,7 @@ main { background-color: var(--color-surface) !important; color: var(--color-tex
   color: var(--color-accent-deep);
 }
 .recover-form .btn.secondary:hover:not(:disabled) {
-  background: #f7f3ea;
+  background: var(--color-surface-muted);
   border-color: var(--color-accent-deep);
   color: var(--color-text);
 }
@@ -922,7 +922,7 @@ main { background-color: var(--color-surface) !important; color: var(--color-tex
   color: var(--color-text-muted);
 }
 .recover-form .btn.ghost:hover:not(:disabled) {
-  background: #f7f3ea;
+  background: var(--color-surface-muted);
   border-color: var(--color-border);
   color: var(--color-text);
 }
@@ -934,7 +934,7 @@ main { background-color: var(--color-surface) !important; color: var(--color-tex
   color: var(--color-text);
 }
 .recover-mine-row:hover {
-  background: #f7f3ea;
+  background: var(--color-surface-muted);
   border-color: var(--color-accent);
   color: var(--color-text);
 }
@@ -971,14 +971,14 @@ main { background-color: var(--color-surface) !important; color: var(--color-tex
   background: transparent;
 }
 .app .btn.secondary.room-topbar-leave:hover:not(:disabled) {
-  background: #f7f3ea;
+  background: var(--color-surface-muted);
   border-color: transparent;
   color: var(--color-text);
 }
 .app .btn.secondary.room-topbar-leave:focus-visible {
   outline: 2px solid var(--color-accent);
   outline-offset: 2px;
-  background: #f7f3ea;
+  background: var(--color-surface-muted);
   color: var(--color-text);
 }
 
@@ -1006,7 +1006,7 @@ main { background-color: var(--color-surface) !important; color: var(--color-tex
   text-transform: uppercase;
 }
 .app .room-topbar-code strong { font-size: 13px; letter-spacing: 0.06em; }
-.app .room-topbar-code:hover { border-color: var(--color-accent); background: #f7f3ea; }
+.app .room-topbar-code:hover { border-color: var(--color-accent); background: var(--color-surface-muted); }
 .room-topbar-tools .room-topbar-sound { display: inline-grid; place-items: center; width: 32px; padding: 4px; }
 .room-topbar-tools .room-topbar-sound svg { width: 16px; height: 16px; }
 
