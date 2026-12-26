@@ -227,9 +227,9 @@ a828f4fd30fc288585efe9dd31be4dbc544d48c31a78a87eb2eb7bbbe7cb6756  ./app/src/comp
 2dc99457b9221c3da7b72b461e806b8c4f2d40627627d974fdee784fb75ab229  ./app/src/components/MemeMint.tsx
 8353addd3e70b1d5b747c80b783c7167cf8c20bc4ae388b613248cee5c019ae2  ./app/src/components/MetalGradeCard.tsx
 ce537507d52baab8e5c4f965f1ac4d765051d1cad8b571af23b548cfa53fcc94  ./app/src/components/MobileTabBar.tsx
-744979fbb1b7ad8c1fb4594b786d35cd2c00437766a2ecddb48b42791504b650  ./app/src/components/OfferGrid.tsx
+b335d4919c62a4c88220f858921c84a752cca054961f21689282020f4ea11460  ./app/src/components/OfferGrid.tsx
 02155a10205d6da48756e0311ce3a940ec1fcbe7e3f950f9f747f225709d6322  ./app/src/components/OfferShareCard.tsx
-bdb6c17a494ca89c3e5d7aa368e9321f13a4a68226cd663cf3e4761a7301232a  ./app/src/components/OfferSlot.tsx
+9d8f256512064256ab271f04770f44c5bd4be7cf8d21e4babe204378e10ccc65  ./app/src/components/OfferSlot.tsx
 a9f3cb39245d3e16488a4dab62ecefffc25ec7b3cc80bb99dc51dc3642d9738a  ./app/src/components/ParticipantsBar.tsx
 5f6386db69b12bcfe0fead0734c864679e42d0a86d22ed9646bccef12e5b5638  ./app/src/components/PriceList.tsx
 f60ad1be8f64b6850b4249c06be4d1db4eae496aa2ccac87225581f597545a64  ./app/src/components/PriceSheet.tsx
@@ -332,7 +332,7 @@ eea38a03113d26802f134d8d6045d98aeff74032f4f6dc46556667857ca49d2f  ./app/src/styl
 b08d663616a4c6965c487c9b7978a92371f41bdee86136958894c166933ab372  ./app/src/styles/lobby-square.css
 d804b45a270de53d68338ea64ad04aa5eb2552ff9c413eb3c237434fa90ab6d1  ./app/src/styles/local-swap-light.css
 e53515d69dbe42137fef60f49a8b78190398341b9b27183c90e16888f54f7c04  ./app/src/styles/room.css
-44f3f2330e9780d52753638d9bc4db26e0e3ff5286b081be08682a17c4871c41  ./app/src/styles/studio.css
+2b02130855ccceaae126a860db3dda154527eee71ba4180863643b6ebb35e08a  ./app/src/styles/studio.css
 16b986aa8119644363c310d9b820fa3d0a4878685b0e0144b869bac3488abc16  ./app/src/styles/theme.css
 5d36f142aeca74e9ecf0d217fd2bd5d6ffd6e9e5716ff4be6e0d94097cc43ce8  ./app/tsconfig.json
 670907d1f7d4cd219bf5ff582843aca872b2515b84fa5a0de851a4b8f9e5c417  ./app/vercel.json

@@ -11,9 +11,10 @@ type Props = {
   onClick?: () => void;
   title?: string;
   onPreview?: (item: TradeItem) => void;
+  addLabel?: boolean;
 };
 
-export default function OfferSlot({ item, onClick, title, onPreview }: Props) {
+export default function OfferSlot({ item, onClick, title, onPreview, addLabel = true }: Props) {
   const { t } = useI18n();
   const timer = useRef<number | null>(null);
   const longPress = useRef(false);
@@ -51,7 +52,7 @@ export default function OfferSlot({ item, onClick, title, onPreview }: Props) {
       onPointerCancel={stop}
       disabled={!onClick && !onPreview}
       title={title}
-      aria-label={!item && !onClick ? 'Empty item slot' : undefined}
+      aria-label={!item ? (onClick ? 'Add item' : 'Empty item slot') : undefined}
       data-object-id={item?.objectId}
       data-bundle={item?.bundle || undefined}
     >
@@ -84,8 +85,10 @@ export default function OfferSlot({ item, onClick, title, onPreview }: Props) {
             </span>
           )}
         </>
-      ) : onClick ? (
+      ) : onClick && addLabel ? (
         <span className="slot-add">{t('room.addItem')}</span>
+      ) : onClick ? (
+        <span className="slot-add slot-add-icon" aria-hidden="true">+</span>
       ) : null}
     </button>
   );
