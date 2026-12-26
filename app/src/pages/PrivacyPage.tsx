@@ -16,7 +16,7 @@ export default function PrivacyPage() {
         <h2>1. Data we process</h2>
         <ul>
           <li><strong>Wallet and public-chain data:</strong> wallet address, public key, signed messages, transactions, object IDs, balances and settlement receipts. Blockchain data is public and permanent.</li>
-          <li><strong>Offer data:</strong> what you offer, what you ask for, expiry, privacy setting, signatures, claims and acceptance records.</li>
+          <li><strong>Offer data:</strong> what you offer, what you ask for, expiry, signatures, claims and acceptance records.</li>
           <li><strong>Room and message data:</strong> messages, room membership and attachment metadata needed to operate a trade room.</li>
           <li><strong>Technical data:</strong> IP address, user agent, timestamps, error logs, rate-limit counters and security events.</li>
           <li><strong>Local device data:</strong> test-wallet secrets, locale, consent choice, UI preferences and, if you allow analytics, a random analytics ID stored in your browser. Test-wallet secrets stay on your device and are testnet-only.</li>

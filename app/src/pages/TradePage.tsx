@@ -286,7 +286,7 @@ type RfqDraft = {
 export default function TradePage({ address, onViewInventory, onRoomActiveChange, autoSettle = false, localMode = false }: { address: string; onViewInventory?: () => void; onRoomActiveChange?: (active: boolean) => void; autoSettle?: boolean; localMode?: boolean }) {
   const [showUnverified, setShowUnverified] = useState(false);
   const [inventoryVersion, setInventoryVersion] = useState(0);
-  const { signAndExecute, account, isTestWallet } = useWallet();
+  const { signAndExecute, account } = useWallet();
   const { t } = useI18n();
   const {
     status,
@@ -426,7 +426,6 @@ export default function TradePage({ address, onViewInventory, onRoomActiveChange
   const seenStage = useRef<{ roomId: string; stage: Room['stage'] } | null>(null);
   const victoryTimer = useRef<number | null>(null);
   const autoJoinTried = useRef(false);
-  const autoSignInTried = useRef(false);
   const baseTitle = useRef(typeof document === 'undefined' ? '' : document.title);
   const baseFavicon = useRef<string | null>(null);
 
@@ -513,19 +512,16 @@ export default function TradePage({ address, onViewInventory, onRoomActiveChange
     );
   }, [address, room?.id, room?.stage, room?.updatedAt, role, serverRooms]);
 
+  // After a reconnect, retry the pending room-code join once the socket is ready.
+  useEffect(() => {
+    if (status !== 'ready') autoJoinTried.current = false;
+  }, [status]);
+
   useEffect(() => {
     if (autoJoinTried.current || !address || status !== 'ready' || room || !joinCode) return;
     autoJoinTried.current = true;
     join(joinCode);
   }, [address, status, room, joinCode, join]);
-
-  // A test wallet is already unlocked locally; don't make a deep link require
-  // a redundant sign-in click. Real wallets still require the explicit gesture.
-  useEffect(() => {
-    if (!isTestWallet || autoSignInTried.current || !joinCode || status !== 'authing' || signing) return;
-    autoSignInTried.current = true;
-    signIn();
-  }, [isTestWallet, joinCode, status, signing, signIn]);
 
   // Capture the tab identity once so the join flag can be undone exactly.
   useEffect(() => {
@@ -1796,6 +1792,12 @@ export default function TradePage({ address, onViewInventory, onRoomActiveChange
         <div className="lobby-card otc-hero lobby-square-card">
           <div className="lobby-brand">FAIR TRADE <span>WINDOW</span></div>
           <div className="lobby-square-grabber" aria-hidden="true" />
+          {windowHandoff && (
+            <div className="intent-handoff-banner" role="status">
+              <div><span className="eyebrow">OFFER TERMS · FOR REFERENCE</span><strong>{windowHandoff.give} → {windowHandoff.want}</strong><small>{windowHandoff.pair} · {windowHandoff.rate} · {windowHandoff.age} · Build the same basket and sign a Trade Window to settle.</small></div>
+              <button className="btn ghost small" onClick={() => { sessionStorage.removeItem('ftw-window-handoff'); setWindowHandoff(null); }}>Dismiss</button>
+            </div>
+          )}
           <div className="lobby-mobile-tabs" role="group" aria-label={t('lobby.newTrade')}>
             <button type="button" className={lobbyMobileTab === 'create' ? 'on' : ''} aria-pressed={lobbyMobileTab === 'create'} onClick={() => setLobbyMobileTab('create')}>
               {t('lobby.createTab')}
@@ -2171,7 +2173,7 @@ export default function TradePage({ address, onViewInventory, onRoomActiveChange
     <main className={`trade-page classic-layout${localMode ? ' local-mode' : ''}`}>
       {windowHandoff && (
         <div className="intent-handoff-banner" role="status">
-          <div><span className="eyebrow">FROM THE WINDOW</span><strong>{windowHandoff.give} → {windowHandoff.want}</strong><small>{windowHandoff.pair} · {windowHandoff.rate} · {windowHandoff.age}</small></div>
+          <div><span className="eyebrow">OFFER TERMS · FOR REFERENCE</span><strong>{windowHandoff.give} → {windowHandoff.want}</strong><small>{windowHandoff.pair} · {windowHandoff.rate} · {windowHandoff.age} · Build the same basket and sign a Trade Window to settle.</small></div>
           <button className="btn ghost small" onClick={() => { sessionStorage.removeItem('ftw-window-handoff'); setWindowHandoff(null); }}>Dismiss</button>
         </div>
       )}

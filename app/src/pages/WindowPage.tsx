@@ -271,6 +271,11 @@ export default function WindowPage({ embedded = false }: { embedded?: boolean })
     return () => { active = false; };
   }, [account?.address]);
   const orders = (live ?? []).filter((o) => side === 'all' || o.side === side);
+  const canClaimSelected = Boolean(
+    selected &&
+      selected.state !== 'matched' &&
+      (!account?.address || String(selected.signer || '').toLowerCase() !== account.address.toLowerCase()),
+  );
 
   async function acceptOrder(order: Order) {
     setAcceptNotice('');
@@ -287,7 +292,6 @@ export default function WindowPage({ embedded = false }: { embedded?: boolean })
       if (!res.ok) throw new Error(body.error || 'Request failed.');
       setAcceptNotice('Request sent. The offer owner can choose one claimant.');
       setLive((rows) => rows ? rows.map((row) => row.id === order.id ? { ...row, claimCount: body.claimCount ?? (row.claimCount || 0) + 1 } : row) : rows);
-      setAcceptTarget(null);
       await loadOrders();
     } catch (error) { setAcceptNotice(error instanceof Error ? error.message : String(error)); }
   }
@@ -306,7 +310,7 @@ export default function WindowPage({ embedded = false }: { embedded?: boolean })
       if (!res.ok) throw new Error(body.error || 'Could not accept claim.');
       sessionStorage.setItem('ftw-window-handoff', JSON.stringify({ ...claimsOrder, claimant: claim.acceptor }));
       setLive((rows) => rows ? rows.map((row) => row.id === claimsOrder.id ? { ...row, state: 'matched' } : row) : rows);
-      setClaimNotice('Claim accepted. Opening the table…');
+      setClaimNotice('Claim accepted. Opening the trade page…');
       window.setTimeout(() => { window.location.href = '/'; }, 600);
     } catch (error) { setClaimNotice(error instanceof Error ? error.message : String(error)); }
     finally { setClaimBusy(false); }
@@ -550,7 +554,7 @@ export default function WindowPage({ embedded = false }: { embedded?: boolean })
                     {(o.parentId || orders.some((child) => child.parentId === o.id)) && <><i>·</i><button className="offer-card-match" onClick={() => openThread(o)}>Thread</button></>}
                   </div>
                   <div className="offer-card-actions">
-                    {o.state === 'matched' ? <span className="window-owned-tag">Accepted</span> : account && o.signer?.toLowerCase() === account.address.toLowerCase() ? <span className="window-owned-tag">Your offer</span> : <button className="window-view" onClick={() => setSelected(o)}>View</button>}
+                    {o.state === 'matched' ? <span className="window-owned-tag">Matched in Book</span> : account && o.signer?.toLowerCase() === account.address.toLowerCase() ? <span className="window-owned-tag">Your offer</span> : <button className="window-view" onClick={() => setSelected(o)}>View</button>}
                     {account && o.signer?.toLowerCase() === account.address.toLowerCase() && Number(o.claimCount || 0) > 0 && (
                       <button className="window-view" onClick={() => void openClaims(o)}>Claims · {o.claimCount}</button>
                     )}
@@ -573,12 +577,30 @@ export default function WindowPage({ embedded = false }: { embedded?: boolean })
             <div className="window-sheet-trust">
               <div><span>Owner check</span><strong>{selected.verified ? 'Owner, type and amount checked' : 'Preview / unverified'}</strong></div>
               <div><span>Signed by</span><strong className="mono">{selected.signer ? `${selected.signer.slice(0, 8)}…${selected.signer.slice(-4)}` : '—'}</strong></div>
-              <div><span>Status</span><strong>{selected.state === 'matched' ? 'Accepted' : 'Open'}</strong></div>
+              <div><span>Status</span><strong>{selected.state === 'matched' ? 'Matched in Book' : 'Open'}</strong></div>
               <div><span>Created</span><strong>{selected.createdAt ? new Date(selected.createdAt).toLocaleString() : '—'}</strong></div>
               <div><span>Expires</span><strong>{selected.expiry}</strong></div>
               <div><span>Offer ID</span><strong className="mono">{selected.id.slice(0, 10)}…</strong></div>
             </div>
-            <button className="window-sign" onClick={() => { sessionStorage.setItem('ftw-window-handoff', JSON.stringify(selected)); window.location.href = '/'; }}>{t('book.openTrade')} →</button>
+            {canClaimSelected && (
+              <button
+                className="window-sign"
+                onClick={() => {
+                  const order = selected;
+                  setSelected(null);
+                  setAcceptNotice('');
+                  setAcceptTarget(order);
+                }}
+              >
+                Request to take · no gas
+              </button>
+            )}
+            <button
+              className={canClaimSelected ? 'window-secondary' : 'window-sign'}
+              onClick={() => { sessionStorage.setItem('ftw-window-handoff', JSON.stringify(selected)); window.location.href = '/'; }}
+            >
+              {t('book.openTrade')} →
+            </button>
             <button className="window-info" onClick={() => void shareOrder(selected)}>{t('book.share')}</button>
             <p className="window-note">{t('book.tradeNote')}</p>
           </div>
@@ -592,8 +614,8 @@ export default function WindowPage({ embedded = false }: { embedded?: boolean })
             <p className="window-eyebrow">NOTIFICATIONS</p>
             <h2>What changed.</h2>
             <div className="window-notify-list">
-              {notifications.length === 0 && <p className="window-note">No notifications yet. Accepted and countered offers appear here.</p>}
-              {notifications.map((row) => <div key={row.id} className="window-notify-row"><span className={`window-notify-dot${row.readAt ? ' read' : ''}`} /><div><strong>{row.type === 'offer.accepted' ? 'Your offer was accepted' : row.type === 'offer.countered' ? 'New counter on your offer' : row.type}</strong><small>{row.actor?.slice(0, 10)}… · {new Date(row.createdAt).toLocaleString()}</small></div></div>)}
+              {notifications.length === 0 && <p className="window-note">No notifications yet. Claims and counters appear here.</p>}
+              {notifications.map((row) => <div key={row.id} className="window-notify-row"><span className={`window-notify-dot${row.readAt ? ' read' : ''}`} /><div><strong>{row.type === 'offer.accepted' ? 'Your offer was accepted' : row.type === 'offer.countered' ? 'New counter on your offer' : row.type === 'offer.claimed' ? 'New claim on your offer' : row.type === 'offer.claimAccepted' ? 'Claim accepted' : row.type === 'offer.claimWon' ? 'Your claim was accepted' : row.type}</strong><small>{row.actor?.slice(0, 10)}… · {new Date(row.createdAt).toLocaleString()}</small></div></div>)}
             </div>
             {notifications.length > 0 && <button className="window-info" onClick={() => void markNotificationsRead()}>Mark all read</button>}
             <button className="window-info" disabled={pushBusy} onClick={() => void enablePush()}>{pushBusy ? 'Enabling…' : 'Enable push notifications'}</button>
@@ -610,18 +632,19 @@ export default function WindowPage({ embedded = false }: { embedded?: boolean })
             <p className="window-eyebrow">HOW OFFERS WORKS</p>
             <h2>Every action, explained.</h2>
             <div className="window-info-list">
-              <div><strong>Offer</strong><p>A wallet-signed intent. It states what you give and what you want. Creating one costs no gas and moves no funds.</p></div>
-              <div><strong>Accept</strong><p>You agree to the offer’s terms. It opens a trade window for review. Signing the acceptance costs no gas.</p></div>
-              <div><strong>Counter</strong><p>You propose different terms. It creates a child offer linked to the original. Nothing settles automatically.</p></div>
-              <div><strong>Thread</strong><p>The history of an offer and its counters. Each reply is a separate signed object.</p></div>
-              <div><strong>Expiry</strong><p>The offer stops accepting responses after this time.</p></div>
-              <div><strong>Privacy</strong><p>Public is visible to everyone. Invite-only is shared with selected counterparties. Anonymous hides the wallet from the public view.</p></div>
+              <div><strong>Offer</strong><p>A wallet-signed intent. It says what you give and what you want. Publishing costs no gas, moves no funds and locks nothing.</p></div>
+              <div><strong>Claim</strong><p>Sign a request to take these terms. The offer owner can choose one claimant. A claim is recorded in the Book; it opens no window and moves no funds.</p></div>
+              <div><strong>Counter</strong><p>You propose different terms. It creates a child offer linked to the original. Nothing opens and nothing settles automatically.</p></div>
+              <div><strong>Thread</strong><p>The history of an offer and its counters. Each reply is a separate signed intent in the Book.</p></div>
+              <div><strong>Expiry</strong><p>The offer stops accepting claims after this time.</p></div>
+              <div><strong>Public Book</strong><p>Offers are public here. Don’t put private information in an offer.</p></div>
+              <div><strong>Trade Window</strong><p>A separate on-chain session. Both sides build and sign it and deposit their assets; it settles both sides together or returns them.</p></div>
             </div>
             <div className="window-fee-block">
               <p className="window-eyebrow">SETTLEMENT FEE</p>
               <div className="window-fee-grid"><div><span>Base</span><strong>0.25 USDC</strong></div><div><span>Rate</span><strong>10 bps above 500 USDC</strong></div><div><span>Cap</span><strong>2,000,000 USDC</strong></div><div><span>Per item</span><strong>0</strong></div><div><span>Paid by</span><strong>Maker</strong></div></div>
               <div className="window-fee-examples"><span>$100 → $0.25</span><span>$5,000 → $4.75</span><span>$25,000 → $24.75</span></div>
-              <p className="window-note">The fee applies only when a trade settles. Signing an offer or accepting one costs no gas and no fee.</p>
+              <p className="window-note">The fee applies only when a trade settles. Signing an offer or claim costs no gas and no fee.</p>
             </div>
           </div>
         </div>
@@ -682,13 +705,13 @@ export default function WindowPage({ embedded = false }: { embedded?: boolean })
         <div className="window-overlay" onClick={() => setAcceptTarget(null)}>
           <div className="window-match-sheet" onClick={(e) => e.stopPropagation()}>
             <button className="window-close" onClick={() => setAcceptTarget(null)}>×</button>
-            <p className="window-eyebrow">ACCEPT INTENT</p>
+            <p className="window-eyebrow">REQUEST TO TAKE</p>
             <h2>{acceptTarget.give} <em>for</em> {acceptTarget.want}</h2>
             <p className="window-sub">Request to take this offer. The owner chooses one claimant; signing is free and moves no funds.</p>
             <div className="window-sheet-terms"><div><span>Rate</span><strong>{acceptTarget.rate}</strong></div><div><span>Placed</span><strong>{acceptTarget.age}</strong></div></div>
-            {!account && <div className="window-connect"><span>Connect a wallet to accept this intent.</span>{wallets.filter((w) => !isEnokiWallet(w)).slice(0,2).map((wallet: any) => <button key={wallet.name} className={`window-sign wallet-connect ${walletBrandClass(wallet.name)}`} onClick={() => void connect(wallet)}>Connect {wallet.name}</button>)}{!IS_MAINNET && <button className="window-sign test-wallet-cta" onClick={() => connectTestWallet()}>Use test wallet</button>}<EnokiLogin compact /></div>}
+            {!account && <div className="window-connect"><span>Connect a wallet to request this offer.</span>{wallets.filter((w) => !isEnokiWallet(w)).slice(0,2).map((wallet: any) => <button key={wallet.name} className={`window-sign wallet-connect ${walletBrandClass(wallet.name)}`} onClick={() => void connect(wallet)}>Connect {wallet.name}</button>)}{!IS_MAINNET && <button className="window-sign test-wallet-cta" onClick={() => connectTestWallet()}>Use test wallet</button>}<EnokiLogin compact /></div>}
             {acceptNotice && <p className="window-note">{acceptNotice}</p>}
-            <button className="window-sign" disabled={!account} onClick={() => acceptOrder(acceptTarget)}>Request to take · no gas</button>
+            <button className="window-sign" disabled={!account || acceptNotice.startsWith('Request sent')} onClick={() => acceptOrder(acceptTarget)}>{acceptNotice.startsWith('Request sent') ? 'Request sent' : 'Request to take · no gas'}</button>
             <button className="window-secondary" onClick={() => { const order = acceptTarget; setAcceptTarget(null); takeOther(order); }}>Counter instead</button>
           </div>
         </div>
