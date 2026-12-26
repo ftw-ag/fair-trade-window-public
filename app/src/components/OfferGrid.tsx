@@ -22,9 +22,10 @@ export default function OfferGrid({ items, maxItems, onRemove, onPreview, onAdd 
             <OfferSlot
               key={item?.objectId ?? `empty-${index}`}
               item={item}
-              title={item ? `${item.name} — click to remove` : onAdd ? 'Add your first item' : undefined}
+              title={item ? `${item.name} — click to remove` : onAdd ? 'Add an item' : undefined}
               onClick={item ? (onRemove ? () => onRemove(item) : undefined) : onAdd}
               onPreview={onPreview}
+              addLabel={!item && index === visible.length}
             />
           );
         })}
