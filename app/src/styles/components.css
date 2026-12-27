@@ -1910,7 +1910,7 @@ body:has(.recent-rooms) .consent-banner { display: none !important; }
 
 .local-swap-thumb-wrap { position: relative; flex: 0 0 64px; }
 .local-swap-thumb-wrap .local-swap-thumb { width: 100%; }
-.local-swap-remove {
+#root .local-swap-screen button.local-swap-remove {
   position: absolute;
   top: -5px;
   right: -5px;
@@ -1922,7 +1922,8 @@ body:has(.recent-rooms) .consent-banner { display: none !important; }
   border: 1px solid #17130e;
   border-radius: 50%;
   background: #f1eadb;
-  color: #17130e;
+  color: #17130e !important;
+  -webkit-text-fill-color: #17130e !important;
   font: 800 15px/1 var(--font-sans);
   cursor: pointer;
 }
