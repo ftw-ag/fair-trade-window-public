@@ -11,6 +11,7 @@ const MAX_WINDOW_ITEMS = 4;
 const MAX_ALLOWED_ASSETS = 20;
 
 export const ROOM_MANDATE_DOMAIN = signatureDomain('ftw-room-mandate');
+export const ROOM_MANDATE_REVOCATION_DOMAIN = signatureDomain('ftw-room-mandate-revocation');
 export const ROOM_MANDATE_ACTIONS = Object.freeze([
   'offer',
   'accept',
@@ -251,5 +252,86 @@ export function assertRoomMandateCovers(mandate, request, { now = Date.now() } =
     if (!Array.isArray(mandate.receiveAssets)) throw new Error('Room mandate has no authorized receive basket.');
     checkBasket(request.receiveItems, mandate.receiveAssets, true);
   }
+  return true;
+}
+
+const MANDATE_REVOCATION_KEYS = new Set([
+  'version', 'principal', 'roomId', 'mandateId', 'nonce', 'createdAt',
+  'id', 'signature', 'message',
+]);
+
+export function validateRoomMandateRevocation(revocation) {
+  if (!revocation || typeof revocation !== 'object' || Array.isArray(revocation)) {
+    throw new Error('Room mandate revocation must be an object.');
+  }
+  for (const key of Object.keys(revocation)) {
+    if (!MANDATE_REVOCATION_KEYS.has(key)) throw new Error(`Unknown room mandate revocation field: ${key}`);
+  }
+  if (revocation.version !== 1) throw new Error('Unsupported room mandate revocation version.');
+  if (!ADDRESS.test(String(revocation.principal || ''))) throw new Error('Room mandate revocation principal is invalid.');
+  if (!ROOM_ID.test(String(revocation.roomId || '').toUpperCase())) throw new Error('Room mandate revocation roomId is invalid.');
+  if (!HASH.test(String(revocation.mandateId || ''))) throw new Error('Room mandate revocation mandateId is invalid.');
+  if (!NONCE.test(String(revocation.nonce || ''))) throw new Error('Room mandate revocation nonce is invalid.');
+  if (!Number.isFinite(revocation.createdAt)) throw new Error('Room mandate revocation createdAt is invalid.');
+  if (revocation.id != null && !HASH.test(String(revocation.id))) throw new Error('Room mandate revocation id is invalid.');
+  return true;
+}
+
+export function roomMandateRevocationMessage(revocation) {
+  const payload = {
+    version: revocation.version,
+    principal: address(revocation.principal),
+    roomId: String(revocation.roomId || '').toUpperCase(),
+    mandateId: String(revocation.mandateId || '').toLowerCase(),
+    nonce: revocation.nonce,
+    createdAt: revocation.createdAt,
+  };
+  return `${ROOM_MANDATE_REVOCATION_DOMAIN}:${canonicalize(payload)}`;
+}
+
+export function roomMandateRevocationHash(revocation) {
+  return createHash('sha256').update(roomMandateRevocationMessage(revocation)).digest('hex');
+}
+
+export async function createRoomMandateRevocation(signer, input) {
+  if (!signer || typeof signer.signPersonalMessage !== 'function') {
+    throw new Error('A principal signer is required.');
+  }
+  const principal = address(signer.address || signer.toSuiAddress?.());
+  if (input.principal && address(input.principal) !== principal) {
+    throw new Error('Room mandate revocation principal must match the signer.');
+  }
+  const revocation = {
+    version: 1,
+    principal,
+    roomId: String(input.roomId || '').toUpperCase(),
+    mandateId: String(input.mandateId || '').toLowerCase(),
+    nonce: input.nonce || randomBytes(16).toString('hex'),
+    createdAt: Number(input.createdAt ?? Date.now()),
+  };
+  validateRoomMandateRevocation(revocation);
+  const message = roomMandateRevocationMessage(revocation);
+  const { signature } = await signer.signPersonalMessage(new TextEncoder().encode(message));
+  if (!signature) throw new Error('Signer returned no signature.');
+  return { ...revocation, id: roomMandateRevocationHash(revocation), signature, message };
+}
+
+export async function verifyRoomMandateRevocation(revocation, { client, verifySignature } = {}) {
+  validateRoomMandateRevocation(revocation);
+  if (!revocation.id) throw new Error('Room mandate revocation id is required.');
+  if (!revocation.signature) throw new Error('Room mandate revocation signature is required.');
+  if (String(revocation.id).toLowerCase() !== roomMandateRevocationHash(revocation)) {
+    throw new Error('Room mandate revocation id is invalid.');
+  }
+  if (revocation.message && revocation.message !== roomMandateRevocationMessage(revocation)) {
+    throw new Error('Room mandate revocation message is invalid.');
+  }
+  if (typeof verifySignature !== 'function') throw new Error('A signature verifier is required.');
+  const valid = await verifySignature(
+    new TextEncoder().encode(roomMandateRevocationMessage(revocation)),
+    revocation.signature,
+    { address: revocation.principal, client },
+  );
+  if (!valid) throw new Error('Room mandate revocation signature is invalid.');
   return true;
 }

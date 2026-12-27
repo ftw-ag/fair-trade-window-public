@@ -15,7 +15,11 @@ import { isDeepStrictEqual } from 'node:util';
 import { cleanRfq } from './rfq.mjs';
 import { compareSideTerms } from './session-terms.mjs';
 import { normalizeRoomItems } from './room-item.mjs';
-import { assertRoomMandateCovers, verifyRoomMandate } from '../shared/room-mandate.js';
+import {
+  assertRoomMandateCovers,
+  verifyRoomMandate,
+  verifyRoomMandateRevocation,
+} from '../shared/room-mandate.js';
 import { notifyIssuer } from './issuer.mjs';
 import { networkInterfaces } from 'node:os';
 import { WebSocketServer } from 'ws';
@@ -456,6 +460,10 @@ function resetIfSchemaChanged() {
 function hydrateStoredRoom(room, sockets = new Set()) {
   if (!room || typeof room.id !== 'string') return null;
   room.sockets = sockets;
+  room.revokedMandates = Array.isArray(room.revokedMandates)
+    ? room.revokedMandates.filter((entry) => entry && typeof entry === 'object'
+      && typeof entry.mandateId === 'string' && typeof entry.principal === 'string')
+    : [];
   room.seen = { maker: 0, taker: 0, ...(room.seen || {}) };
   room.accepted = { maker: false, taker: false, ...(room.accepted || {}) };
   room.acceptVersion = { maker: 0, taker: 0, ...(room.acceptVersion || {}) };
@@ -633,7 +641,10 @@ async function pgApplyRemoteRoom(roomId) {
     if (offer?.id && offer.roomId) offers.set(offer.id, offer);
   }
   const fresh = hydrateStoredRoom(roomResult.rows[0].state, sockets);
-  if (fresh && (!oldSnapshot || !isDeepStrictEqual(oldSnapshot, { room: publicRoom(fresh), offers: roomOffers() }))) {
+  const oldRevoked = old ? JSON.stringify(old.revokedMandates || []) : null;
+  const revokedChanged = fresh && JSON.stringify(fresh.revokedMandates || []) !== oldRevoked;
+  const detached = revokedChanged ? retireRevokedMandateSockets(fresh) : 0;
+  if (fresh && (detached > 0 || !oldSnapshot || !isDeepStrictEqual(oldSnapshot, { room: publicRoom(fresh), offers: roomOffers() }))) {
     broadcast(fresh);
   }
 }
@@ -983,6 +994,23 @@ function clearDelegation(ws) {
   ws.mandateId = null;
 }
 
+function retireRevokedMandateSockets(room) {
+  const revoked = new Set((Array.isArray(room.revokedMandates) ? room.revokedMandates : [])
+    .map((entry) => `${String(entry.mandateId || '').toLowerCase()}:${String(entry.principal || '').toLowerCase()}`));
+  let detached = 0;
+  for (const socket of [...room.sockets]) {
+    if (!socket.mandateId) continue;
+    const key = `${String(socket.mandateId).toLowerCase()}:${String(socket.principal || '').toLowerCase()}`;
+    if (!revoked.has(key)) continue;
+    room.sockets.delete(socket);
+    socket.roomId = null;
+    clearDelegation(socket);
+    send(socket, { type: 'room_ended', reason: 'The room mandate was revoked.' });
+    detached += 1;
+  }
+  return detached;
+}
+
 function resetAccepted(room) {
   room.accepted = { maker: false, taker: false };
   room.acceptVersion = { maker: 0, taker: 0 };
@@ -1121,6 +1149,10 @@ async function handle(ws, msg, dbClient = null) {
     if (!target) return fail(ws, 'Room not found.');
     if (target.stage !== 'lobby') return fail(ws, 'Delegated offers are only available in the lobby.');
     const principal = String(mandate.principal).toLowerCase();
+    const revoked = (Array.isArray(target.revokedMandates) ? target.revokedMandates : [])
+      .some((entry) => String(entry.mandateId || '').toLowerCase() === String(mandate.id).toLowerCase()
+        && String(entry.principal || '').toLowerCase() === principal);
+    if (revoked) return fail(ws, 'That room mandate has been revoked.');
     const linkedSide = sideOf(target, principal);
     if (!linkedSide) return fail(ws, 'The mandate principal is not a room participant.');
     if (mandate.seat !== linkedSide) return fail(ws, 'The mandate seat does not match the principal.');
@@ -1143,6 +1175,51 @@ async function handle(ws, msg, dbClient = null) {
       mandateId: ws.mandateId,
     });
     send(ws, { type: 'room', room: publicRoom(target), role: linkedSide });
+    return;
+  }
+
+  if (msg.type === 'revoke_mandate') {
+    if (ws.mandateId) return fail(ws, 'A delegated agent cannot revoke a mandate.');
+    const revocation = msg.revocation;
+    if (!revocation || typeof revocation !== 'object' || Array.isArray(revocation)) {
+      return fail(ws, 'A room mandate revocation is required.');
+    }
+    try {
+      await verifyRoomMandateRevocation(revocation, {
+        client: suiClient,
+        verifySignature: isValidPersonalMessageSignature,
+      });
+    } catch (error) {
+      return fail(ws, error instanceof Error ? error.message : 'Invalid room mandate revocation.');
+    }
+    if (String(revocation.principal || '').toLowerCase() !== String(ws.address).toLowerCase()) {
+      return fail(ws, 'A room mandate revocation must come from its principal.');
+    }
+    const target = getRoom(revocation.roomId);
+    if (!target) return fail(ws, 'Room not found.');
+    if (target.maker !== ws.address && target.taker !== ws.address) {
+      return fail(ws, 'The revocation principal is not a room participant.');
+    }
+    if (msg.roomId && String(msg.roomId).toUpperCase() !== target.id) {
+      return fail(ws, 'Revocation roomId does not match the room.');
+    }
+    const mandateId = String(revocation.mandateId).toLowerCase();
+    const principal = String(revocation.principal).toLowerCase();
+    if (!Array.isArray(target.revokedMandates)) target.revokedMandates = [];
+    const alreadyRevoked = target.revokedMandates.some((entry) => (
+      String(entry.mandateId || '').toLowerCase() === mandateId
+      && String(entry.principal || '').toLowerCase() === principal
+    ));
+    if (!alreadyRevoked) target.revokedMandates.push(revocation);
+    const detached = retireRevokedMandateSockets(target);
+    send(ws, {
+      type: 'mandate_revoked',
+      roomId: target.id,
+      mandateId,
+      detached,
+    });
+    if (detached > 0) broadcast(target);
+    if (!alreadyRevoked) persist(target);
     return;
   }
 
@@ -1217,6 +1294,7 @@ async function handle(ws, msg, dbClient = null) {
       acceptVersion: { maker: 0, taker: 0 },
       confirmVersion: { maker: 0, taker: 0 },
       seen: { maker: 0, taker: 0 },
+      revokedMandates: [],
       stage: 'lobby',
       settlement: msg.settlement === 'v2' ? 'v2' : msg.settlement === 'canonical' ? 'canonical' : 'legacy',
       sessionId: null,

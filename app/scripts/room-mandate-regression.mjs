@@ -5,23 +5,26 @@ import { join } from 'node:path';
 import WebSocket from 'ws';
 import { Ed25519Keypair } from '@mysten/sui/keypairs/ed25519';
 import { signatureDomain } from '../shared/signature-domain.js';
-import { createRoomMandate } from '../shared/room-mandate.js';
+import { createRoomMandate, createRoomMandateRevocation } from '../shared/room-mandate.js';
 
 const port = Number(process.env.ROOM_MANDATE_TEST_PORT || 8795);
 const dataDir = mkdtempSync(join(tmpdir(), 'ftw-room-mandate-'));
-const child = spawn(process.execPath, ['server/room.mjs'], {
-  env: {
-    ...process.env,
-    PORT: String(port),
-    ROOM_DATA_DIR: dataDir,
-    ROOM_DATABASE_URL: '',
-    DATABASE_URL_UNPOOLED: '',
-    DATABASE_URL: '',
-    PERMISSION_CHECK_SECRET: '',
-    TRUST_PROXY_HOPS: '0',
-  },
-  stdio: 'ignore',
-});
+function spawnServer() {
+  return spawn(process.execPath, ['server/room.mjs'], {
+    env: {
+      ...process.env,
+      PORT: String(port),
+      ROOM_DATA_DIR: dataDir,
+      ROOM_DATABASE_URL: '',
+      DATABASE_URL_UNPOOLED: '',
+      DATABASE_URL: '',
+      PERMISSION_CHECK_SECRET: '',
+      TRUST_PROXY_HOPS: '0',
+    },
+    stdio: 'ignore',
+  });
+}
+let child = spawnServer();
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const assert = (condition, label, detail = '') => {
@@ -35,6 +38,7 @@ class Client {
     this.queue = [];
     this.waiters = [];
     this.ws = new WebSocket(`ws://127.0.0.1:${port}/api/room`);
+    this.ws.on('error', () => {});
     this.ws.on('message', async (raw) => {
       let msg;
       try { msg = JSON.parse(raw.toString()); } catch { return; }
@@ -343,9 +347,46 @@ try {
   const accepted = await makerKp.wait('room', (m) => m.room.accepted.taker === true);
   assert(accepted.room.accepted.maker === false && accepted.room.stage === 'lobby', 'delegated accept sets the taker acceptance with the exact receive basket');
 
-  makerKp.send({ type: 'leave', roomId: acceptRoomId });
-  await makerKp.wait('left');
-  await Promise.all([takerKp.wait('room_ended'), agent.wait('room_ended')]);
+  const revocation = await createRoomMandateRevocation(wallet(taker), {
+    roomId: acceptRoomId,
+    mandateId: acceptMandate.id,
+  });
+  agent.send({ type: 'revoke_mandate', roomId: acceptRoomId, revocation });
+  const agentRevoke = await agent.wait('error');
+  assert(/delegated agent/i.test(agentRevoke.error), 'a delegated agent cannot revoke its own mandate');
+
+  makerKp.send({ type: 'revoke_mandate', roomId: acceptRoomId, revocation });
+  const wrongSender = await makerKp.wait('error');
+  assert(/must come from its principal/i.test(wrongSender.error), 'another wallet cannot submit the principal revocation');
+
+  const makerRevocation = await createRoomMandateRevocation(wallet(maker), {
+    roomId: acceptRoomId,
+    mandateId: acceptMandate.id,
+  });
+  makerKp.send({ type: 'revoke_mandate', roomId: acceptRoomId, revocation: makerRevocation });
+  const makerRevoked = await makerKp.wait('mandate_revoked');
+  assert(makerRevoked.detached === 0, 'another wallet\'s revocation for the same mandate id cannot detach the agent');
+
+  takerKp.send({ type: 'revoke_mandate', roomId: acceptRoomId, revocation });
+  const revokedAck = await takerKp.wait('mandate_revoked');
+  assert(revokedAck.mandateId === acceptMandate.id && revokedAck.detached === 1, 'the principal revocation detaches the attached agent');
+  await agent.wait('room_ended');
+  agent.send({ type: 'attach_mandate', roomId: acceptRoomId, mandate: acceptMandate });
+  const revokedAttach = await agent.wait('error');
+  assert(/revoked/i.test(revokedAttach.error), 'a revoked mandate cannot attach again');
+
+  await sleep(250);
+  const exited = new Promise((resolve) => child.once('exit', resolve));
+  child.kill('SIGTERM');
+  await exited;
+  child = spawnServer();
+  await waitForHealth();
+  const afterRestart = new Client(agentKey);
+  extras.push(afterRestart);
+  await afterRestart.wait('authed');
+  afterRestart.send({ type: 'attach_mandate', roomId: acceptRoomId, mandate: acceptMandate });
+  const persisted = await afterRestart.wait('error');
+  assert(/revoked/i.test(persisted.error), 'a revoked mandate stays revoked after room server restart');
 
   makerKp.close();
   takerKp.close();
