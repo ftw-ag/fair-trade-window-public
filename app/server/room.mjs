@@ -1146,8 +1146,8 @@ async function handle(ws, msg, dbClient = null) {
     return;
   }
 
-  if (ws.mandateId && !['seen', 'items', 'leave'].includes(msg.type)) {
-    return fail(ws, 'A delegated agent can only update the offer in this room.');
+  if (ws.mandateId && !['seen', 'items', 'accept', 'leave'].includes(msg.type)) {
+    return fail(ws, 'A delegated agent can only negotiate the offer and accept within its mandate.');
   }
 
   if (msg.type === 'list_rooms') {
@@ -1409,6 +1409,19 @@ async function handle(ws, msg, dbClient = null) {
     if (Number(msg.version) !== room.version) return fail(ws, 'Offer changed; review it again.');
     if (room.seen[side] !== room.version) return fail(ws, 'You have not seen the latest offer.');
     if (room.items[side].length === 0) return fail(ws, 'Add at least one item.');
+    if (ws.mandateId) {
+      const otherSide = side === 'maker' ? 'taker' : 'maker';
+      try {
+        assertRoomMandateCovers(ws.mandate, {
+          action: 'accept',
+          room: { id: room.id, maker: room.maker, taker: room.taker },
+          items: room.items[side],
+          receiveItems: room.items[otherSide],
+        });
+      } catch (error) {
+        return fail(ws, error instanceof Error ? error.message : 'Room mandate rejected that acceptance.');
+      }
+    }
     room.accepted[side] = true;
     room.acceptVersion[side] = room.version;
     if (
