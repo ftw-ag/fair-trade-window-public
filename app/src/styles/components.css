@@ -922,9 +922,9 @@
 .token-detail-grid code { color: var(--gold); font: 10px/1.5 ui-monospace, monospace; overflow-wrap: anywhere; }
 .token-detail-grid .ok { color: #8fd08a; }
 .token-detail-grid .warn { color: #e5a46f; }
-.token-inspect-warning { margin-top: 14px; padding: 11px; border-left: 2px solid #b97842; background: rgba(185,120,66,.08); }
-.token-inspect-warning strong { color: #e5a46f; font: 10px/1.3 ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; }
-.token-inspect-warning p { color: #c9bda9; font-size: 11px; line-height: 1.55; margin: 5px 0 0; }
+.token-inspect-warning { margin-top: 14px; padding: 11px; border-left: 2px solid #b97842; background: var(--color-surface-muted); }
+.token-inspect-warning strong { color: var(--color-accent-deep); font: 10px/1.3 ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; }
+.token-inspect-warning p { color: var(--color-text); font-size: 11px; line-height: 1.55; margin: 5px 0 0; }
 .token-inspect-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
 @media (max-width: 560px) { .token-detail-grid { grid-template-columns: 1fr; } .token-detail-grid > div.wide { grid-column: auto; } .token-inspect-title .token-verification { margin-left: 0; } }
 

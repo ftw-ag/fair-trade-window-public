@@ -1172,9 +1172,15 @@ main { background-color: var(--color-surface) !important; color: var(--color-tex
 #root .token-detail-grid code { color: var(--color-accent-deep) !important; }
 #root .token-detail-grid .ok { color: #116a4a !important; }
 #root .token-detail-grid .warn { color: var(--color-accent-deep) !important; }
-#root .token-inspect-warning { border-left-color: #c98a45 !important; background: #fff8eb !important; }
-#root .token-inspect-warning strong { color: var(--color-accent-deep) !important; }
-#root .token-inspect-warning p { color: var(--color-text) !important; }
+#root .token-inspect-modal .token-inspect-warning { border-left-color: #c98a45 !important; background: var(--color-surface-muted) !important; }
+#root .token-inspect-modal .token-inspect-warning strong {
+  color: var(--color-accent-deep) !important;
+  -webkit-text-fill-color: var(--color-accent-deep) !important;
+}
+#root .token-inspect-modal .token-inspect-warning p {
+  color: var(--color-text) !important;
+  -webkit-text-fill-color: var(--color-text) !important;
+}
 #root .token-inspect-modal .token-verification.verified { color: var(--color-accent-ink) !important; -webkit-text-fill-color: var(--color-accent-ink) !important; }
 #root .token-inspect-modal .token-verification.unverified { color: #8a4b0f !important; }
 
