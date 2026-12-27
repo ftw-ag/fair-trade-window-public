@@ -32,7 +32,7 @@ b9314dce854ac74f542da7bca8cd25a59348fc9f307db57183ad0a63b27d1e1d  ./app/local-up
 c95242228669ad29b4e71851a7bf6548849ed993c0b75d8b44d1dfce2c39dc7a  ./app/local-upgrade/main.tsx
 492bafda67407ac32fdc07477987779994103f17e9c228fba21acc102ecfba69  ./app/middleware.ts
 3d3f37761819ee0e9597594bd3ae84e311158b11bd9914714e68da4e1474c067  ./app/package-lock.json
-43f5d72c28c507a3e45453ba5aa0268075490b529713455b7ef37334d2e378a6  ./app/package.json
+16e377d0fb2baac073b751d0eb2e1c2e68b477dc867d9160e808a330aa42ead7  ./app/package.json
 698c547b477fcc2eda2d2118378ff5d2a095c9f148b65671c2393e3cea34728c  ./app/public/.well-known/ftw-agent.json
 c2eda1cd59e66d4861e61efbb63bd6f7b0e3ebdf9f886a36d56294d579b273bb  ./app/public/.well-known/mcp.json
 a834dd2400a143f0d5540a4f453a288d3408d42662fcd5de805a0b13305a2207  ./app/public/.well-known/security.txt
@@ -166,6 +166,7 @@ e56e5ac722c2cea743618e7795e93a89929a529e706b47948150da561d9d8468  ./app/scripts/
 1766bd8027adeeacc0f24d4ee4ce9a6780374cf8196d61f811a4d95b45d5715b  ./app/scripts/rfq-preflight.mjs
 621bb278abe140d3e7ef041ff9b4d57d1c085461bf8d012a188b947500719376  ./app/scripts/room-daemon.mjs
 404c04838c6b99f88d5ab907860429fbd45dc6c5baae004b1be74b37ad38f502  ./app/scripts/room-http.test.mjs
+218f689e4c8dbf158679de09e6dc4b1274a8c7adc5effc64e851db3ecc48422c  ./app/scripts/room-mandate-regression.mjs
 8a34653ac093845ca43a313e40a977cbeab9768d79f4bf355ba3619e86935a24  ./app/scripts/room-sale-fixture.mjs
 f1c1ce15e33b0c3a4e6d57d1889709e6bca4398014e9419c56a5b6f1954ae814  ./app/scripts/room-security-regression.mjs
 854c1e7df3c10b9e9faafe2fa71e76f8fd1080d63e2d096d9c40d68d26efdd71  ./app/scripts/room-test.mjs
@@ -191,11 +192,13 @@ d61b177220dc09d78a9aa108dad389e0431be76a9eca6a15a78bdcbb397c3d11  ./app/server/r
 ad2562eb1f3509a5c6e1cbafc4b9de2809b3ade644c56b710091f56ad225482f  ./app/server/rfq.test.mjs
 aa00b1c178e4f45dc74675704c4a80bf484c9adb8240067313440dbfb450ed02  ./app/server/room-item.mjs
 6f1a5e033a91c8fc8653936093e1e29e7dc2c2ddca65d614d102c72302164625  ./app/server/room-item.test.mjs
-f53cb8bed297f60a22161133352bb8fc0460ee2992ee09225f507e19c0a82e27  ./app/server/room.mjs
+0b9d3d7cd3bfeffa3f597815d6bc58dab5db9759dc6b1e633d51fb688974e7e3  ./app/server/room.mjs
 243711630b8b4a592fca47810c4e97eb52740502852cbcef0cb1d21170919c11  ./app/server/session-terms.mjs
 2ef763c61c9639f7d7003c9cb68edc60b3fe04c17b6af1982dcc2b318ef78c3d  ./app/server/session-terms.test.mjs
 beb6371be6fa5eb6fb9dd0e0e53705c45a94d4da15e2b4bbeedca173ef964dc6  ./app/shared/README.md
+79d5d544726d10ee2555dd625bda7047d19d79ecdc5a2be288147bb791094d02  ./app/shared/canonical-type.js
 071cece379ea10dfd5371b7250c424ec8284394fe0b3bc43d5dc19a8722d1b14  ./app/shared/intent.js
+1d1c9283f52444d5bd2ac401e0ba4598e036cc5ba21a6ea1aaf9557c4e524d27  ./app/shared/room-mandate.js
 9d653d42f5d5eadc59f03d346c898f0a9af74813edc4ed291c90ab571dc3b454  ./app/shared/settlement-v2.json
 572c0253dddd1899aa7cf3ca0a5ce85efa8c1e00560f19dd37b8574913313777  ./app/shared/signature-domain.js
 559c530e8d17fe71a503a8cddb1aadf0cafec08e59854d9d15ae694ecb7afaf2  ./app/shared/sui-networks.json

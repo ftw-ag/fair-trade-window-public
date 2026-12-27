@@ -15,6 +15,7 @@ import { isDeepStrictEqual } from 'node:util';
 import { cleanRfq } from './rfq.mjs';
 import { compareSideTerms } from './session-terms.mjs';
 import { normalizeRoomItems } from './room-item.mjs';
+import { assertRoomMandateCovers, verifyRoomMandate } from '../shared/room-mandate.js';
 import { notifyIssuer } from './issuer.mjs';
 import { networkInterfaces } from 'node:os';
 import { WebSocketServer } from 'ws';
@@ -970,6 +971,18 @@ function sideOf(room, address) {
   return null;
 }
 
+// A normal socket is the seated wallet. A delegated socket is the agent's
+// authenticated key; its principal is the wallet that owns the seat.
+function seatAddress(ws) {
+  return ws.principal || ws.address;
+}
+
+function clearDelegation(ws) {
+  ws.principal = null;
+  ws.mandate = null;
+  ws.mandateId = null;
+}
+
 function resetAccepted(room) {
   room.accepted = { maker: false, taker: false };
   room.acceptVersion = { maker: 0, taker: 0 };
@@ -1091,14 +1104,61 @@ function fail(ws, error) {
 async function handle(ws, msg, dbClient = null) {
   if (!ws.address) return fail(ws, 'Sign the nonce first.');
 
+  if (msg.type === 'attach_mandate') {
+    if (ws.mandateId) return fail(ws, 'A room mandate is already attached to this socket.');
+    if (ws.roomId) return fail(ws, 'Leave the current room before attaching a room mandate.');
+    const mandate = msg.mandate;
+    if (!mandate || typeof mandate !== 'object' || Array.isArray(mandate)) return fail(ws, 'A room mandate is required.');
+    if (String(mandate.agent || '').toLowerCase() !== String(ws.address).toLowerCase()) {
+      return fail(ws, 'That room mandate is for a different agent.');
+    }
+    try {
+      await verifyRoomMandate(mandate, { now: now(), client: suiClient, verifySignature: isValidPersonalMessageSignature });
+    } catch (error) {
+      return fail(ws, error instanceof Error ? error.message : 'Invalid room mandate.');
+    }
+    const target = getRoom(mandate.roomId);
+    if (!target) return fail(ws, 'Room not found.');
+    if (target.stage !== 'lobby') return fail(ws, 'Delegated offers are only available in the lobby.');
+    const principal = String(mandate.principal).toLowerCase();
+    const linkedSide = sideOf(target, principal);
+    if (!linkedSide) return fail(ws, 'The mandate principal is not a room participant.');
+    if (mandate.seat !== linkedSide) return fail(ws, 'The mandate seat does not match the principal.');
+    const otherSeat = linkedSide === 'maker' ? 'taker' : 'maker';
+    if (!target[otherSeat] || String(target[otherSeat]).toLowerCase() !== String(mandate.counterparty).toLowerCase()) {
+      return fail(ws, 'The mandate counterparty does not match the room.');
+    }
+    if (!mandate.actions.includes('offer')) return fail(ws, 'This room mandate does not authorize offers.');
+    ws.principal = principal;
+    ws.mandate = mandate;
+    ws.mandateId = String(mandate.id).toLowerCase();
+    ws.roomId = target.id;
+    target.sockets.add(ws);
+    send(ws, {
+      type: 'mandate_attached',
+      roomId: target.id,
+      role: linkedSide,
+      principal,
+      agent: ws.address,
+      mandateId: ws.mandateId,
+    });
+    send(ws, { type: 'room', room: publicRoom(target), role: linkedSide });
+    return;
+  }
+
+  if (ws.mandateId && !['seen', 'items', 'leave'].includes(msg.type)) {
+    return fail(ws, 'A delegated agent can only update the offer in this room.');
+  }
+
   if (msg.type === 'list_rooms') {
+    const listedFor = seatAddress(ws);
     const mine = [...rooms.values()]
-      .filter((room) => room.maker === ws.address || room.taker === ws.address)
+      .filter((room) => room.maker === listedFor || room.taker === listedFor)
       .sort((a, b) => Number(b.updatedAt || 0) - Number(a.updatedAt || 0))
       .slice(0, 12)
       .map((room) => ({
         ...publicRoom(room),
-        role: room.maker === ws.address ? 'maker' : 'taker',
+        role: room.maker === listedFor ? 'maker' : 'taker',
       }));
     send(ws, { type: 'rooms', rooms: mine });
     return;
@@ -1213,26 +1273,47 @@ async function handle(ws, msg, dbClient = null) {
     const leftRoom = getRoom(msg.roomId) || (ws.roomId ? getRoom(ws.roomId) : null);
     if (!leftRoom || !leftRoom.sockets.has(ws)) return fail(ws, 'You are not in that room.');
     leftRoom.sockets.delete(ws);
+    if (ws.mandateId) {
+      // An agent leaving ends its own attachment only. The principal keeps
+      // the seat and continues to own whatever offer was published.
+      clearDelegation(ws);
+      ws.roomId = null;
+      send(ws, { type: 'left' });
+      broadcast(leftRoom);
+      return;
+    }
+    const leavingPrincipal = seatAddress(ws);
     const guestOrHostLeavingLobby = leftRoom.stage === 'lobby'
-      && (leftRoom.taker === ws.address || leftRoom.maker === ws.address);
+      && (leftRoom.taker === leavingPrincipal || leftRoom.maker === leavingPrincipal);
     if (guestOrHostLeavingLobby) {
       // The guest or host explicitly left before terms were locked. Free the
       // guest seat so a different wallet can join, and drop the guest's basket
       // so it is not inherited by the next guest. The host keeps their offer.
       const previousGuest = leftRoom.taker;
+      const hostLeft = leftRoom.maker === leavingPrincipal;
       leftRoom.taker = null;
       leftRoom.items.taker = [];
       leftRoom.seen = { maker: 0, taker: 0 };
       resetAccepted(leftRoom);
       leftRoom.sessionId = null;
       leftRoom.deadlineMs = null;
-      if (leftRoom.maker === ws.address && previousGuest) {
+      if (hostLeft && previousGuest) {
         for (const socket of [...leftRoom.sockets]) {
-          if (socket.address !== previousGuest) continue;
+          if (seatAddress(socket) !== previousGuest) continue;
           leftRoom.sockets.delete(socket);
           socket.roomId = null;
+          clearDelegation(socket);
           send(socket, { type: 'room_ended', reason: 'The host left the room.' });
         }
+      }
+      // Other tabs or a delegated agent for the leaving seat must not keep
+      // acting as the principal after an explicit lobby leave.
+      for (const socket of [...leftRoom.sockets]) {
+        if (seatAddress(socket) !== leavingPrincipal) continue;
+        leftRoom.sockets.delete(socket);
+        socket.roomId = null;
+        clearDelegation(socket);
+        send(socket, { type: 'room_ended', reason: 'The seat owner left the room.' });
       }
     }
     touch(leftRoom);
@@ -1271,7 +1352,7 @@ async function handle(ws, msg, dbClient = null) {
 
   const room = getRoom(msg.roomId) || (ws.roomId ? getRoom(ws.roomId) : null);
   if (!room) return fail(ws, 'Room not found.');
-  const side = sideOf(room, ws.address);
+  const side = sideOf(room, seatAddress(ws));
   if (!side) return fail(ws, 'You are not in this room.');
 
   if (msg.type === 'seen') {
@@ -1300,6 +1381,17 @@ async function handle(ws, msg, dbClient = null) {
   }
 
   if (msg.type === 'items') {
+    if (ws.mandateId) {
+      try {
+        assertRoomMandateCovers(ws.mandate, {
+          action: 'offer',
+          room: { id: room.id, maker: room.maker, taker: room.taker },
+          items: msg.items,
+        });
+      } catch (error) {
+        return fail(ws, error instanceof Error ? error.message : 'Room mandate rejected that offer.');
+      }
+    }
     if (room.stage !== 'lobby') return fail(ws, 'Offer is frozen.');
     const items = normalizeRoomItems(msg.items, MAX_ITEMS);
     if (!items) return fail(ws, `Offer must contain valid unique items (max ${MAX_ITEMS}).`);
@@ -2147,7 +2239,7 @@ async function handleHttp(req, res) {
         access: room.access,
         gate: room.access === 'allowlist' ? 'Invite list' : 'Open',
         participants: (room.maker ? 1 : 0) + (room.taker ? 1 : 0),
-        online: new Set([...room.sockets].map((socket) => socket.address).filter(Boolean)).size,
+        online: new Set([...room.sockets].map((socket) => seatAddress(socket)).filter(Boolean)).size,
         tags: room.tags || [],
         assets: room.assets || [],
         stage: room.stage,

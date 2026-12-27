@@ -19,7 +19,7 @@
     "postbuild": "node scripts/bundle-budget.mjs",
     "check": "npm run build && npm run test:a11y && npm run test:wallet-popup && npm run test:window-intent && npm run test:mobile-tabs && npm run test:dark-theme",
     "test:security": "node scripts/security-smoke.mjs",
-    "test:room-security": "node --test server/room-item.test.mjs && node scripts/room-security-regression.mjs",
+    "test:room-security": "node --test server/room-item.test.mjs && node scripts/room-security-regression.mjs && node scripts/room-mandate-regression.mjs",
     "test:resilience": "node scripts/resilience-smoke.mjs",
     "test:links": "node scripts/link-check.mjs",
     "test:vitals": "node scripts/vitals-smoke.mjs",
