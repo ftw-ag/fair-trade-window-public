@@ -1789,6 +1789,9 @@ body:has(.recent-rooms) .consent-banner { display: none !important; }
 }
 .local-swap-item .token-card-icon img,
 .local-swap-thumb .token-card-icon img {
+  position: static;
+  inset: auto;
+  padding: 0;
   width: 72%;
   height: 72%;
   object-fit: contain;
