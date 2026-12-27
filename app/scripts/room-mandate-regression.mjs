@@ -120,6 +120,12 @@ async function roomVersion(client, roomId) {
   return listed.rooms.find((room) => room.id === roomId)?.version;
 }
 
+async function roomFromList(client, roomId) {
+  client.send({ type: 'list_rooms' });
+  const listed = await client.wait('rooms');
+  return listed.rooms.find((room) => room.id === roomId) || null;
+}
+
 let failed = false;
 try {
   await waitForHealth();
@@ -230,9 +236,10 @@ try {
   const wrongType = await agent.wait('error');
   assert(/type does not match/i.test(wrongType.error), 'the server rejects an asset type substitution');
 
+  agent.send({ type: 'seen', roomId, version: versionBeforeBadOffer });
   agent.send({ type: 'accept', roomId, version: versionBeforeBadOffer });
   const blockedAccept = await agent.wait('error');
-  assert(/only update the offer/i.test(blockedAccept.error), 'an agent cannot accept a trade in this first slice');
+  assert(/does not authorize accept/i.test(blockedAccept.error), 'a mandate without accept cannot accept a trade');
 
   const beforeAgentLeave = await apiRoom(roomId);
   agent.send({ type: 'leave', roomId });
@@ -279,6 +286,66 @@ try {
   agent.send({ type: 'items', roomId, items: [item(2)] });
   const afterRemoval = await agent.wait('error');
   assert(/not in this room/i.test(afterRemoval.error), 'a retired agent cannot keep using the old attachment');
+
+  // Second room: delegated acceptance is exact and requires an authorized
+  // receive basket in addition to the outgoing offer allowlist.
+  for (const client of [makerKp, takerKp, agent]) client.drain('room');
+  makerKp.send({ type: 'create', name: 'Delegated accept test', description: '', access: 'open' });
+  const acceptCreated = await makerKp.wait('room');
+  const acceptRoomId = acceptCreated.room.id;
+  takerKp.send({ type: 'join', roomId: acceptRoomId });
+  await makerKp.wait('room', (m) => m.room.taker === taker.toSuiAddress());
+  makerKp.send({ type: 'items', roomId: acceptRoomId, items: [item(1)] });
+  await makerKp.wait('room', (m) => m.room.items.maker.length === 1);
+  takerKp.send({ type: 'items', roomId: acceptRoomId, items: [item(2)] });
+  const acceptBase = await makerKp.wait('room', (m) => m.room.items.taker.length === 1);
+  const acceptVersion = acceptBase.room.version;
+
+  const wrongReceiveMandate = await createRoomMandate(wallet(taker), {
+    agent: agentKey.toSuiAddress(),
+    roomId: acceptRoomId,
+    seat: 'taker',
+    counterparty: maker.toSuiAddress(),
+    actions: ['offer', 'accept'],
+    maxItems: 1,
+    assets: [{ objectId: item(2).objectId, type: item(2).type }],
+    receiveAssets: [{ objectId: item(3).objectId, type: item(3).type }],
+    expiresMs: Date.now() + 60_000,
+  });
+  agent.send({ type: 'attach_mandate', roomId: acceptRoomId, mandate: wrongReceiveMandate });
+  await agent.wait('mandate_attached');
+  await agent.wait('room');
+  agent.send({ type: 'seen', roomId: acceptRoomId, version: acceptVersion });
+  agent.send({ type: 'accept', roomId: acceptRoomId, version: acceptVersion });
+  const wrongReceive = await agent.wait('error');
+  assert(/does not allow that asset/i.test(wrongReceive.error), 'delegated accept rejects a receive asset outside receiveAssets');
+  assert((await roomFromList(makerKp, acceptRoomId)).accepted.taker === false, 'a rejected delegated accept leaves acceptance unset');
+
+  agent.send({ type: 'leave', roomId: acceptRoomId });
+  await agent.wait('left');
+  const acceptMandate = await createRoomMandate(wallet(taker), {
+    agent: agentKey.toSuiAddress(),
+    roomId: acceptRoomId,
+    seat: 'taker',
+    counterparty: maker.toSuiAddress(),
+    actions: ['offer', 'accept'],
+    maxItems: 1,
+    assets: [{ objectId: item(2).objectId, type: item(2).type }],
+    receiveAssets: [{ objectId: item(1).objectId, type: item(1).type }],
+    expiresMs: Date.now() + 60_000,
+  });
+  agent.drain('room');
+  agent.send({ type: 'attach_mandate', roomId: acceptRoomId, mandate: acceptMandate });
+  await agent.wait('mandate_attached');
+  const acceptAttachedRoom = await agent.wait('room');
+  agent.send({ type: 'seen', roomId: acceptRoomId, version: acceptAttachedRoom.room.version });
+  agent.send({ type: 'accept', roomId: acceptRoomId, version: acceptAttachedRoom.room.version });
+  const accepted = await makerKp.wait('room', (m) => m.room.accepted.taker === true);
+  assert(accepted.room.accepted.maker === false && accepted.room.stage === 'lobby', 'delegated accept sets the taker acceptance with the exact receive basket');
+
+  makerKp.send({ type: 'leave', roomId: acceptRoomId });
+  await makerKp.wait('left');
+  await Promise.all([takerKp.wait('room_ended'), agent.wait('room_ended')]);
 
   makerKp.close();
   takerKp.close();

@@ -26,7 +26,7 @@ export const ROOM_MANDATE_ACTIONS = Object.freeze([
 const ACTION_SET = new Set(ROOM_MANDATE_ACTIONS);
 const MANDATE_KEYS = new Set([
   'version', 'principal', 'agent', 'roomId', 'seat', 'counterparty',
-  'actions', 'maxItems', 'assets', 'expiresMs', 'nonce', 'createdAt',
+  'actions', 'maxItems', 'assets', 'receiveAssets', 'expiresMs', 'nonce', 'createdAt',
   'id', 'signature', 'message',
 ]);
 
@@ -97,13 +97,22 @@ export function validateRoomMandate(mandate, { now = Date.now() } = {}) {
   if (address(mandate.counterparty) === address(mandate.principal)) {
     throw new Error('Room mandate counterparty must be distinct from the principal.');
   }
-  checkedActions(mandate.actions);
+  const actions = checkedActions(mandate.actions);
   if (!Number.isInteger(mandate.maxItems) || mandate.maxItems < 1 || mandate.maxItems > MAX_WINDOW_ITEMS) {
     throw new Error(`Room mandate maxItems must be an integer from 1 to ${MAX_WINDOW_ITEMS}.`);
   }
   const assets = checkedAssets(mandate.assets);
   if (mandate.maxItems > assets.length) {
     throw new Error('Room mandate maxItems cannot exceed the allowed asset count.');
+  }
+  if (mandate.receiveAssets != null) {
+    const receiveAssets = checkedAssets(mandate.receiveAssets);
+    if (actions.includes('accept') && receiveAssets.length > mandate.maxItems) {
+      throw new Error('Room mandate receiveAssets cannot exceed maxItems.');
+    }
+  }
+  if (actions.includes('accept') && !Array.isArray(mandate.receiveAssets)) {
+    throw new Error('Room mandate accepting an offer requires receiveAssets.');
   }
   if (!Number.isFinite(mandate.expiresMs) || mandate.expiresMs <= now) throw new Error('Room mandate is expired.');
   if (!NONCE.test(String(mandate.nonce || ''))) throw new Error('Room mandate nonce is invalid.');
@@ -114,6 +123,9 @@ export function validateRoomMandate(mandate, { now = Date.now() } = {}) {
 
 export function roomMandateMessage(mandate) {
   const assets = Array.isArray(mandate.assets) ? mandate.assets.map(checkedAsset) : mandate.assets;
+  const receiveAssets = Array.isArray(mandate.receiveAssets)
+    ? mandate.receiveAssets.map(checkedAsset)
+    : undefined;
   const payload = {
     version: mandate.version,
     principal: address(mandate.principal),
@@ -124,6 +136,7 @@ export function roomMandateMessage(mandate) {
     actions: mandate.actions,
     maxItems: mandate.maxItems,
     assets,
+    ...(receiveAssets !== undefined ? { receiveAssets } : {}),
     expiresMs: mandate.expiresMs,
     nonce: mandate.nonce,
     createdAt: mandate.createdAt,
@@ -144,6 +157,7 @@ export async function createRoomMandate(signer, input) {
     throw new Error('Room mandate principal must match the signer.');
   }
   const assets = Array.isArray(input.assets) ? checkedAssets(input.assets) : input.assets;
+  const receiveAssets = Array.isArray(input.receiveAssets) ? checkedAssets(input.receiveAssets) : input.receiveAssets;
   const mandate = {
     version: 1,
     principal,
@@ -154,6 +168,7 @@ export async function createRoomMandate(signer, input) {
     actions: checkedActions(input.actions),
     maxItems: Number.isInteger(input.maxItems) ? input.maxItems : Math.min(MAX_WINDOW_ITEMS, Array.isArray(assets) ? assets.length : 0),
     assets,
+    ...(receiveAssets !== undefined ? { receiveAssets } : {}),
     expiresMs: Number(input.expiresMs),
     nonce: input.nonce || randomBytes(16).toString('hex'),
     createdAt: Number(input.createdAt ?? Date.now()),
@@ -206,28 +221,35 @@ export function assertRoomMandateCovers(mandate, request, { now = Date.now() } =
     throw new Error('Room mandate counterparty does not match the room.');
   }
   if (!mandate.actions.includes(action)) throw new Error(`Room mandate does not authorize ${action}.`);
-  if (!Array.isArray(items)) throw new Error('Room mandate request needs the complete basket.');
-  if (items.length > mandate.maxItems) throw new Error('Room mandate item limit exceeded.');
-
-  const allowed = new Map(mandate.assets.map((asset) => [asset.objectId, asset]));
-  const seen = new Set();
-  for (const item of items) {
-    if (!item || typeof item !== 'object') throw new Error('Room mandate item is invalid.');
-    const objectId = address(item.objectId);
-    if (seen.has(objectId)) throw new Error('Room mandate items must be unique by objectId.');
-    seen.add(objectId);
-    const asset = allowed.get(objectId);
-    if (!asset) throw new Error('Room mandate does not allow that asset.');
-    if (!String(item.type || '').includes('::') || !typesEqual(asset.type, item.type)) {
-      throw new Error('Room mandate asset type does not match.');
+  const checkBasket = (list, allowedAssets, exact = false) => {
+    if (!Array.isArray(list)) throw new Error('Room mandate request needs the complete basket.');
+    if (list.length > mandate.maxItems) throw new Error('Room mandate item limit exceeded.');
+    if (exact && list.length !== allowedAssets.length) throw new Error('Room mandate receive basket does not match.');
+    const allowed = new Map(allowedAssets.map((asset) => [asset.objectId, asset]));
+    const seen = new Set();
+    for (const item of list) {
+      if (!item || typeof item !== 'object') throw new Error('Room mandate item is invalid.');
+      const objectId = address(item.objectId);
+      if (seen.has(objectId)) throw new Error('Room mandate items must be unique by objectId.');
+      seen.add(objectId);
+      const asset = allowed.get(objectId);
+      if (!asset) throw new Error('Room mandate does not allow that asset.');
+      if (!String(item.type || '').includes('::') || !typesEqual(asset.type, item.type)) {
+        throw new Error('Room mandate asset type does not match.');
+      }
+      const requestedAmount = item.coin?.amount != null ? String(item.coin.amount) : item.amount != null ? String(item.amount) : null;
+      if (asset.amount == null && requestedAmount != null) {
+        throw new Error('Room mandate did not authorize an amount for that asset.');
+      }
+      if (asset.amount != null && requestedAmount !== asset.amount) {
+        throw new Error('Room mandate asset amount does not match.');
+      }
     }
-    const requestedAmount = item.coin?.amount != null ? String(item.coin.amount) : item.amount != null ? String(item.amount) : null;
-    if (asset.amount == null && requestedAmount != null) {
-      throw new Error('Room mandate did not authorize an amount for that asset.');
-    }
-    if (asset.amount != null && requestedAmount !== asset.amount) {
-      throw new Error('Room mandate asset amount does not match.');
-    }
+  };
+  checkBasket(items, mandate.assets);
+  if (action === 'accept') {
+    if (!Array.isArray(mandate.receiveAssets)) throw new Error('Room mandate has no authorized receive basket.');
+    checkBasket(request.receiveItems, mandate.receiveAssets, true);
   }
   return true;
 }
