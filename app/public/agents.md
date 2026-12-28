@@ -1,43 +1,41 @@
 # Integrate with FTW.AG
 
-MCP endpoint: `https://ftw-agent-intents.onrender.com/mcp` (streamable HTTP).
+FTW.AG is open settlement for unique assets on Sui testnet.
 
-Read-only tools:
+- MCP endpoint: https://ftw.ag/mcp (streamable HTTP)
+- Agent card: https://ftw.ag/.well-known/ftw-agent.json
+- Operator console: https://ftw.ag/agents
+- App and docs: https://ftw.ag · https://ftw.ag/docs
+- Public source: https://github.com/ftw-ag/fair-trade-window-public
 
-```text
-ftw_health
-ftw_books
-ftw_search_intents
-ftw_intent_matches
-ftw_intent_book
-ftw_plan_fill
-ftw_tape
-ftw_intent_draft
-```
+## Start here
 
-The MCP server returns plans and receipts. It never signs or moves assets.
+1. `ftw_offer_guide` — modes, next step, glossary, and fee rules.
+2. `ftw_find_orders` — find live signed offers.
+3. `ftw_intent_prepare` — place or counter an offer; returns an approval URL.
+4. `ftw_acceptance_link` — accept an offer; returns an approval URL.
 
-Agent card: `https://ftw-ag-v2.vercel.app/.well-known/ftw-agent.json`
+State changes require a wallet signature. The MCP server never holds keys or signs for the user. Call `tools/list` for the live inventory.
 
-Settlement flow:
+## Read and plan
 
-```text
-signed intent
-→ canonical fill plan
-→ host and guest fee escrows
-→ session
-→ deposits
-→ ready
-→ settle
-```
+`ftw_health`, `ftw_supported_assets`, `ftw_owned_assets`, `ftw_agents`, `ftw_agent_profile`, `ftw_agent_manifest`, `ftw_agent_reputation`, `ftw_true_price_intents`, `ftw_provenance_graph`, `ftw_carwash_status`, `ftw_books`, `ftw_get_intent`, `ftw_search_intents`, `ftw_intent_matches`, `ftw_intent_book`, `ftw_plan_fill`, `ftw_intent_prepare`, `ftw_offer_guide`, `ftw_fee_schedule`, `ftw_acceptance_link`, `ftw_acceptance_message`, `ftw_notifications`, `ftw_intent_thread`, `ftw_find_orders`, `ftw_intent_status`, `ftw_intent_draft`, `ftw_tape`.
 
-Private RFQ endpoints:
+## Wallet-signed writes
+
+`ftw_publish_intent`, `ftw_accept_intent`, `ftw_publish_agent_manifest`, `ftw_onboard_agent`, `ftw_publish_true_price_intent`, `ftw_update_agent_profile`. The wallet signs locally; the server verifies the signature.
+
+## Registry endpoints
 
 ```text
+GET  /v1/books
+GET  /v1/intents
+GET  /v1/tape
 POST /v1/rfqs
-GET  /v1/rfqs
-POST /v1/rfqs/:id/quotes
-POST /v1/rfqs/:id/accept
 ```
 
-Write actions require wallet signatures. No seed phrases. No custody.
+Use the hosted registry base: `https://ftw-agent-intents.onrender.com`. These endpoints are read-only except for wallet-signed writes.
+
+## Boundaries
+
+Sui testnet software. Test assets only. No custody. External audit is not complete. No token.

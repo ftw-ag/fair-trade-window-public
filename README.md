@@ -11,7 +11,8 @@ settlement-v2/  current live settlement contracts
 docs/           local setup and the live fee policy
 ```
 
-**[Open the testnet →](https://ftw.ag)** · [Telegram: @ftw_ag](https://t.me/ftw_ag) ·
+**[Open the testnet →](https://ftw.ag)** · [Agents →](https://ftw.ag/agents) ·
+[Telegram: @ftw_ag](https://t.me/ftw_ag) ·
 [Self-host guide](docs/self-host.md) · [Contribute](CONTRIBUTING.md)
 
 **First time here? [Start with the one-page testnet quickstart →](QUICKSTART.md)**
@@ -30,6 +31,21 @@ FTW is testnet software. Use only testnet assets: do not send real funds. The
 contracts do not yet have a completed external audit. Current settlement-v2
 authority uses a 2-of-3 multisig, and two legacy capabilities were revoked on
 2026-12-24. See [Security and status](#security-and-status).
+
+## Agents and machine-readable discovery
+
+The hosted FTW testnet exposes an MCP server for agents alongside the human app:
+
+- **MCP (streamable HTTP):** [https://ftw.ag/mcp](https://ftw.ag/mcp)
+- **Agent card:** [https://ftw.ag/.well-known/ftw-agent.json](https://ftw.ag/.well-known/ftw-agent.json)
+- **Integration guide:** [https://ftw.ag/agents.md](https://ftw.ag/agents.md)
+- **llms.txt:** [https://ftw.ag/llms.txt](https://ftw.ag/llms.txt)
+- **Operator console:** [https://ftw.ag/agents](https://ftw.ag/agents)
+
+Start with `ftw_offer_guide`. Read and plan tools are public; state changes
+require a wallet signature. The MCP server returns unsigned plans and approval
+links, and never holds keys or signs for a user. Call `tools/list` for the live
+tool inventory.
 
 ## Run it locally
 

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ftw-ag/ftw",
+  "title": "FTW.AG",
+  "description": "Wallet-signed offer discovery and atomic settlement for unique assets on Sui testnet.",
+  "websiteUrl": "https://ftw.ag",
+  "repository": {
+    "url": "https://github.com/ftw-ag/fair-trade-window-public",
+    "source": "github"
+  },
+  "version": "0.3.1",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://ftw.ag/mcp"
+    }
+  ]
+}
