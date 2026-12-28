@@ -308,7 +308,7 @@ e069c9aaef2ba794c45d558ba50b7896ba50ef89eca52f937650ed41206bed4b  ./app/src/page
 823a0c434a1b2d5858637c7bfef63861e85a1eb1a1887f793c5a6959515699cf  ./app/src/pages/ChatPage.tsx
 5da84ce99cba0475b7f62be934639db515c6e2c38cac931a6aeaa3958733da31  ./app/src/pages/CollectionPage.tsx
 f7451f582939b94a359383b5320a518dc1f8af3adefe9f727d234b781821ebb5  ./app/src/pages/DemoPage.tsx
-e716b45f3a21fb2dca14efec26eac9530ef2e7660157170c9041f502da455e00  ./app/src/pages/DocsPage.tsx
+666950f6ebad72019ac60f5f7dbd0043c7df39ac973fc1a407b8fcbf89515822  ./app/src/pages/DocsPage.tsx
 2ac9b3df3995cab5e65087260b448fab6e183d4dc1e842eadd73b42981ac38f9  ./app/src/pages/ItemPage.tsx
 83255431277ea719877193a68aa5ce83a65a9b232c16c3a7e0a63092301444d4  ./app/src/pages/ItemPassportPage.tsx
 e5f7ca4eebe60e61a6a192ca51ba10dd8d164bf16346bae1e2ab5070015ae5b7  ./app/src/pages/MarketPage.tsx
