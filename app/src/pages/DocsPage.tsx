@@ -55,7 +55,7 @@ export default function DocsPage() {
             <h2>The Fair Trade Window Protocol</h2>
             <p>Settlement for assets that can’t be listed. A plain-language working paper on the model, rules, guarantee, issuer boundary and public tape behind FTW.</p>
             <p className="docs-note">Published by <strong>FTW Protocol Research</strong>. Created and conceived by <strong>Frank Vanguard</strong>. 23 pages · PDF.</p>
-            <div className="docs-links"><a href="/docs/ftw-protocol-white-paper-v0.6.pdf" target="_blank" rel="noreferrer">Read the paper — PDF ↗</a><a href="mailto:hello@ftw.ag?subject=Protocol%20white%20paper%20review">Send review notes</a></div>
+            <div className="docs-links"><a href="/docs/ftw-protocol-white-paper-v0.6.pdf" target="_blank" rel="noreferrer">Read the paper — PDF ↗</a><a href="mailto:hello@ftw.ag?subject=Protocol%20white%20paper%20review">Send review notes</a><a href="https://t.me/ftw_ag" target="_blank" rel="noreferrer">Telegram: @ftw_ag ↗</a></div>
           </section>
 
           <section id="overview">
