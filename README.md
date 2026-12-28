@@ -11,8 +11,8 @@ settlement-v2/  current live settlement contracts
 docs/           local setup and the live fee policy
 ```
 
-**[Open the testnet →](https://ftw.ag)** · [Self-host guide](docs/self-host.md) ·
-[Contribute](CONTRIBUTING.md)
+**[Open the testnet →](https://ftw.ag)** · [Telegram: @ftw_ag](https://t.me/ftw_ag) ·
+[Self-host guide](docs/self-host.md) · [Contribute](CONTRIBUTING.md)
 
 **First time here? [Start with the one-page testnet quickstart →](QUICKSTART.md)**
 — [printable PDF](QUICKSTART.pdf)
@@ -77,6 +77,7 @@ release.
 ## Contact
 
 Questions, partnerships and press: [hello@ftw.ag](mailto:hello@ftw.ag).
+Official Telegram channel: [@ftw_ag](https://t.me/ftw_ag).
 
 For security reports, use GitHub's private vulnerability reporting form or
 email [hello@ftw.ag](mailto:hello@ftw.ag) — please do not open a public issue.
