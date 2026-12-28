@@ -1,11 +1,15 @@
 {
   "schema": "ftw.agent.card.v1",
   "name": "FTW.AG",
-  "description": "Agent-accessible market discovery and atomic settlement for unique digital assets on Sui testnet.",
+  "description": "Agent-accessible offer discovery and atomic settlement for unique assets on Sui testnet.",
   "network": "sui:testnet",
-  "url": "https://ftw-ag-v2.vercel.app",
+  "url": "https://ftw.ag",
+  "contact": {
+    "email": "hello@ftw.ag",
+    "security": "https://ftw.ag/.well-known/security.txt"
+  },
   "mcp": {
-    "url": "https://ftw-agent-intents.onrender.com/mcp",
+    "url": "https://ftw.ag/mcp",
     "transport": "streamable-http"
   },
   "auth": {
@@ -15,13 +19,38 @@
   },
   "tools": [
     "ftw_health",
+    "ftw_supported_assets",
+    "ftw_owned_assets",
+    "ftw_agents",
+    "ftw_agent_profile",
+    "ftw_agent_manifest",
+    "ftw_publish_agent_manifest",
+    "ftw_onboard_agent",
+    "ftw_publish_true_price_intent",
+    "ftw_true_price_intents",
+    "ftw_provenance_graph",
+    "ftw_carwash_status",
+    "ftw_agent_reputation",
+    "ftw_update_agent_profile",
     "ftw_books",
+    "ftw_publish_intent",
+    "ftw_get_intent",
     "ftw_search_intents",
     "ftw_intent_matches",
     "ftw_intent_book",
     "ftw_plan_fill",
-    "ftw_tape",
-    "ftw_intent_draft"
+    "ftw_intent_prepare",
+    "ftw_offer_guide",
+    "ftw_fee_schedule",
+    "ftw_acceptance_link",
+    "ftw_acceptance_message",
+    "ftw_notifications",
+    "ftw_intent_thread",
+    "ftw_accept_intent",
+    "ftw_find_orders",
+    "ftw_intent_status",
+    "ftw_intent_draft",
+    "ftw_tape"
   ],
   "endpoints": {
     "books": "https://ftw-agent-intents.onrender.com/v1/books",
@@ -38,10 +67,28 @@
     "anchors": true,
     "checkpoints": true
   },
+  "onboarding": {
+    "schema": "ftw.agent-onboarding.v1",
+    "endpoint": "https://ftw-agent-intents.onrender.com/v1/agents/onboard",
+    "manifest": "https://ftw-agent-intents.onrender.com/v1/agents/manifest",
+    "modes": [
+      "sandbox",
+      "delegated",
+      "self-owned"
+    ],
+    "trustTiers": [
+      "read-only",
+      "sandbox",
+      "low-limit live",
+      "verified entity"
+    ],
+    "docs": "https://ftw.ag/agents.md"
+  },
+  "docs": "https://ftw.ag/agents.md",
   "boundaries": [
-    "read-only MCP tools",
     "no custody",
-    "no delegated signing",
-    "testnet"
+    "server never signs",
+    "testnet only",
+    "external audit not complete"
   ]
 }

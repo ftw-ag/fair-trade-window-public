@@ -24,11 +24,15 @@ async function main() {
   if (PRIVATE_BETA) {
     check(unauth.status === 401, 'unauthenticated root is blocked', `status ${unauth.status}`);
     check(unauth.headers.get('www-authenticate')?.toLowerCase().includes('basic'), 'basic auth challenge present');
+    check(unauth.headers.get('x-robots-tag')?.includes('noindex'), 'private beta challenge is noindex');
   } else {
     check(unauth.status === 200, 'public testnet root is available', `status ${unauth.status}`);
     check(!unauth.headers.get('www-authenticate'), 'public testnet has no Basic challenge');
+    check(!unauth.headers.get('x-robots-tag')?.includes('noindex'), 'public testnet root is indexable');
+    const robots = await fetch(`${BASE}/robots.txt`);
+    const robotsTxt = await robots.text();
+    check(robots.status === 200 && !/^Disallow:\s*\/\s*$/m.test(robotsTxt), 'public robots.txt allows crawling');
   }
-  check(unauth.headers.get('x-robots-tag')?.includes('noindex'), 'unauthenticated response is noindex');
   check(unauth.headers.get('referrer-policy') === 'no-referrer', 'referrer policy is no-referrer', unauth.headers.get('referrer-policy') ?? 'missing');
   check(unauth.headers.get('x-frame-options') === 'DENY', 'frame denial header present');
   check(Boolean(unauth.headers.get('strict-transport-security')), 'HSTS present');

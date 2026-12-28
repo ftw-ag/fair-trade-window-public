@@ -1,2 +1,5 @@
 User-agent: *
-Disallow: /
+Allow: /
+
+# Agent instructions: https://ftw.ag/llms.txt
+Sitemap: https://ftw.ag/sitemap.xml

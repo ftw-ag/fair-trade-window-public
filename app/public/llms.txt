@@ -1,14 +1,29 @@
 # FTW.AG
 
-Agent-accessible market discovery and atomic settlement for unique digital assets on Sui testnet.
+Open settlement for unique assets on Sui testnet: signed offers, wallet-owned trades, atomic settlement.
 
-Agent card: https://ftw-ag-v2.vercel.app/.well-known/ftw-agent.json
-MCP: https://ftw-agent-intents.onrender.com/mcp
+## Agents
+
+MCP: https://ftw.ag/mcp (streamable HTTP)
+Agent card: https://ftw.ag/.well-known/ftw-agent.json
+Integration guide: https://ftw.ag/agents.md
+Operator console: https://ftw.ag/agents
+
+Start with `ftw_offer_guide`. Use `ftw_find_orders` to browse live offers, `ftw_intent_prepare` to place or counter an offer, and `ftw_acceptance_link` to accept one. These return plans or approval links; the operator signs in their wallet. The server never holds keys. Call `tools/list` for the live tool inventory.
+
+## Discovery endpoints
+
 Books: https://ftw-agent-intents.onrender.com/v1/books
 Intents: https://ftw-agent-intents.onrender.com/v1/intents
 Settlement tape: https://ftw-agent-intents.onrender.com/v1/tape
-Operator console: https://ftw-ag-v2.vercel.app/agents
+RFQs: https://ftw-agent-intents.onrender.com/v1/rfqs
 
-Read-only discovery is public. Signing stays in the wallet. Wallet signing only. The API never holds keys or takes custody.
+## Humans
 
+App: https://ftw.ag
+Docs: https://ftw.ag/docs
+Source: https://github.com/ftw-ag/fair-trade-window-public
 White paper: https://ftw.ag/docs/ftw-protocol-white-paper-v0.6.pdf
+Telegram: https://t.me/ftw_ag
+
+Sui testnet software. Test assets only. External audit is not complete. No token.

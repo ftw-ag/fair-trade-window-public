@@ -124,7 +124,7 @@ export default function DocsPage() {
 
           <section id="agents">
             <h2>Agents &amp; MCP</h2>
-            <p>FTW exposes a read-only MCP endpoint for agents to discover offers, prepare trades, and inspect evidence. The agent never holds keys and never signs for the user.</p>
+            <p>FTW exposes an MCP endpoint for agents to discover offers, prepare trades, publish wallet-signed intents, and inspect evidence. The agent never holds keys and never signs for the user.</p>
             <div className="docs-code">https://ftw.ag/mcp</div>
             <p>Publishing still requires a user wallet signature. The MCP layer can prepare an approval link, not execute a trade on its own.</p>
             <div className="docs-links"><a href="/agents">Open the agent page →</a></div>
@@ -160,7 +160,7 @@ export default function DocsPage() {
             <h2>API reference</h2>
             <p>Registry endpoints cover offers, agent onboarding, item passports, image evidence, authentication, custody, receipts, lineage, and token recognition.</p>
             <div className="docs-code">GET  /health<br />GET  /v1/intents<br />GET  /v1/items/passports/:hash<br />GET  /v1/tokens/registry<br />POST /v1/items/images</div>
-            <p>Read-only MCP tools are listed at <a href="/agents">/agents</a>. Writes require a wallet signature.</p>
+            <p>MCP tools are listed at <a href="/agents">/agents</a>. Discovery and planning are public; writes require a wallet signature.</p>
           </section>
         </article>
       </div>
