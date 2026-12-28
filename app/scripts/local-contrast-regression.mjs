@@ -163,7 +163,19 @@ const FIXTURE = `
       </article>
     </div>
   </div>
-</div>`;
+</div>
+<section class="settlement-proof ok" id="proof-ok-fixture">
+  <strong>Verified on chain</strong>
+  <span>On-chain session, settlement transaction, checkpoint, and receipt verified.</span>
+  <small>Do not release any off-chain asset from a screenshot. Require this on-chain proof.</small>
+  <a href="#">Settlement tx</a>
+</section>
+<section class="settlement-proof warn" id="proof-warn-fixture">
+  <strong>Proof not verified</strong>
+  <span>The on-chain session does not match this receipt.</span>
+  <small>Do not release any off-chain asset from a screenshot. Require this on-chain proof.</small>
+  <a href="#">Retry verification</a>
+</section>`;
 
 function parseColor(value) {
   const match = String(value).match(/rgba?\(([^)]+)\)/);
@@ -185,6 +197,35 @@ function contrast(foreground, background) {
   const a = luminance(foreground);
   const b = luminance(background);
   return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}
+
+async function settlementProofInk(page) {
+  return page.evaluate(() => {
+    const rows = [];
+    for (const state of ['ok', 'warn']) {
+      const box = document.getElementById(`proof-${state}-fixture`);
+      const background = getComputedStyle(box).backgroundColor;
+      for (const element of box.querySelectorAll('strong, span, small, a')) {
+        const style = getComputedStyle(element);
+        // Chromium paints the fill colour, not the legacy color property.
+        // This is the value that went missing over the pale success panel.
+        const fill = style.webkitTextFillColor && style.webkitTextFillColor !== 'rgba(0, 0, 0, 0)'
+          ? style.webkitTextFillColor
+          : style.color;
+        rows.push({ state, tag: element.tagName.toLowerCase(), background, fill, color: style.color });
+      }
+    }
+    return rows;
+  });
+}
+
+function checkSettlementProofInk(rows, theme, failures) {
+  for (const row of rows) {
+    const ratio = contrast(parseColor(row.fill), parseColor(row.background));
+    if (ratio < 4.5) {
+      failures.push(`${theme} settlement-proof ${row.state} ${row.tag} contrast ${ratio.toFixed(2)} < 4.5 (${row.fill} on ${row.background})`);
+    }
+  }
 }
 
 try {
@@ -244,8 +285,10 @@ try {
     if (!darkResults.violations.some((violation) => violation.id === 'color-contrast')) {
       console.log('local contrast: dark local mode + mobile inventory sheet pass WCAG AA contrast');
     }
+    checkSettlementProofInk(await settlementProofInk(page), 'dark', failures);
     await page.evaluate((theme) => { document.documentElement.dataset.theme = theme; }, previousTheme);
     await page.waitForTimeout(100);
+    checkSettlementProofInk(await settlementProofInk(page), previousTheme, failures);
 
     const values = await page.evaluate(() => {
       const get = (selector) => document.querySelector(selector);
