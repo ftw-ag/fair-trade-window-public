@@ -1473,6 +1473,11 @@ async function handle(ws, msg, dbClient = null) {
     if (room.stage !== 'lobby') return fail(ws, 'Offer is frozen.');
     const items = normalizeRoomItems(msg.items, MAX_ITEMS);
     if (!items) return fail(ws, `Offer must contain valid unique items (max ${MAX_ITEMS}).`);
+    // A client whose optimistic copy does not match the server's canonical
+    // shape may resend the same basket after every broadcast. An identical
+    // basket must be a no-op: bumping the version and fanning it out creates a
+    // self-sustaining message storm, resets acceptance, and can lock the room.
+    if (isDeepStrictEqual(room.items[side], items)) return;
     room.items[side] = items;
     resetAccepted(room);
     room.stage = 'lobby';

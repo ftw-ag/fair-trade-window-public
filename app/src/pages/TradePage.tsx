@@ -61,6 +61,7 @@ import { useI18n } from '../lib/i18n';
 import { fetchTape, fetchReputation, type Clear, type Reputation } from '../lib/tape';
 import { summarizeItemPrice } from '../lib/prices';
 import { valueBasket } from '../lib/valuation';
+import { sameOfferItems } from '../lib/roomItems';
 import { copyText } from '../lib/clipboard';
 import {
   playAccept,
@@ -758,7 +759,11 @@ export default function TradePage({ address, onViewInventory, onRoomActiveChange
     const serverItems = room.items[role];
     const pending = pendingItems.current;
     if (pending && pending.roomId === room.id && room.stage === 'lobby') {
-      if (JSON.stringify(pending.items) === JSON.stringify(serverItems)) {
+      // The server owns the canonical item shape (trimmed names, sanitized
+      // images, dropped transport-only fields). Compare what the trade commits
+      // to instead of byte equality; otherwise a valid echo never acknowledges
+      // the pending basket and is replayed on every room broadcast forever.
+      if (sameOfferItems(pending.items, serverItems)) {
         pendingItems.current = null;
         setLocalItems(serverItems);
       } else if (status === 'ready') {

@@ -1160,9 +1160,22 @@ main { background-color: var(--color-surface) !important; color: var(--color-tex
 #root .settlement-proof small { color: var(--color-text-muted) !important; }
 #root .settlement-proof a { color: var(--color-accent-deep) !important; }
 #root .settlement-proof.ok { border-color: #b8e0cc !important; background: #effaf3 !important; }
-#root .settlement-proof.ok strong { color: #116a4a !important; }
 #root .settlement-proof.warn { border-color: #f0b7b7 !important; background: #fff1f2 !important; }
-#root .settlement-proof.warn strong { color: #8f2538 !important; }
+
+/* The success/warning panels keep their light status surfaces in both themes,
+   so their ink must stay dark too. The global typography pass sets both color
+   and -webkit-text-fill-color to the theme's page ink on every child; override
+   both properties or dark theme leaves light text on these pale panels. */
+#root .settlement-proof.ok,
+#root .settlement-proof.ok * { color: #111820 !important; -webkit-text-fill-color: #111820 !important; }
+#root .settlement-proof.ok strong { color: #116a4a !important; -webkit-text-fill-color: #116a4a !important; }
+#root .settlement-proof.ok small { color: #374151 !important; -webkit-text-fill-color: #374151 !important; }
+#root .settlement-proof.ok a { color: #8a5f1e !important; -webkit-text-fill-color: #8a5f1e !important; }
+#root .settlement-proof.warn,
+#root .settlement-proof.warn * { color: #3f1d25 !important; -webkit-text-fill-color: #3f1d25 !important; }
+#root .settlement-proof.warn strong { color: #8f2538 !important; -webkit-text-fill-color: #8f2538 !important; }
+#root .settlement-proof.warn small { color: #5b2b35 !important; -webkit-text-fill-color: #5b2b35 !important; }
+#root .settlement-proof.warn a { color: #8f2538 !important; -webkit-text-fill-color: #8f2538 !important; }
 
 /* Check token dialog: its detail grid kept the old dark cell fill. */
 #root .token-detail-grid { border-color: var(--color-border-subtle) !important; background: var(--color-border-subtle) !important; }

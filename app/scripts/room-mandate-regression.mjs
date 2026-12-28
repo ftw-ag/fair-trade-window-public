@@ -223,9 +223,16 @@ try {
   late.send({ type: 'attach_mandate', roomId, mandate: lateMandate });
   assert(/expired/i.test((await late.wait('error')).error), 'an expired mandate cannot attach');
 
-  const versionBeforeOffer = attachedRoom.room.version;
+  const versionBeforeClear = attachedRoom.room.version;
   makerKp.drain('room');
   takerKp.drain('room');
+  // The delegated offer below must be a real basket change. An identical
+  // basket is intentionally a server no-op, so clear the principal's basket
+  // first before the agent puts the same asset back through its mandate.
+  takerKp.send({ type: 'items', roomId, items: [] });
+  const clearedOffer = await makerKp.wait('room', (m) => m.room.version > versionBeforeClear && m.room.items.taker.length === 0);
+  await takerKp.wait('room', (m) => m.room.version === clearedOffer.room.version);
+  const versionBeforeOffer = clearedOffer.room.version;
   agent.send({ type: 'items', roomId, items: [item(2)] });
   const validOffer = await makerKp.wait('room', (m) => m.room.version > versionBeforeOffer);
   assert(validOffer.room.items.taker.length === 1 && validOffer.room.items.taker[0].objectId === item(2).objectId, 'delegated offer within the mandate is accepted');
