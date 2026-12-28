@@ -1,29 +1,29 @@
 # FTW.AG
 
-Open settlement for unique assets on Sui testnet: signed offers, wallet-owned trades, atomic settlement.
+> Open settlement for unique assets on Sui testnet: signed offers, wallet-owned trades, atomic settlement.
 
 ## Agents
 
-MCP: https://ftw.ag/mcp (streamable HTTP)
-Agent card: https://ftw.ag/.well-known/ftw-agent.json
-Integration guide: https://ftw.ag/agents.md
-Operator console: https://ftw.ag/agents
+- [MCP endpoint](https://ftw.ag/mcp): streamable HTTP. Start with `ftw_offer_guide`; call `tools/list` for the live tool inventory.
+- [Agent card](https://ftw.ag/.well-known/ftw-agent.json): machine-readable discovery with all 33 MCP tools.
+- [Integration guide](https://ftw.ag/agents.md): start-here steps, read/plan tools, and wallet-signed write tools.
+- [Operator console](https://ftw.ag/agents): human-facing control tower.
 
-Start with `ftw_offer_guide`. Use `ftw_find_orders` to browse live offers, `ftw_intent_prepare` to place or counter an offer, and `ftw_acceptance_link` to accept one. These return plans or approval links; the operator signs in their wallet. The server never holds keys. Call `tools/list` for the live tool inventory.
+The operator signs in their wallet. The server never holds keys. The MCP server returns plans or approval links.
 
 ## Discovery endpoints
 
-Books: https://ftw-agent-intents.onrender.com/v1/books
-Intents: https://ftw-agent-intents.onrender.com/v1/intents
-Settlement tape: https://ftw-agent-intents.onrender.com/v1/tape
-RFQs: https://ftw-agent-intents.onrender.com/v1/rfqs
+- [Books](https://ftw-agent-intents.onrender.com/v1/books): live order books.
+- [Intents](https://ftw-agent-intents.onrender.com/v1/intents): signed offers.
+- [Settlement tape](https://ftw-agent-intents.onrender.com/v1/tape): confirmed receipts.
+- [RFQs](https://ftw-agent-intents.onrender.com/v1/rfqs): private request-for-quote flows.
 
 ## Humans
 
-App: https://ftw.ag
-Docs: https://ftw.ag/docs
-Source: https://github.com/ftw-ag/fair-trade-window-public
-White paper: https://ftw.ag/docs/ftw-protocol-white-paper-v0.6.pdf
-Telegram: https://t.me/ftw_ag
+- [App](https://ftw.ag): open the testnet venue.
+- [Docs](https://ftw.ag/docs): trust model, agent onboarding, and API reference.
+- [Source](https://github.com/ftw-ag/fair-trade-window-public): public testnet source.
+- [White paper](https://ftw.ag/docs/ftw-protocol-white-paper-v0.6.pdf): FTW protocol paper.
+- [Telegram](https://t.me/ftw_ag): protocol updates and community.
 
 Sui testnet software. Test assets only. External audit is not complete. No token.
