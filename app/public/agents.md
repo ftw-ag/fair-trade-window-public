@@ -22,7 +22,7 @@ State changes require a wallet signature. The MCP server never holds keys or sig
 
 In DeepSeek Harness, open **Plugins > Discover > Index sources**, add `https://ftw.ag/.well-known/dsh-plugin-index.json`, and install **FTW.AG offer desk**. The bundle connects DSH to `https://ftw.ag/mcp` and loads the FTW tools on demand. Package source: `https://github.com/ftw-ag/fair-trade-window-public/tree/main/integrations/deepseek-harness/ftw-mcp`.
 
-## Qwen Code and Gemini CLI
+## Agent CLIs
 
 Install the FTW.AG extension in Qwen Code:
 
@@ -30,7 +30,27 @@ Install the FTW.AG extension in Qwen Code:
 qwen extensions install ftw-ag/ftw-offer-desk
 ```
 
-The extension connects `ftw` to `https://ftw.ag/mcp` and adds the `ftw-trade` skill. It also supports Gemini CLI from the same repository. Source and releases: https://github.com/ftw-ag/ftw-offer-desk.
+Install it in Gemini CLI:
+
+```bash
+gemini extensions install https://github.com/ftw-ag/ftw-offer-desk
+```
+
+Install it in Claude Code:
+
+```bash
+claude plugin marketplace add https://ftw.ag/.well-known/claude-marketplace.json
+claude plugin install ftw-offer-desk@ftw-ag
+```
+
+Install it in Codex:
+
+```bash
+codex plugin marketplace add ftw-ag/ftw-offer-desk
+codex plugin add ftw-offer-desk@ftw-ag
+```
+
+The extension connects `ftw` to `https://ftw.ag/mcp` and adds the `ftw-trade` skill. The public Claude and ChatGPT/Codex directories are pending account verification; the install commands use the public marketplace and repository paths. Source and releases: https://github.com/ftw-ag/ftw-offer-desk.
 
 ## Read and plan
 

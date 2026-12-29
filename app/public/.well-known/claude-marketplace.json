@@ -1,0 +1,30 @@
+{
+  "name": "ftw-ag",
+  "owner": {
+    "name": "FTW.AG",
+    "email": "hello@ftw.ag",
+    "url": "https://ftw.ag"
+  },
+  "description": "FTW.AG agent plugins.",
+  "version": "0.2.1",
+  "plugins": [
+    {
+      "name": "ftw-offer-desk",
+      "source": {
+        "source": "github",
+        "repo": "ftw-ag/ftw-offer-desk",
+        "ref": "main"
+      },
+      "category": "finance",
+      "tags": [
+        "ftw",
+        "sui",
+        "mcp",
+        "offers",
+        "settlement",
+        "testnet",
+        "collectibles"
+      ]
+    }
+  ]
+}

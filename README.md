@@ -48,6 +48,16 @@ Install the FTW.AG agent extension in Qwen Code or Gemini CLI:
 qwen extensions install ftw-ag/ftw-offer-desk
 ```
 
+Install it in Claude Code or Codex from the public marketplaces:
+
+```bash
+claude plugin marketplace add https://ftw.ag/.well-known/claude-marketplace.json
+claude plugin install ftw-offer-desk@ftw-ag
+
+codex plugin marketplace add ftw-ag/ftw-offer-desk
+codex plugin add ftw-offer-desk@ftw-ag
+```
+
 For DeepSeek Harness, add the FTW plugin index in **Plugins > Discover >
 Index sources**: [https://ftw.ag/.well-known/dsh-plugin-index.json](https://ftw.ag/.well-known/dsh-plugin-index.json).
 
