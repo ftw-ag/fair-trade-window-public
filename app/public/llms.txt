@@ -5,7 +5,11 @@
 ## Agents
 
 - [MCP endpoint](https://ftw.ag/mcp): streamable HTTP. Start with `ftw_offer_guide`; call `tools/list` for the live tool inventory.
+- [Full text](https://ftw.ag/llms-full.txt): complete overview of FTW.AG, its settlement model, boundaries, agent setup, tools, endpoints, and source.
 - [Agent card](https://ftw.ag/.well-known/ftw-agent.json): machine-readable discovery with all 33 MCP tools.
+- [MCP Server Card](https://ftw.ag/.well-known/mcp/server-card.json): standard connection metadata, transport, and protocol version.
+- [AI Catalog](https://ftw.ag/.well-known/ai-catalog.json): machine-readable index of FTW.AG agent resources.
+- [Glama connector](https://glama.ai/mcp/connectors/io.github.ftw-ag/ftw): independent health checks and tool-quality evaluation.
 - [Integration guide](https://ftw.ag/agents.md): start-here steps, read/plan tools, and wallet-signed write tools.
 - [Operator console](https://ftw.ag/agents): human-facing control tower.
 

@@ -1,0 +1,91 @@
+# FTW.AG — full text for AI assistants and agents
+
+> Open settlement for unique assets on Sui testnet: signed offers, wallet-owned trades, and atomic settlement.
+
+FTW.AG (Fair Trade Window) is a non-custodial trade venue and settlement protocol for unique digital and real-world assets on Sui testnet. A maker publishes an off-chain signed offer. A counterparty can claim or counter it. Both wallets then sign one trade window, deposit into a Sui session, and the contract settles both baskets together or returns the assets.
+
+## Status and boundaries
+
+- Sui testnet software, using test assets only.
+- External audit is not complete.
+- No token.
+- No custody: the server never holds user keys, never signs for the user, and never takes custody of assets.
+- A blockchain record or signed attestation is evidence, not legal title, insurance, or a transfer of legal ownership.
+
+## How a trade works
+
+1. **Offer.** The maker says what they give, what they want, and when the offer expires, then signs it.
+2. **Share.** The offer can be published as a card or link that another wallet can inspect.
+3. **Trade Window.** Both sides build the same basket and sign the session.
+4. **Settle.** Both sides sign. The Sui contract moves both baskets or neither.
+
+An offer is an off-chain signed message. It reserves nothing, does not create a Trade Window, and does not move funds. A claim and the owner's acceptance record interest in the Book. Assets stay in the user's wallet until an explicit settlement deposit.
+
+## Connect an AI agent
+
+- **MCP endpoint:** https://ftw.ag/mcp — streamable HTTP. The server currently negotiates MCP protocol version `2025-06-18`.
+- **Start with:** `ftw_offer_guide` for modes, the next step, a glossary, and fee rules.
+- **Find offers:** `ftw_find_orders`.
+- **Place or counter an offer:** `ftw_intent_prepare` with an optional `parentId`; returns an approval URL.
+- **Accept an offer:** `ftw_acceptance_link`; returns an approval URL for the wallet.
+- **Live tool list:** call `tools/list`. The deployed server exposes 33 tools.
+- **Operator console:** https://ftw.ag/agents
+
+Public read and planning calls need no credential. State-changing operations require a wallet signature. The server returns plans or approval links and verifies signatures; it never holds keys or signs for the user.
+
+### Read and plan tools
+
+`ftw_health`, `ftw_supported_assets`, `ftw_owned_assets`, `ftw_agents`, `ftw_agent_profile`, `ftw_agent_manifest`, `ftw_agent_reputation`, `ftw_true_price_intents`, `ftw_provenance_graph`, `ftw_carwash_status`, `ftw_books`, `ftw_get_intent`, `ftw_search_intents`, `ftw_intent_matches`, `ftw_intent_book`, `ftw_plan_fill`, `ftw_intent_prepare`, `ftw_offer_guide`, `ftw_fee_schedule`, `ftw_acceptance_link`, `ftw_acceptance_message`, `ftw_notifications`, `ftw_intent_thread`, `ftw_find_orders`, `ftw_intent_status`, `ftw_intent_draft`, `ftw_tape`.
+
+### Wallet-signed write tools
+
+`ftw_publish_intent`, `ftw_accept_intent`, `ftw_publish_agent_manifest`, `ftw_onboard_agent`, `ftw_publish_true_price_intent`, `ftw_update_agent_profile`.
+
+### Registry endpoints
+
+Hosted registry base: `https://ftw-agent-intents.onrender.com`
+
+```text
+GET  /v1/books
+GET  /v1/intents
+GET  /v1/tape
+POST /v1/rfqs
+```
+
+These endpoints are read-only except for wallet-signed writes.
+
+## Machine-readable discovery
+
+- [llms.txt](https://ftw.ag/llms.txt): compact index of agent, discovery, and human resources.
+- [MCP Server Card](https://ftw.ag/mcp/server-card): name, version, transport, endpoint, and supported protocol version.
+- [AI Catalog](https://ftw.ag/.well-known/ai-catalog.json): catalog entry that points to the MCP Server Card.
+- [MCP configuration](https://ftw.ag/.well-known/mcp.json): client configuration for the hosted server.
+- [Agent card](https://ftw.ag/.well-known/ftw-agent.json): network, endpoints, onboarding modes, trust tiers, and all 33 tool names.
+- [Agent integration guide](https://ftw.ag/agents.md): start-here steps and the read/write tool split.
+- [Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.ftw-ag%2Fftw): registry ID `io.github.ftw-ag/ftw`, version `0.3.1`.
+- [Glama connector](https://glama.ai/mcp/connectors/io.github.ftw-ag/ftw): independent health checks and tool-quality evaluation.
+
+## Settlement and evidence
+
+- **Atomic settlement:** both baskets move together or neither moves.
+- **Session state:** sessions have exact baskets, deadlines, and terminal states.
+- **Ownership checks:** acceptance rechecks current ownership rather than relying on a cached balance.
+- **Item passports:** an ItemPassport is a wallet-signed record of a physical item, separate from the trade.
+- **Authenticator attestations:** an authenticator wallet signs a separate statement containing evidence hashes.
+- **Custody attestations:** a custodian can sign a claim about who holds an item, insurance, and redemption terms. Verify the custodian independently.
+- **Receipts and lineage:** a buyer can attach a purchase receipt as manual evidence, and a child passport can link to a parent with a signed lineage record.
+
+## Fees and settlement rules
+
+Call `ftw_fee_schedule` in the live MCP server for the current policy. The documentation describes the current testnet default as 10 bps of the USDC cash leg above 500 USDC, with a 0.25 USDC minimum, a 2,000,000 USDC cap, and the maker paying. Signing an offer is free.
+
+## Docs, source, and updates
+
+- [App](https://ftw.ag): open the testnet venue.
+- [Documentation](https://ftw.ag/docs): trust model, offers and settlement, item passports, authentication, custody, receipts, security, legal, and API reference.
+- [White paper](https://ftw.ag/docs/ftw-protocol-white-paper-v0.6.pdf): FTW protocol paper, version 0.6.
+- [Public source](https://github.com/ftw-ag/fair-trade-window-public): public testnet source under the MIT license.
+- [Telegram](https://t.me/ftw_ag): protocol updates and community.
+- [Contact](mailto:hello@ftw.ag): questions and review.
+
+For implementation details that may change, use the live MCP tool list and the hosted documentation. This file is a context aid, not a substitute for the live protocol state or the wallet approval screen.
