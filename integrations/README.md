@@ -1,7 +1,7 @@
 # FTW.AG agent integrations
 
-These packages and the companion Qwen Code extension turn the FTW.AG MCP server
-into installable distribution for agent platforms. All use the public production
+These packages and the companion agent extension turn the FTW.AG MCP server into
+installable distribution for agent platforms. All use the public production
 endpoint:
 
 ```text
@@ -13,9 +13,9 @@ https://ftw.ag/mcp
 - [Qwen Skill: FTW.AG offer desk](qwen/ftw-offer-desk/) — a `SKILL.md` and a
   dependency-free Node.js helper for reading offers and preparing unsigned
   wallet approvals. Ready to upload to the Qwen Skill marketplace.
-- [Qwen Code and Gemini CLI extension](https://github.com/ftw-ag/ftw-offer-desk)
-  — a separate public repository with a remote MCP server, a trading skill, and
-  context for both CLIs.
+- [Agent extension for Qwen Code, Gemini CLI, Claude Code, and ChatGPT/Codex](https://github.com/ftw-ag/ftw-offer-desk)
+  — a separate public repository with native manifests, a remote MCP server, a
+  trading skill, and context for the CLI clients.
 - [DeepSeek Harness MCP bundle](deepseek-harness/ftw-mcp/) — a
   configuration-only DSH bundle that connects the agent to FTW.AG as
   `mcp__ftw__*`.
@@ -25,7 +25,7 @@ https://ftw.ag/mcp
 | Package | Built and tested | Submitted or published |
 | --- | --- | --- |
 | Qwen Skill | yes | not submitted — needs an eligible Qwen account and real-name verification |
-| Qwen Code + Gemini CLI extension | yes, connected in Qwen Code 0.34.0 and Gemini CLI 0.74.1 | published at [ftw-ag/ftw-offer-desk](https://github.com/ftw-ag/ftw-offer-desk) with release `v0.1.0`; Gemini gallery auto-index pending |
+| Agent extension | yes at `v0.2.1` — connected in Qwen Code 0.34.0, Gemini CLI 0.74.1, and Claude Code 2.1.358; Codex plugin installed and enabled | published at [ftw-ag/ftw-offer-desk](https://github.com/ftw-ag/ftw-offer-desk) with release `v0.2.1`; Gemini gallery auto-index pending; Claude and OpenAI public directories pending account verification |
 | DeepSeek Harness bundle | yes, installed in the active profile | public source; [Discover index live](https://ftw.ag/.well-known/dsh-plugin-index.json); [awesome-dsh-plugin PR #27938](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27938) open |
 
 No marketplace acceptance or traffic is claimed. The Qwen Skill marketplace was
@@ -35,6 +35,21 @@ session. Qwen Code users can install the public extension instead:
 ```bash
 qwen extensions install ftw-ag/ftw-offer-desk
 ```
+
+Claude Code and Codex can install through the public marketplaces now:
+
+```bash
+claude plugin marketplace add https://ftw.ag/.well-known/claude-marketplace.json
+claude plugin install ftw-offer-desk@ftw-ag
+
+codex plugin marketplace add ftw-ag/ftw-offer-desk
+codex plugin add ftw-offer-desk@ftw-ag
+```
+
+The official Anthropic and OpenAI directories are not yet live. Anthropic's
+directory requires a paid Claude plan and portal submission; OpenAI requires a
+verified publisher, review, and review materials. Neither submission could be
+attempted because no matching account was signed in.
 
 DSH reads the FTW plugin index through **Plugins > Discover > Index sources**:
 
@@ -61,7 +76,8 @@ npm test
 
 The tests exercise the Qwen helper's MCP handshake, JSON and SSE responses,
 tool allowlist, and error handling, and validate the DSH bundle manifest,
-locales, icon, and endpoint configuration. They use only Node.js built-ins.
+locales, icon, endpoint configuration, and hosted Claude marketplace manifest.
+They use only Node.js built-ins.
 
 Live smoke checks for the Qwen helper:
 

@@ -13,7 +13,8 @@ Use FTW.AG to find signed offers for unique assets on Sui testnet, prepare a wal
 - [Agent card](https://ftw.ag/.well-known/ftw-agent.json): machine-readable discovery with all 33 MCP tools.
 - [MCP Server Card](https://ftw.ag/.well-known/mcp/server-card.json): standard connection metadata, transport, and protocol version.
 - [DeepSeek Harness plugin index](https://ftw.ag/.well-known/dsh-plugin-index.json): DSH Discover index for the FTW.AG MCP bundle.
-- [Qwen Code and Gemini CLI extension](https://github.com/ftw-ag/ftw-offer-desk): installs the FTW MCP server and trade skill in Qwen Code or Gemini CLI.
+- [Agent extension for Qwen Code, Gemini CLI, Claude Code, and ChatGPT/Codex](https://github.com/ftw-ag/ftw-offer-desk): installs the FTW MCP server and trade skill in those clients.
+- [Claude Code plugin marketplace](https://ftw.ag/.well-known/claude-marketplace.json): marketplace manifest for the FTW.AG offer desk.
 - [AI Catalog](https://ftw.ag/.well-known/ai-catalog.json): machine-readable index of FTW.AG agent resources.
 - [ARD manifest](https://ftw.ag/.well-known/ard.json): search-ready entry and representative queries for ARD discovery services.
 - [Glama connector](https://glama.ai/mcp/connectors/io.github.ftw-ag/ftw): independent health checks and tool-quality evaluation.

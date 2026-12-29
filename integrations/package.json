@@ -4,6 +4,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test tests/dsh-bundle.test.mjs tests/dsh-index.test.mjs tests/ftw-qwen-helper.test.mjs tests/qwen-skill.test.mjs"
+    "test": "node --test tests/claude-marketplace.test.mjs tests/dsh-bundle.test.mjs tests/dsh-index.test.mjs tests/ftw-qwen-helper.test.mjs tests/qwen-skill.test.mjs"
   }
 }
