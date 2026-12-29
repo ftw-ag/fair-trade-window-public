@@ -19,6 +19,7 @@ Start with `ftw_offer_guide`. The MCP server exposes 33 tools at https://ftw.ag/
 - [Agent index](https://ftw.ag/llms.txt)
 - [Full text](https://ftw.ag/llms-full.txt)
 - [MCP server card](https://ftw.ag/mcp/server-card)
+- [DeepSeek Harness plugin index](https://ftw.ag/.well-known/dsh-plugin-index.json)
 - [AI Catalog](https://ftw.ag/.well-known/ai-catalog.json)
 - [ARD manifest](https://ftw.ag/.well-known/ard.json)
 - [Docs](https://ftw.ag/docs)

@@ -4,6 +4,7 @@ FTW.AG is open settlement for unique assets on Sui testnet.
 
 - MCP endpoint: https://ftw.ag/mcp (streamable HTTP)
 - Agent card: https://ftw.ag/.well-known/ftw-agent.json
+- DeepSeek Harness plugin index: https://ftw.ag/.well-known/dsh-plugin-index.json
 - Operator console: https://ftw.ag/agents
 - App and docs: https://ftw.ag · https://ftw.ag/docs
 - Public source: https://github.com/ftw-ag/fair-trade-window-public
@@ -16,6 +17,10 @@ FTW.AG is open settlement for unique assets on Sui testnet.
 4. `ftw_acceptance_link` — accept an offer; returns an approval URL.
 
 State changes require a wallet signature. The MCP server never holds keys or signs for the user. Call `tools/list` for the live inventory.
+
+## DeepSeek Harness
+
+In DeepSeek Harness, open **Plugins > Discover > Index sources**, add `https://ftw.ag/.well-known/dsh-plugin-index.json`, and install **FTW.AG offer desk**. The bundle connects DSH to `https://ftw.ag/mcp` and loads the FTW tools on demand. Package source: `https://github.com/ftw-ag/fair-trade-window-public/tree/main/integrations/deepseek-harness/ftw-mcp`.
 
 ## Read and plan
 

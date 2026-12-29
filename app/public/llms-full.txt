@@ -58,6 +58,7 @@ These endpoints are read-only except for wallet-signed writes.
 
 - [llms.txt](https://ftw.ag/llms.txt): compact index of agent, discovery, and human resources.
 - [MCP Server Card](https://ftw.ag/mcp/server-card): name, version, transport, endpoint, and supported protocol version.
+- [DeepSeek Harness plugin index](https://ftw.ag/.well-known/dsh-plugin-index.json): format-1 DSH Discover index for the installable FTW.AG MCP bundle.
 - [AI Catalog](https://ftw.ag/.well-known/ai-catalog.json): catalog entry that points to the MCP Server Card.
 - [MCP configuration](https://ftw.ag/.well-known/mcp.json): client configuration for the hosted server.
 - [Agent card](https://ftw.ag/.well-known/ftw-agent.json): network, endpoints, onboarding modes, trust tiers, and all 33 tool names.

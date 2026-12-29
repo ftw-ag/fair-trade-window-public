@@ -1,0 +1,96 @@
+{
+  "format": 1,
+  "title": {
+    "en": "FTW.AG agent tools",
+    "zh-cn": "FTW.AG 智能体工具"
+  },
+  "description": {
+    "en": "FTW.AG plugins for DeepSeek Harness.",
+    "zh-cn": "适用于 DeepSeek Harness 的 FTW.AG 插件。"
+  },
+  "metadata": {
+    "categories": {
+      "finance": {
+        "title": {
+          "en": "Finance",
+          "zh-cn": "金融"
+        }
+      }
+    },
+    "labels": {
+      "mcp": {
+        "title": {
+          "en": "MCP",
+          "zh-cn": "MCP"
+        }
+      },
+      "sui": {
+        "title": {
+          "en": "Sui",
+          "zh-cn": "Sui"
+        }
+      },
+      "testnet": {
+        "title": {
+          "en": "Testnet",
+          "zh-cn": "测试网"
+        }
+      }
+    },
+    "sortKeys": {}
+  },
+  "plugins": [
+    {
+      "name": "@ftw-ag/dsh-ftw-mcp",
+      "title": {
+        "en": "FTW.AG offer desk",
+        "zh-cn": "FTW.AG 报价台"
+      },
+      "description": {
+        "en": "Connect DeepSeek Harness to FTW.AG's public MCP server for Sui testnet offers. Adds FTW tools for finding signed offers, preparing wallet-approved offers, acceptance links, fees, and settlement receipts. Requests go to ftw.ag/mcp. Reads need no wallet; writes are signed by the user in their browser. Test assets only; external audit is incomplete.",
+        "zh-cn": "将 DeepSeek Harness 连接到 FTW.AG 的公开 MCP 服务器，用于 Sui 测试网上的报价与交易。添加用于查找签名报价、准备需钱包批准的报价、生成接受链接、查看费用和结算回执的工具。请求发送至 ftw.ag/mcp。读取无需钱包；写入操作由用户在浏览器中签名。仅使用测试资产；外部审计尚未完成。"
+      },
+      "icon": "https://ftw.ag/brand/ftw-mark-nav.png",
+      "author": "FTW.AG",
+      "homepage": "https://ftw.ag/agents",
+      "repository": {
+        "url": "https://github.com/ftw-ag/fair-trade-window-public",
+        "directory": "integrations/deepseek-harness/ftw-mcp"
+      },
+      "metadata": {
+        "category": "finance",
+        "keywords": [
+          "ftw",
+          "sui",
+          "mcp",
+          "offers",
+          "trades",
+          "settlement",
+          "testnet",
+          "deepseek harness"
+        ],
+        "labels": [
+          "mcp",
+          "sui",
+          "testnet"
+        ],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1798545813,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/ftw-ag/fair-trade-window-public",
+            "commit": "070ccf3871f5971d46bca5171ac3b2d12d80e577",
+            "path": "integrations/deepseek-harness/ftw-mcp"
+          },
+          "engines": {
+            "dsh": "^0.4.0-rc.1"
+          }
+        }
+      ]
+    }
+  ]
+}
