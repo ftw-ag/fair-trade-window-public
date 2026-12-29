@@ -32,6 +32,7 @@ import MobileTabBar from './components/MobileTabBar';
 import DesktopDock from './components/DesktopDock';
 import CopyToast from './components/CopyToast';
 import ConnectionDebug from './components/ConnectionDebug';
+import SiteFooter from './components/SiteFooter';
 
 export default function App() {
   resetLegacyLocalState();
@@ -306,6 +307,7 @@ export default function App() {
       )}
         <FeeSchedule open={feeOpen} onClose={() => setFeeOpen(false)} />
       </div>
+      <SiteFooter />
     </div>
   );
 }

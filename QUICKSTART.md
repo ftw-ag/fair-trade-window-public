@@ -73,7 +73,7 @@ See [docs/self-host.md](docs/self-host.md) for the local setup.
   uses a 2-of-3 multisig, and two legacy capabilities were revoked on
   2026-12-24. The external audit remains a launch gate.
 - Testnet software can change or break without notice. Do not use real funds,
-  real-world asset records or production credentials.
+  production assets or production credentials.
 - No token, no buyback, no staking, no yield and no price promise. No custody
   and no legal title. This is not an ATS, broker-dealer or legal registry.
 - Circle’s USDC faucet is third-party and separately rate-limited.

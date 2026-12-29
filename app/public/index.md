@@ -25,7 +25,11 @@ Start with `ftw_offer_guide`. The MCP server exposes 33 tools at https://ftw.ag/
 - [AI Catalog](https://ftw.ag/.well-known/ai-catalog.json)
 - [ARD manifest](https://ftw.ag/.well-known/ard.json)
 - [Docs](https://ftw.ag/docs)
+- [GitHub](https://github.com/ftw-ag)
 - [Source](https://github.com/ftw-ag/fair-trade-window-public)
+- [White paper](https://ftw.ag/docs/ftw-protocol-white-paper-v0.6.pdf)
+- [X](https://x.com/fairtradewindow)
+- [Telegram](https://t.me/ftw_ag)
 
 ## Boundaries
 

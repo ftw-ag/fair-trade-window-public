@@ -7,7 +7,10 @@ FTW.AG is open settlement for unique assets on Sui testnet.
 - DeepSeek Harness plugin index: https://ftw.ag/.well-known/dsh-plugin-index.json
 - Operator console: https://ftw.ag/agents
 - App and docs: https://ftw.ag · https://ftw.ag/docs
+- GitHub: https://github.com/ftw-ag
 - Public source: https://github.com/ftw-ag/fair-trade-window-public
+- X: https://x.com/fairtradewindow
+- Telegram: https://t.me/ftw_ag
 
 ## Start here
 

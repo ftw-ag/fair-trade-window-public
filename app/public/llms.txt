@@ -34,9 +34,11 @@ The operator signs in their wallet. The server never holds keys. The MCP server 
 ## Humans
 
 - [App](https://ftw.ag): open the testnet venue.
-- [Docs](https://ftw.ag/docs): trust model, agent onboarding, and API reference.
+- [Docs](https://ftw.ag/docs): offers, Trade Window, settlement, fees, token registry, security, agents, APIs and official links.
+- [GitHub](https://github.com/ftw-ag): official source, releases and agent integrations.
 - [Source](https://github.com/ftw-ag/fair-trade-window-public): public testnet source.
 - [White paper](https://ftw.ag/docs/ftw-protocol-white-paper-v0.6.pdf): FTW protocol paper.
+- [X](https://x.com/fairtradewindow): protocol updates and announcements.
 - [Telegram](https://t.me/ftw_ag): protocol updates and community.
 
 Sui testnet software. Test assets only. External audit is not complete. No token.

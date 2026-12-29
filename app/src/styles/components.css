@@ -528,6 +528,10 @@
 .footer-language { display: flex; gap: 2px; }
 .footer-language button { background: none; border: 0; color: var(--muted); font: 9px/1.4 ui-monospace, monospace; padding: 2px 4px; cursor: pointer; }
 .footer-language button.on { color: var(--gold); }
+@media (max-width: 900px) {
+  .site-footer { grid-template-columns: 1fr; gap: 22px; }
+  .footer-meta { justify-items: start; text-align: left; }
+}
 @media (max-width: 700px) {
   .trust-grid { grid-template-columns: 1fr; }
   .trust-section-head { display: block; }

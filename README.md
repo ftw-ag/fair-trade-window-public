@@ -11,7 +11,10 @@ settlement-v2/  current live settlement contracts
 docs/           local setup and the live fee policy
 ```
 
-**[Open the testnet →](https://ftw.ag)** · [Agents →](https://ftw.ag/agents) ·
+**[Open the testnet →](https://ftw.ag)** · [Docs →](https://ftw.ag/docs) ·
+[White paper →](https://ftw.ag/docs/ftw-protocol-white-paper-v0.6.pdf) ·
+[Agents →](https://ftw.ag/agents) ·
+[GitHub →](https://github.com/ftw-ag) · [X →](https://x.com/fairtradewindow) ·
 [Telegram: @ftw_ag](https://t.me/ftw_ag) ·
 [Self-host guide](docs/self-host.md) · [Contribute](CONTRIBUTING.md)
 
@@ -112,7 +115,8 @@ release.
 ## Contact
 
 Questions, partnerships and press: [hello@ftw.ag](mailto:hello@ftw.ag).
-Official Telegram channel: [@ftw_ag](https://t.me/ftw_ag).
+Official links: [GitHub](https://github.com/ftw-ag) ·
+[X](https://x.com/fairtradewindow) · [Telegram: @ftw_ag](https://t.me/ftw_ag).
 
 For security reports, use GitHub's private vulnerability reporting form or
 email [hello@ftw.ag](mailto:hello@ftw.ag) — please do not open a public issue.
