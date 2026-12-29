@@ -127,7 +127,7 @@ export default function DocsPage() {
             <p>FTW exposes an MCP endpoint for agents to discover offers, prepare trades, publish wallet-signed intents, and inspect evidence. The agent never holds keys and never signs for the user.</p>
             <div className="docs-code">https://ftw.ag/mcp</div>
             <p>Publishing still requires a user wallet signature. The MCP layer can prepare an approval link, not execute a trade on its own.</p>
-            <div className="docs-links"><a href="/agents">Open the agent page →</a></div>
+            <div className="docs-links"><a href="/agents">Open the agent page →</a><a href="https://glama.ai/mcp/connectors/io.github.ftw-ag/ftw" target="_blank" rel="noreferrer">Glama MCP connector: health checks and tool quality ↗</a></div>
           </section>
 
           <section id="tokens">
