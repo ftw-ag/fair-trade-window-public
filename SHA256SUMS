@@ -227,7 +227,7 @@ d1186ab78807974698eb13b64d14268952adfeefc40f8ab8abfcb7931a16bffc  ./app/src/comp
 cc91c7928f0683166447392102fe23d0c84efe6b9677f39f3afd431be29cdc73  ./app/src/components/Countdown.tsx
 a5b7d3a77c5c2acfe69f5acf2d189675bfffc2e0293c7e4c6ce014ab4f12b574  ./app/src/components/DemoFaucet.tsx
 474e47b1c35fcdee1447d0271ab998ab02a1da7a826fe98e7af128fd7f742ad1  ./app/src/components/DesktopDock.tsx
-74b35abcbf30081d61f1e04fd966953c78487da5cf9981bd3325adb13fdeee9b  ./app/src/components/EnokiLogin.tsx
+e29786b6608e967d4dd0c879268338a7fe0ae47fa001ee8d7fadaa8409a9b116  ./app/src/components/EnokiLogin.tsx
 51a65c391458dc673d252f35a343d620f1fd0d113224991d6fa242dabe0cedd7  ./app/src/components/FeeGuide.tsx
 4b31af97da8aec840aea92b0c7aaec8ce2633f7f5928d23c36774cd26ce2a770  ./app/src/components/FeeSchedule.tsx
 3b008c6563f0794c9fb2d264bd915c0d3a2228c74452891067e706b2ce48b64f  ./app/src/components/GenericMint.tsx
@@ -338,11 +338,12 @@ ed146eb13b2413734fc60c8ed2bc93482af2aa5f30dfed5102d63067d0ed168e  ./app/src/page
 534390dc39f6999e40e95e607929fdbff4b844ad8de65a7a688fa63de279a78e  ./app/src/pages/docs.css
 474976377aa3a84f22b31f8081c44415b72f1841821c36ccb93eb40cc72ddf6a  ./app/src/pages/passport.css
 770bbe7100fcdec63526419621fc1b2874427492301fb35bcc0e8b9e369936e6  ./app/src/pages/window.css
-80cd6b2ef788e1a89e90f251f17e5ec040defd3dae1a2e7f324ad99b1fb2b4a6  ./app/src/styles.css
+f61436f8f929ec10452fa4eaf813d81ca6ab70c6780cd2f85641937f48f52eb4  ./app/src/styles.css
 8937b346cf87e170d7ca5d6ac2a775078f7dffff43b8338bf179a99513400660  ./app/src/styles/chat.css
 d77015fb7705473d9fb2940c664742131f6c85cea3d1782bfe8d8a9e0fe8f622  ./app/src/styles/components.css
 d3c188953c6c74bc51f067d34f4e3237c956c49e5e153a5f7253853de8ab3c35  ./app/src/styles/desktop-dock.css
 a089c557debb309e0f08ba7663aab0595b21bffb7b5702ac693bb33786648119  ./app/src/styles/foundation.css
+979bafe20c4e8eff0e9962e6d41056fb65098df4152c9743e5f27db0a24db32c  ./app/src/styles/landing-auth.css
 7e13c9467749b39212b55339df7b583bc21420cd02c5ea6abe9b396120846f9f  ./app/src/styles/light-theme.css
 b08d663616a4c6965c487c9b7978a92371f41bdee86136958894c166933ab372  ./app/src/styles/lobby-square.css
 d804b45a270de53d68338ea64ad04aa5eb2552ff9c413eb3c237434fa90ab6d1  ./app/src/styles/local-swap-light.css

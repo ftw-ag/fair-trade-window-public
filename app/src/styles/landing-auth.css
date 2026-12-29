@@ -1,0 +1,91 @@
+/* Landing auth choices: one warm primary, a familiar white social button,
+   and a restrained testnet option. These rules intentionally stay scoped to
+   the landing row so in-app wallet controls keep their established skin. */
+#root .app.landing-shell .landing-auth-row {
+  gap: 12px;
+}
+
+#root .app.landing-shell .landing-auth-row .btn,
+#root .app.landing-shell .landing-auth-row .wallet-connect,
+#root .app.landing-shell .landing-auth-row .enoki-button,
+#root .app.landing-shell .landing-auth-row .test-wallet-cta {
+  min-height: 52px !important;
+  border-width: 1px !important;
+  border-style: solid !important;
+  border-radius: 10px !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  letter-spacing: .01em !important;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease,
+    box-shadow .18s ease, transform .18s ease !important;
+}
+
+#root .app.landing-shell .landing-auth-row .btn.primary,
+#root .app.landing-shell .landing-auth-row .wallet-slush {
+  border-color: #f1d398 !important;
+  background: linear-gradient(180deg, #f5d78e 0%, #d9a951 100%) !important;
+  color: #21160a !important;
+  -webkit-text-fill-color: #21160a !important;
+  box-shadow: 0 8px 22px rgba(216, 171, 86, .22), inset 0 1px 0 rgba(255, 255, 255, .58) !important;
+}
+
+#root .app.landing-shell .landing-auth-row .btn.primary:not(:disabled):hover,
+#root .app.landing-shell .landing-auth-row .wallet-slush:not(:disabled):hover {
+  border-color: #ffe4b0 !important;
+  background: linear-gradient(180deg, #ffe3a3 0%, #e4b861 100%) !important;
+  color: #1d1308 !important;
+  -webkit-text-fill-color: #1d1308 !important;
+  box-shadow: 0 10px 26px rgba(216, 171, 86, .28), inset 0 1px 0 rgba(255, 255, 255, .66) !important;
+  transform: translateY(-1px);
+}
+
+#root .app.landing-shell .landing-auth-row .enoki-button.enoki-google {
+  border-color: #d8dce2 !important;
+  background: #ffffff !important;
+  color: #1f2328 !important;
+  -webkit-text-fill-color: #1f2328 !important;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, .18), inset 0 1px 0 rgba(255, 255, 255, .9) !important;
+}
+
+#root .app.landing-shell .landing-auth-row .enoki-button.enoki-google:not(:disabled):hover {
+  border-color: #c2c8d0 !important;
+  background: #f7f8fa !important;
+  color: #111820 !important;
+  -webkit-text-fill-color: #111820 !important;
+  transform: translateY(-1px);
+}
+
+#root .app.landing-shell .landing-auth-row .test-wallet-cta {
+  border-color: var(--color-border) !important;
+  background: transparent !important;
+  color: var(--color-text-secondary) !important;
+  -webkit-text-fill-color: var(--color-text-secondary) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04) !important;
+}
+
+#root .app.landing-shell .landing-auth-row .test-wallet-cta:not(:disabled):hover {
+  border-color: var(--color-accent) !important;
+  background: rgba(185, 138, 61, .10) !important;
+  color: var(--color-text) !important;
+  -webkit-text-fill-color: var(--color-text) !important;
+  transform: translateY(-1px);
+}
+
+#root .app.landing-shell .landing-auth-row .google-g {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 18px;
+  width: 18px !important;
+  height: 18px !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: inherit !important;
+  -webkit-text-fill-color: inherit !important;
+}
+
+#root .app.landing-shell .landing-auth-row .google-g svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
