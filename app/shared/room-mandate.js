@@ -7,7 +7,8 @@ const ADDRESS = /^0x[0-9a-fA-F]{1,64}$/;
 const ROOM_ID = /^[0-9A-F]{12}$/;
 const NONCE = /^[0-9a-f]{16,128}$/i;
 const HASH = /^[0-9a-f]{64}$/i;
-const MAX_WINDOW_ITEMS = 4;
+// A room side can list up to five assets total: items plus the optional token leg.
+const MAX_WINDOW_ITEMS = 5;
 const MAX_ALLOWED_ASSETS = 20;
 
 export const ROOM_MANDATE_DOMAIN = signatureDomain('ftw-room-mandate');
