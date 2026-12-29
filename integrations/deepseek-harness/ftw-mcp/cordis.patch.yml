@@ -1,0 +1,10 @@
+- insert:
+    - id: ftw-offer-desk-mcp
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: ftw
+        transport: streamable-http
+        url: https://ftw.ag/mcp
+        failOnStartupError: false
+        startupTimeoutMs: 20000
+        toolLoading: on-demand

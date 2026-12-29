@@ -1,0 +1,27 @@
+{
+  "name": "@ftw-ag/dsh-ftw-mcp",
+  "version": "0.1.0",
+  "description": "Connect DeepSeek Harness to the FTW.AG MCP server for Sui testnet offers and settlement receipts.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://ftw.ag/agents",
+  "exports": {
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.png",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "cordis.patch.yml",
+    "locale/*.json",
+    "README.md",
+    "icon.png"
+  ],
+  "engines": {
+    "dsh": "^0.4.0-rc.1"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

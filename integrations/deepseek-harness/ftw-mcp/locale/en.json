@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "FTW.AG offer desk",
+    "description": "Connect DeepSeek Harness to FTW.AG's public MCP server for Sui testnet offers. Adds FTW tools for finding signed offers, preparing wallet-approved offers, acceptance links, fees, and settlement receipts. Requests go to ftw.ag/mcp. Reads need no wallet; writes are signed by the user in their browser. Test assets only; external audit is incomplete."
+  }
+}
