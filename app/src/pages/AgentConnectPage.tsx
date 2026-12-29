@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { copyText } from '../lib/clipboard';
 import { useI18n } from '../lib/i18n';
+import SiteFooter from '../components/SiteFooter';
 
 const CONFIG = `{
   "mcpServers": {
@@ -57,6 +58,7 @@ export default function AgentConnectPage() {
         </p>
       </section>
 
+      <SiteFooter />
     </main>
   );
 }

@@ -1,4 +1,5 @@
 import { IS_MAINNET, SUI_NETWORK_LABEL } from '../config';
+import SiteFooter from '../components/SiteFooter';
 
 type Props = { onBack: () => void };
 
@@ -77,9 +78,10 @@ export default function TrustPage({ onBack }: Props) {
               </tbody>
             </table>
           </div>
-          <p className="trust-note">These are {SUI_NETWORK_LABEL} authorities. The legal register, custody and transfer-agent record remain off-chain and with their respective operators.</p>
+          <p className="trust-note">These are {SUI_NETWORK_LABEL} deployment authorities. They operate the settlement contracts and room coordinator, not the assets in your wallet.</p>
         </section>
       </main>
+      <SiteFooter />
     </div>
   );
 }
