@@ -43,7 +43,7 @@ e305c3e62324323b00af0f65825ed4be337fb31d1c53997deb52d2a0da234587  ./app/public/.
 a834dd2400a143f0d5540a4f453a288d3408d42662fcd5de805a0b13305a2207  ./app/public/.well-known/security.txt
 5522ad2821a068c359bcc29cc56bb2cd6f2f9de7b8d91be7b246c9c0bccaf55b  ./app/public/.well-known/token-registry.json
 e7eb4ae303a0d6f2f2ee57f4200f95fd106f09db4590a9ec7d77c0c8da530750  ./app/public/404.html
-f081c74dcee560a46df9087423aa09afbb48945158510af7e3ca11f05caa84fb  ./app/public/agents.md
+156ec811219872c2ebfa3d54e108e03cb84ba92080433835bc0bd4723a0e520c  ./app/public/agents.md
 6bff121160ea54ad6dff4374ce984db3be5257baaaea3931ce56a44df36253d1  ./app/public/app-icon-1024.png
 1a0c384255f8207744f017df3faadfa00b6bcf02e382dd3d39c0137056386991  ./app/public/app-icon-512.png
 6a63c25e58fdf286790ee9b3fc12bc2b0636faff9d7b50abffce15a7215f48e4  ./app/public/apple-touch-icon.png
@@ -354,7 +354,7 @@ e53515d69dbe42137fef60f49a8b78190398341b9b27183c90e16888f54f7c04  ./app/src/styl
 520678e46ed2096e1405ed076845aafff7f336fad73254a1401110a25a1977f5  ./app/vite.config.ts
 5577d6d22a120761f7a6b527afb1d6bba4ae35f453cf52b09bfd074b4dbaa8cc  ./docs/fee-minimums.md
 584b28c584c5b4946428fbe12f23fd8bf1e323e2480579c6dbaad64070fed091  ./docs/self-host.md
-393a375e2b2cf025f4536bf15f484a2056df61123dafb55b5b488a9d3774f73f  ./integrations/README.md
+2fd413d4c75a17dbbfa1a2e19ce1a331d7762ffb6a4f3c794685f553d2c34f34  ./integrations/README.md
 d6ee66e7f1666db54ff91368a5925d336bf79d54902a31cb5f0e5a7e142abcc5  ./integrations/deepseek-harness/ftw-mcp/README.md
 8790013fbc2c8b75015b5462a9328976b1fd30db7bcf46efb219cce754270683  ./integrations/deepseek-harness/ftw-mcp/cordis.patch.yml
 1d5b20bc172c2197fde329385f38c6f27704aae317c9b20cfef80c043357c893  ./integrations/deepseek-harness/ftw-mcp/icon.png

@@ -25,7 +25,7 @@ https://ftw.ag/mcp
 | Package | Built and tested | Submitted or published |
 | --- | --- | --- |
 | Qwen Skill | yes | not submitted — needs an eligible Qwen account and real-name verification |
-| Agent extension | yes at `v0.2.1` — connected in Qwen Code 0.34.0, Gemini CLI 0.74.1, and Claude Code 2.1.358; Codex plugin installed and enabled | published at [ftw-ag/ftw-offer-desk](https://github.com/ftw-ag/ftw-offer-desk) with release `v0.2.1`; Gemini gallery auto-index pending; Claude and OpenAI public directories pending account verification |
+| Agent extension | yes at `v0.2.1` — connected in Qwen Code 0.34.0, Gemini CLI 0.74.1, and Claude Code 2.1.358; Codex plugin installed and enabled | published at [ftw-ag/ftw-offer-desk](https://github.com/ftw-ag/ftw-offer-desk) with release `v0.2.1`; Gemini gallery auto-index pending; Claude paid-plan and OpenAI identity-verification gates |
 | DeepSeek Harness bundle | yes, installed in the active profile | public source; [Discover index live](https://ftw.ag/.well-known/dsh-plugin-index.json); [awesome-dsh-plugin PR #27938](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27938) open |
 
 No marketplace acceptance or traffic is claimed. The Qwen Skill marketplace was
@@ -46,10 +46,12 @@ codex plugin marketplace add ftw-ag/ftw-offer-desk
 codex plugin add ftw-offer-desk@ftw-ag
 ```
 
-The official Anthropic and OpenAI directories are not yet live. Anthropic's
-directory requires a paid Claude plan and portal submission; OpenAI requires a
-verified publisher, review, and review materials. Neither submission could be
-attempted because no matching account was signed in.
+The official Anthropic and OpenAI directories are not live. Both portals were
+reached after sign-in, but Anthropic blocked the Claude submission because the
+account was on its Free plan, and OpenAI blocked upload until developer identity
+verification is completed. No plan was purchased, no identity verification was
+completed, and neither directory submission was filed. The public marketplace
+install paths above work now.
 
 DSH reads the FTW plugin index through **Plugins > Discover > Index sources**:
 

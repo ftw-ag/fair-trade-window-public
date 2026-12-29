@@ -50,7 +50,7 @@ codex plugin marketplace add ftw-ag/ftw-offer-desk
 codex plugin add ftw-offer-desk@ftw-ag
 ```
 
-The extension connects `ftw` to `https://ftw.ag/mcp` and adds the `ftw-trade` skill. The public Claude and ChatGPT/Codex directories are pending account verification; the install commands use the public marketplace and repository paths. Source and releases: https://github.com/ftw-ag/ftw-offer-desk.
+The extension connects `ftw` to `https://ftw.ag/mcp` and adds the `ftw-trade` skill. Directory submissions remain gated by Claude's paid-plan requirement and OpenAI's developer-identity verification; the install commands use the public marketplace and repository paths. Source and releases: https://github.com/ftw-ag/ftw-offer-desk.
 
 ## Read and plan
 
