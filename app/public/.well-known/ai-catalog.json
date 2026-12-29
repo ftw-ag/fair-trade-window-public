@@ -1,0 +1,17 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "FTW.AG",
+    "identifier": "https://ftw.ag",
+    "documentationUrl": "https://ftw.ag/agents.md"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:ftw.ag:mcp:ftw",
+      "displayName": "FTW.AG",
+      "description": "Wallet-signed settlement for unique assets on Sui testnet, with 33 MCP tools.",
+      "type": "application/mcp-server-card+json",
+      "url": "https://ftw.ag/.well-known/mcp/server-card.json"
+    }
+  ]
+}

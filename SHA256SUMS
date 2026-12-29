@@ -24,7 +24,7 @@ fa173b891ed3f53a1b4a3d1fe404f2db9b84b71d9725d55dbf5ccd9a52d2b9c0  ./app/LICENSE
 ce161252c0e6ea20fece1750a8771acc79ce588c2068814c6a8aae5f455ab32f  ./app/brand/brand-set.png
 983cc7c100e8d3836c30968d79d809da8cf6696157526813a6c744a5dda0be09  ./app/brand/ftw-logo-source.jpg
 e9f7fdd638504c36b49368b63353a4ed05fcc1b6fad3d702e6d1e32e014da7f5  ./app/brand/nav-lockup.png
-5930c883df149f8756f569755aafb6348757b34846e432058b056f056f2fd207  ./app/index.html
+f4b15cdb72b9065095bad323c1f86755ca98ed83b6ca22ed9ff92f3b6ea4a5f2  ./app/index.html
 72c901bce5c987bec78225cc3ff8cb62dabf3d0d957cbad85d2b056f03d609ad  ./app/keeper/README.md
 0f040d9951d9dc70a28129159a44d3b19dc21fdc73795cb90bbcbf345788fa4a  ./app/keeper/keeper.mjs
 6de105ecd96b22ef05c6b06a3a112754b6cbc1252d6c33a09c76f945fd541a57  ./app/local-upgrade.html
@@ -33,8 +33,10 @@ c95242228669ad29b4e71851a7bf6548849ed993c0b75d8b44d1dfce2c39dc7a  ./app/local-up
 492bafda67407ac32fdc07477987779994103f17e9c228fba21acc102ecfba69  ./app/middleware.ts
 3d3f37761819ee0e9597594bd3ae84e311158b11bd9914714e68da4e1474c067  ./app/package-lock.json
 5d6aa8df73205cade220c8a2cf353ce1ed7edd1378e5bf575192feb5c3c35395  ./app/package.json
+520669e0c6a0b53f8d58933fa84e1886dcc706a8b39c8e9af49c045bbbd8ee7c  ./app/public/.well-known/ai-catalog.json
 dd1b78533ce15e47a8c1830a7f8273064e3b0a2a0e8d60e86b430f78949b574e  ./app/public/.well-known/ftw-agent.json
 e305c3e62324323b00af0f65825ed4be337fb31d1c53997deb52d2a0da234587  ./app/public/.well-known/mcp.json
+5ad04cad27494ef9a6192ada7edb4abe50f8461d3b72bacda369d0a3c3ccd484  ./app/public/.well-known/mcp/server-card.json
 a834dd2400a143f0d5540a4f453a288d3408d42662fcd5de805a0b13305a2207  ./app/public/.well-known/security.txt
 5522ad2821a068c359bcc29cc56bb2cd6f2f9de7b8d91be7b246c9c0bccaf55b  ./app/public/.well-known/token-registry.json
 e7eb4ae303a0d6f2f2ee57f4200f95fd106f09db4590a9ec7d77c0c8da530750  ./app/public/404.html
@@ -121,7 +123,7 @@ c4d3deb734a27e6d0dc7a6b464779f70ba1c272e26287860a14e35e85acb5b76  ./app/public/f
 a51b6594bdda5d76e047259fb1fcaf7af2eb227cac553b4eb1cffa8328784c9c  ./app/public/fonts/ibm-plex-mono-latin-700-normal.woff2
 710ddd91f10abb228d071369b185393ea3f85f3619e27e55c5c6744cbb263f5d  ./app/public/icon-192.png
 6ca38c1664c2912195392a88b337e38ac04d33a7cbef6bd2e81aaba4498e3f3c  ./app/public/icon-512.png
-90aa5a989d58f112c48d7d5268f6b612dbf9b969f8e4bb346342e5f3087d11b1  ./app/public/llms.txt
+9fdf4f93103d486597e4fec0fdf11172c6987d5bf2e16aeb9051aaab454b4f58  ./app/public/llms.txt
 9f44c32016894515e97874ffeb17b9d117aec6da482ee9445000108fae983f61  ./app/public/proposals/additive-upgrade.b64
 c68072edfeee0a9de1b5b58e4f1b79c3d578ba1aecde5f82d48464aedfe1059b  ./app/public/proposals/config-timelock-create.b64
 932c980b8e0d5d349244d2a395eba43a4382d5f238f6ed524dd9c268da0525d8  ./app/public/proposals/config-timelock-v4.b64
@@ -343,7 +345,7 @@ e53515d69dbe42137fef60f49a8b78190398341b9b27183c90e16888f54f7c04  ./app/src/styl
 2b02130855ccceaae126a860db3dda154527eee71ba4180863643b6ebb35e08a  ./app/src/styles/studio.css
 16b986aa8119644363c310d9b820fa3d0a4878685b0e0144b869bac3488abc16  ./app/src/styles/theme.css
 5d36f142aeca74e9ecf0d217fd2bd5d6ffd6e9e5716ff4be6e0d94097cc43ce8  ./app/tsconfig.json
-dcc943c3336fcd193c1098028b16199140acbf33208eb96db435d277d887beb7  ./app/vercel.json
+f194348ab041cb26ad47a4616637bd5cb4344a47dfd6bec04d0d03355f518d15  ./app/vercel.json
 520678e46ed2096e1405ed076845aafff7f336fad73254a1401110a25a1977f5  ./app/vite.config.ts
 5577d6d22a120761f7a6b527afb1d6bba4ae35f453cf52b09bfd074b4dbaa8cc  ./docs/fee-minimums.md
 584b28c584c5b4946428fbe12f23fd8bf1e323e2480579c6dbaad64070fed091  ./docs/self-host.md
