@@ -42,6 +42,15 @@ The hosted FTW testnet exposes an MCP server for agents alongside the human app:
 - **llms.txt:** [https://ftw.ag/llms.txt](https://ftw.ag/llms.txt)
 - **Operator console:** [https://ftw.ag/agents](https://ftw.ag/agents)
 
+Install the FTW.AG agent extension in Qwen Code or Gemini CLI:
+
+```bash
+qwen extensions install ftw-ag/ftw-offer-desk
+```
+
+For DeepSeek Harness, add the FTW plugin index in **Plugins > Discover >
+Index sources**: [https://ftw.ag/.well-known/dsh-plugin-index.json](https://ftw.ag/.well-known/dsh-plugin-index.json).
+
 Start with `ftw_offer_guide`. Read and plan tools are public; state changes
 require a wallet signature. The MCP server returns unsigned plans and approval
 links, and never holds keys or signs for a user. Call `tools/list` for the live
