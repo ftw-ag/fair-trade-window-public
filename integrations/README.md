@@ -1,7 +1,8 @@
 # FTW.AG agent integrations
 
-These packages turn the FTW.AG MCP server into installable distribution for agent
-platforms. Both use the public production endpoint:
+These packages and the companion Qwen Code extension turn the FTW.AG MCP server
+into installable distribution for agent platforms. All use the public production
+endpoint:
 
 ```text
 https://ftw.ag/mcp
@@ -12,24 +13,37 @@ https://ftw.ag/mcp
 - [Qwen Skill: FTW.AG offer desk](qwen/ftw-offer-desk/) — a `SKILL.md` and a
   dependency-free Node.js helper for reading offers and preparing unsigned
   wallet approvals. Ready to upload to the Qwen Skill marketplace.
+- [Qwen Code and Gemini CLI extension](https://github.com/ftw-ag/ftw-offer-desk)
+  — a separate public repository with a remote MCP server, a trading skill, and
+  context for both CLIs.
 - [DeepSeek Harness MCP bundle](deepseek-harness/ftw-mcp/) — a
   configuration-only DSH bundle that connects the agent to FTW.AG as
-  `mcp__ftw__*`. Ready to install locally with **Plugins > Add plugin**.
+  `mcp__ftw__*`.
 
 ## Status
 
 | Package | Built and tested | Submitted or published |
 | --- | --- | --- |
-| Qwen Skill | yes | no — needs the Qwen account and real-name verification |
-| DeepSeek Harness bundle | yes, including a throwaway-profile install | no — not installed in the active profile or listed in an index |
+| Qwen Skill | yes | not submitted — needs an eligible Qwen account and real-name verification |
+| Qwen Code + Gemini CLI extension | yes, connected in Qwen Code 0.34.0 and Gemini CLI 0.74.1 | published at [ftw-ag/ftw-offer-desk](https://github.com/ftw-ag/ftw-offer-desk) with release `v0.1.0`; Gemini gallery auto-index pending |
+| DeepSeek Harness bundle | yes, installed in the active profile | public source; [Discover index live](https://ftw.ag/.well-known/dsh-plugin-index.json); [awesome-dsh-plugin PR #27938](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/27938) open |
 
-Neither package has been published. No marketplace acceptance or traffic is
-claimed.
+No marketplace acceptance or traffic is claimed. The Qwen Skill marketplace was
+not submitted because the publishing account could not sign in during this
+session. Qwen Code users can install the public extension instead:
 
-DSH can read user-configured plugin indexes through **Plugins > Discover**, but
-no index source is configured by default. An FTW-owned index hosted on
-`ftw.ag` is the next DeepSeek distribution step after the public package source
-is available. It is not built or published yet.
+```bash
+qwen extensions install ftw-ag/ftw-offer-desk
+```
+
+DSH reads the FTW plugin index through **Plugins > Discover > Index sources**:
+
+```text
+https://ftw.ag/.well-known/dsh-plugin-index.json
+```
+
+The index is published and pinned to the public plugin commit. The bundle is
+installed in the active DSH profile.
 
 ## Validate
 

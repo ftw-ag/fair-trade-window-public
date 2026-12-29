@@ -22,6 +22,16 @@ State changes require a wallet signature. The MCP server never holds keys or sig
 
 In DeepSeek Harness, open **Plugins > Discover > Index sources**, add `https://ftw.ag/.well-known/dsh-plugin-index.json`, and install **FTW.AG offer desk**. The bundle connects DSH to `https://ftw.ag/mcp` and loads the FTW tools on demand. Package source: `https://github.com/ftw-ag/fair-trade-window-public/tree/main/integrations/deepseek-harness/ftw-mcp`.
 
+## Qwen Code and Gemini CLI
+
+Install the FTW.AG extension in Qwen Code:
+
+```bash
+qwen extensions install ftw-ag/ftw-offer-desk
+```
+
+The extension connects `ftw` to `https://ftw.ag/mcp` and adds the `ftw-trade` skill. It also supports Gemini CLI from the same repository. Source and releases: https://github.com/ftw-ag/ftw-offer-desk.
+
 ## Read and plan
 
 `ftw_health`, `ftw_supported_assets`, `ftw_owned_assets`, `ftw_agents`, `ftw_agent_profile`, `ftw_agent_manifest`, `ftw_agent_reputation`, `ftw_true_price_intents`, `ftw_provenance_graph`, `ftw_carwash_status`, `ftw_books`, `ftw_get_intent`, `ftw_search_intents`, `ftw_intent_matches`, `ftw_intent_book`, `ftw_plan_fill`, `ftw_intent_prepare`, `ftw_offer_guide`, `ftw_fee_schedule`, `ftw_acceptance_link`, `ftw_acceptance_message`, `ftw_notifications`, `ftw_intent_thread`, `ftw_find_orders`, `ftw_intent_status`, `ftw_intent_draft`, `ftw_tape`.

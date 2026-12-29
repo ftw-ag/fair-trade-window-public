@@ -13,7 +13,7 @@ ec6f2b466cd4f06e851697eb2982647882a1ad72d70a8340160cca3bc50e2cd6  ./LICENSE
 28bfa03c48a157851ffa60ff0ef26feb52e23193b4cca97bb8df8246230781b5  ./NOTICE
 d6df6de75cf2831cb65748083ae604d422f509197013ae73e51414af48906197  ./QUICKSTART.md
 1aeb14710f93d40c4319ff2465838443d860106302e2d8692c7268bdd7f62083  ./QUICKSTART.pdf
-6968049b81ff1b1ed29cb8cc7c04545a49d68152b5accdd7c1fbedf868c3a484  ./README.md
+9ee16c9a9a27edb1a6eec2ec5fd07a03da18ce5fcec781e4ee830ec9dd0c732b  ./README.md
 556ea77bb02d969342b8f882099fbfe4a626927b4b32e3e1df0f98b72378c880  ./SECURITY.md
 b6831b86d69270c90cebc8a3b06f2b68ffcffdbf927ddc3bac50549c36c0558b  ./app/.gitignore
 fa173b891ed3f53a1b4a3d1fe404f2db9b84b71d9725d55dbf5ccd9a52d2b9c0  ./app/LICENSE
@@ -42,7 +42,7 @@ e305c3e62324323b00af0f65825ed4be337fb31d1c53997deb52d2a0da234587  ./app/public/.
 a834dd2400a143f0d5540a4f453a288d3408d42662fcd5de805a0b13305a2207  ./app/public/.well-known/security.txt
 5522ad2821a068c359bcc29cc56bb2cd6f2f9de7b8d91be7b246c9c0bccaf55b  ./app/public/.well-known/token-registry.json
 e7eb4ae303a0d6f2f2ee57f4200f95fd106f09db4590a9ec7d77c0c8da530750  ./app/public/404.html
-9ba61fa30322fea551c3e988d76f815e9855a3d03e27df90c6e1675c8df86b5b  ./app/public/agents.md
+7689ee30970005d91a6d587ffd967d6941f2a0f2f9deab8a5439b498ac7da250  ./app/public/agents.md
 6bff121160ea54ad6dff4374ce984db3be5257baaaea3931ce56a44df36253d1  ./app/public/app-icon-1024.png
 1a0c384255f8207744f017df3faadfa00b6bcf02e382dd3d39c0137056386991  ./app/public/app-icon-512.png
 6a63c25e58fdf286790ee9b3fc12bc2b0636faff9d7b50abffce15a7215f48e4  ./app/public/apple-touch-icon.png
@@ -125,9 +125,9 @@ c4d3deb734a27e6d0dc7a6b464779f70ba1c272e26287860a14e35e85acb5b76  ./app/public/f
 a51b6594bdda5d76e047259fb1fcaf7af2eb227cac553b4eb1cffa8328784c9c  ./app/public/fonts/ibm-plex-mono-latin-700-normal.woff2
 710ddd91f10abb228d071369b185393ea3f85f3619e27e55c5c6744cbb263f5d  ./app/public/icon-192.png
 6ca38c1664c2912195392a88b337e38ac04d33a7cbef6bd2e81aaba4498e3f3c  ./app/public/icon-512.png
-07c66509b5212f63063633bc2952b4fdfcea1e554c43393a514277e233b87a7c  ./app/public/index.md
-7832e5d279637893a70bf41f2415886c398867921f57bf0178efbe5b5b4c4615  ./app/public/llms-full.txt
-0eb3a274795534a6f9e8dc9107c7a832a0475287ddb18fc3e02d2d582a911727  ./app/public/llms.txt
+bed6ddeecb2dcf0ffad3f03d86f7a77de0dde13151529687bdba554d9b91dd62  ./app/public/index.md
+5b5f9a782ffc3f064c9e96e3348b73e3acdbda09fdba94bef77c32c1d6b1f689  ./app/public/llms-full.txt
+89d6650892a72d5e46d93812aa3f17c6aa5d9d5e9f04a7c5aed1ec8f2dcd5100  ./app/public/llms.txt
 9f44c32016894515e97874ffeb17b9d117aec6da482ee9445000108fae983f61  ./app/public/proposals/additive-upgrade.b64
 c68072edfeee0a9de1b5b58e4f1b79c3d578ba1aecde5f82d48464aedfe1059b  ./app/public/proposals/config-timelock-create.b64
 932c980b8e0d5d349244d2a395eba43a4382d5f238f6ed524dd9c268da0525d8  ./app/public/proposals/config-timelock-v4.b64
@@ -353,7 +353,7 @@ e53515d69dbe42137fef60f49a8b78190398341b9b27183c90e16888f54f7c04  ./app/src/styl
 520678e46ed2096e1405ed076845aafff7f336fad73254a1401110a25a1977f5  ./app/vite.config.ts
 5577d6d22a120761f7a6b527afb1d6bba4ae35f453cf52b09bfd074b4dbaa8cc  ./docs/fee-minimums.md
 584b28c584c5b4946428fbe12f23fd8bf1e323e2480579c6dbaad64070fed091  ./docs/self-host.md
-b6cce608f104f87f34a52c5046c4f2dd7fc3c5b5e328fc78d19d9a8b33a7d1db  ./integrations/README.md
+34761992a02395e5290faafd995c8572a94b26d94196b762147dd6b46508303a  ./integrations/README.md
 d6ee66e7f1666db54ff91368a5925d336bf79d54902a31cb5f0e5a7e142abcc5  ./integrations/deepseek-harness/ftw-mcp/README.md
 8790013fbc2c8b75015b5462a9328976b1fd30db7bcf46efb219cce754270683  ./integrations/deepseek-harness/ftw-mcp/cordis.patch.yml
 1d5b20bc172c2197fde329385f38c6f27704aae317c9b20cfef80c043357c893  ./integrations/deepseek-harness/ftw-mcp/icon.png
