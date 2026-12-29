@@ -203,13 +203,13 @@ d61b177220dc09d78a9aa108dad389e0431be76a9eca6a15a78bdcbb397c3d11  ./app/server/r
 ad2562eb1f3509a5c6e1cbafc4b9de2809b3ade644c56b710091f56ad225482f  ./app/server/rfq.test.mjs
 aa00b1c178e4f45dc74675704c4a80bf484c9adb8240067313440dbfb450ed02  ./app/server/room-item.mjs
 6f1a5e033a91c8fc8653936093e1e29e7dc2c2ddca65d614d102c72302164625  ./app/server/room-item.test.mjs
-867e1342d509d704b7dc3e8af2c7750ac7a85c362c6f7c27f037a62a12f2d0f5  ./app/server/room.mjs
+88c2f68f964dd72259cf32c1ed8d914cb418b5ff1ebd1902711d3d677cb3abb4  ./app/server/room.mjs
 243711630b8b4a592fca47810c4e97eb52740502852cbcef0cb1d21170919c11  ./app/server/session-terms.mjs
 2ef763c61c9639f7d7003c9cb68edc60b3fe04c17b6af1982dcc2b318ef78c3d  ./app/server/session-terms.test.mjs
 beb6371be6fa5eb6fb9dd0e0e53705c45a94d4da15e2b4bbeedca173ef964dc6  ./app/shared/README.md
 79d5d544726d10ee2555dd625bda7047d19d79ecdc5a2be288147bb791094d02  ./app/shared/canonical-type.js
 071cece379ea10dfd5371b7250c424ec8284394fe0b3bc43d5dc19a8722d1b14  ./app/shared/intent.js
-76566118e82e732b4e4ee8919dbbefe753e7bcee64fea0a699453283184aa669  ./app/shared/room-mandate.js
+823413dd76ebe7e5d0f52de201a2a06e5f224c195e3681e512d858af771b833d  ./app/shared/room-mandate.js
 9d653d42f5d5eadc59f03d346c898f0a9af74813edc4ed291c90ab571dc3b454  ./app/shared/settlement-v2.json
 572c0253dddd1899aa7cf3ca0a5ce85efa8c1e00560f19dd37b8574913313777  ./app/shared/signature-domain.js
 559c530e8d17fe71a503a8cddb1aadf0cafec08e59854d9d15ae694ecb7afaf2  ./app/shared/sui-networks.json
@@ -329,7 +329,7 @@ cecf8bff9233dc8199f867240e80cb7a26c440fef3fdfeed36534dfcd3d5ad39  ./app/src/page
 33cd89d75b6bddc5fc65d8b0408ccf4fd530ac280894b4bf3ca9dd681537b00f  ./app/src/pages/PublicKeyPage.tsx
 9ea95355ab23ee8fbd7ebb16dc20b7fb4a3916b23ba792b8d1c4e66dd8c55c11  ./app/src/pages/RecoveryPage.tsx
 809bbc090ad27b3715983863929733813f03d5ea95de6ef4fad69cb2e231d3a8  ./app/src/pages/TermsPage.tsx
-7ce4a6915e8aa2a72d6540a240f79f6b4af5bfb4ac73e0f838694639f8d41972  ./app/src/pages/TradePage.tsx
+b77d3a7c6b422696056b0228e2477cb0a94973c59270e4fd0de9c2c067631bc2  ./app/src/pages/TradePage.tsx
 265d01d6e16c56aaed7a7fc55767ff449937ed2604ecf28399fdefedad3a8bdc  ./app/src/pages/TrustPage.tsx
 c56c1c8597f46d569cb0eeab0f2d64dfcb1df078062a43060c60d1606af92182  ./app/src/pages/WindowPage.tsx
 95e10b117c31874f06ebb00612ecd51222b6c1a54849695c78e68def3c7ce41a  ./app/src/pages/authority.css

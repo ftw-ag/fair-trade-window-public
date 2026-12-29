@@ -101,7 +101,8 @@ import TradePriceCheck from '../components/TradePriceCheck';
 import TradeSnapshot from '../components/TradeSnapshot';
 import LocalPairing from '../components/LocalPairing';
 
-const MAX_ITEMS = 4;
+// Each side can list up to five assets total: items plus the optional token leg.
+const MAX_ITEMS = 5;
 
 function formatTokenBalance(balance: bigint, decimals: number): string {
   const value = Number(balance) / 10 ** decimals;
