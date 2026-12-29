@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "io.github.ftw-ag/ftw",
+  "title": "FTW.AG",
+  "description": "Inspect and prepare wallet-signed asset trades on Sui testnet with 33 agent tools.",
+  "version": "0.3.1",
+  "websiteUrl": "https://ftw.ag",
+  "repository": {
+    "url": "https://github.com/ftw-ag/fair-trade-window-public",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://ftw.ag/brand/ftw-logo.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://ftw.ag/mcp",
+      "supportedProtocolVersions": ["2025-06-18"]
+    }
+  ]
+}

@@ -120,6 +120,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/mcp/server-card",
+      "destination": "/.well-known/mcp/server-card.json"
+    },
+    {
       "source": "/mcp",
       "destination": "https://ftw-agent-intents.onrender.com/mcp"
     },
@@ -209,8 +213,30 @@
           "value": "camera=(), microphone=(), geolocation=()"
         },
         {
+          "key": "Link",
+          "value": "</.well-known/ai-catalog.json>; rel=\"ai-catalog\", </.well-known/ard.json>; rel=\"ard\", </sitemap.xml>; rel=\"sitemap\", </llms.txt>; rel=\"alternate\"; type=\"text/plain\""
+        },
+        {
           "key": "Content-Security-Policy",
           "value": "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' blob: data: https://api.enoki.mystenlabs.com https://fullnode.testnet.sui.io https://graphql.testnet.sui.io https://faucet.testnet.sui.io https://api.slush.app https://*.slush.app https://ftw-ag-room.onrender.com https://ftw-agent-intents.onrender.com https://ftw-ag-indexer.onrender.com wss://ftw-ag-room.onrender.com; worker-src 'self' blob:; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self';"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/ai-catalog.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/ai-catalog+json"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/ard.json",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/ai-catalog+json"
         }
       ]
     },
