@@ -203,7 +203,7 @@ d61b177220dc09d78a9aa108dad389e0431be76a9eca6a15a78bdcbb397c3d11  ./app/server/r
 ad2562eb1f3509a5c6e1cbafc4b9de2809b3ade644c56b710091f56ad225482f  ./app/server/rfq.test.mjs
 aa00b1c178e4f45dc74675704c4a80bf484c9adb8240067313440dbfb450ed02  ./app/server/room-item.mjs
 6f1a5e033a91c8fc8653936093e1e29e7dc2c2ddca65d614d102c72302164625  ./app/server/room-item.test.mjs
-88c2f68f964dd72259cf32c1ed8d914cb418b5ff1ebd1902711d3d677cb3abb4  ./app/server/room.mjs
+21dbf2b7b34fb91c33ca4078075868de506601730c5e95a2fd5379e2e015ef8d  ./app/server/room.mjs
 243711630b8b4a592fca47810c4e97eb52740502852cbcef0cb1d21170919c11  ./app/server/session-terms.mjs
 2ef763c61c9639f7d7003c9cb68edc60b3fe04c17b6af1982dcc2b318ef78c3d  ./app/server/session-terms.test.mjs
 beb6371be6fa5eb6fb9dd0e0e53705c45a94d4da15e2b4bbeedca173ef964dc6  ./app/shared/README.md

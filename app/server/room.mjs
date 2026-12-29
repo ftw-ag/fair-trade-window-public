@@ -286,10 +286,9 @@ function originOf(value) {
   try { return new URL(String(value || '')).origin.toLowerCase(); } catch { return ''; }
 }
 const RECEIPT_APP_ORIGINS = new Set([
-  originOf(process.env.APP_URL || 'https://ftw-ag-v2.vercel.app'),
+  originOf(process.env.APP_URL || 'https://ftw.ag'),
   'https://ftw.ag',
   'https://www.ftw.ag',
-  'https://ftw-ag-v2.vercel.app',
   'http://localhost:5173',
   'http://127.0.0.1:5173',
   'http://localhost:4173',
@@ -299,7 +298,7 @@ const RECEIPT_APP_ORIGINS = new Set([
 function safeAppUrl(value) {
   const origin = originOf(value);
   if (origin && RECEIPT_APP_ORIGINS.has(origin)) return origin;
-  return String(process.env.APP_URL || 'https://ftw-ag-v2.vercel.app').replace(/\/$/, '');
+  return String(process.env.APP_URL || 'https://ftw.ag').replace(/\/$/, '');
 }
 
 const receiptUploads = new Map();
@@ -351,7 +350,6 @@ const PUBLIC_ROOM_HOSTS = new Set([
   'ftw.ag',
   'www.ftw.ag',
   'ftw-ag-room.onrender.com',
-  'ftw-ag-v2.vercel.app',
   `localhost:${PORT}`,
   `127.0.0.1:${PORT}`,
 ]);
@@ -1715,7 +1713,7 @@ a{color:#e8b64c}
 
 const ALLOWED_ORIGINS = new Set(
   (process.env.ALLOWED_ORIGINS ||
-    'https://ftw-ag-v2.vercel.app,http://127.0.0.1:4173,http://localhost:4173,http://127.0.0.1:5199,http://localhost:5199').split(','),
+    'https://ftw.ag,http://127.0.0.1:4173,http://localhost:4173,http://127.0.0.1:5199,http://localhost:5199').split(','),
 );
 function parseLegacyChat(file) {
   try {
@@ -2141,7 +2139,7 @@ function chatRoomFor(room, address) {
 
 function allowOrigin(req) {
   const origin = String(req.headers.origin || '');
-  return ALLOWED_ORIGINS.has(origin) ? origin : 'https://ftw-ag-v2.vercel.app';
+  return ALLOWED_ORIGINS.has(origin) ? origin : 'https://ftw.ag';
 }
 
 const rateBuckets = new Map();
