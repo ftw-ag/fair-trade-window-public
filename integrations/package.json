@@ -1,0 +1,9 @@
+{
+  "name": "@ftw-ag/agent-integrations",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/dsh-bundle.test.mjs tests/dsh-index.test.mjs tests/ftw-qwen-helper.test.mjs tests/qwen-skill.test.mjs"
+  }
+}
