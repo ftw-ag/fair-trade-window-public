@@ -12,6 +12,7 @@ Use FTW.AG to find signed offers for unique assets on Sui testnet, prepare a wal
 - [Full text](https://ftw.ag/llms-full.txt): complete overview of FTW.AG, its settlement model, boundaries, agent setup, tools, endpoints, and source.
 - [Agent card](https://ftw.ag/.well-known/ftw-agent.json): machine-readable discovery with all 33 MCP tools.
 - [MCP Server Card](https://ftw.ag/.well-known/mcp/server-card.json): standard connection metadata, transport, and protocol version.
+- [DeepSeek Harness plugin index](https://ftw.ag/.well-known/dsh-plugin-index.json): DSH Discover index for the FTW.AG MCP bundle.
 - [AI Catalog](https://ftw.ag/.well-known/ai-catalog.json): machine-readable index of FTW.AG agent resources.
 - [ARD manifest](https://ftw.ag/.well-known/ard.json): search-ready entry and representative queries for ARD discovery services.
 - [Glama connector](https://glama.ai/mcp/connectors/io.github.ftw-ag/ftw): independent health checks and tool-quality evaluation.
