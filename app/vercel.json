@@ -120,6 +120,10 @@
       "destination": "/index.html"
     },
     {
+      "source": "/mcp/server-card",
+      "destination": "/.well-known/mcp/server-card.json"
+    },
+    {
       "source": "/mcp",
       "destination": "https://ftw-agent-intents.onrender.com/mcp"
     },
@@ -207,6 +211,10 @@
         {
           "key": "Permissions-Policy",
           "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Link",
+          "value": "</.well-known/ai-catalog.json>; rel=\"ai-catalog\", </.well-known/ard.json>; rel=\"ard\""
         },
         {
           "key": "Content-Security-Policy",

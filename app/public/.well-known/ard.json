@@ -1,0 +1,32 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "FTW.AG",
+    "identifier": "https://ftw.ag",
+    "documentationUrl": "https://ftw.ag/agents.md"
+  },
+  "entries": [
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:ftw.ag:mcp:ftw",
+      "displayName": "FTW.AG",
+      "type": "application/mcp-server-card+json",
+      "url": "https://ftw.ag/mcp/server-card",
+      "version": "0.3.1",
+      "description": "Wallet-signed settlement for unique assets on Sui testnet, with 33 hosted MCP tools.",
+      "capabilities": [
+        "ftw_find_orders",
+        "ftw_intent_prepare",
+        "ftw_acceptance_link",
+        "ftw_books",
+        "ftw_tape"
+      ],
+      "representativeQueries": [
+        "find live barter offers for unique assets on Sui testnet",
+        "prepare a wallet-signed asset-for-asset trade offer on Sui",
+        "inspect Sui testnet order books, settlement receipts, and RFQs",
+        "connect an AI agent to the FTW.AG trade window tools"
+      ]
+    }
+  ]
+}

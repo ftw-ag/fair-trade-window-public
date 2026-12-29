@@ -2,4 +2,5 @@ User-agent: *
 Allow: /
 
 # Agent instructions: https://ftw.ag/llms.txt
+Agentmap: https://ftw.ag/.well-known/ard.json
 Sitemap: https://ftw.ag/sitemap.xml
