@@ -10,10 +10,12 @@ type Props = {
   disabled: boolean;
   v2: boolean;
   hasToken: boolean;
+  open?: boolean;
+  onOpenChange?: (open: boolean) => void;
   onAdd: (input: { marketId: string; amount: string; maxIn: string; slippageBps: number }) => void;
 };
 
-export default function CetusFundedTokenLeg({ disabled, v2, hasToken, onAdd }: Props) {
+export default function CetusFundedTokenLeg({ disabled, v2, hasToken, open, onOpenChange, onAdd }: Props) {
   const [marketId, setMarketId] = useState(CETUS_FUNDED_MARKETS[0]?.id ?? 'usdt-test');
   const [amount, setAmount] = useState('');
   const [maxIn, setMaxIn] = useState('');
@@ -55,7 +57,11 @@ export default function CetusFundedTokenLeg({ disabled, v2, hasToken, onAdd }: P
     && Number.isFinite(slippageNumber) && slippageBps >= 1 && slippageBps <= 5_000;
 
   return (
-    <details className="cetus-leg">
+    <details
+      className="cetus-leg"
+      open={open}
+      onToggle={(event) => onOpenChange?.(event.currentTarget.open)}
+    >
       <summary>
         <span>Advanced · Cetus-funded token leg</span>
         <span className="hint">Optional</span>

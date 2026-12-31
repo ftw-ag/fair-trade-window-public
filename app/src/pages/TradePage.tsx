@@ -371,6 +371,7 @@ export default function TradePage({ address, onViewInventory, onRoomActiveChange
   const [recoverOpen, setRecoverOpen] = useState(() => new URLSearchParams(window.location.search).get('recover') === '1');
   const [windowHandoff, setWindowHandoff] = useState<any>(() => { try { const raw = sessionStorage.getItem('ftw-window-handoff'); return raw ? JSON.parse(raw) : null; } catch { return null; } });
   const [itemSheetOpen, setItemSheetOpen] = useState(false);
+  const [advancedOpen, setAdvancedOpen] = useState(false);
   const [online, setOnline] = useState(() => (typeof navigator === 'undefined' ? true : navigator.onLine));
   const [tokensHidden, setTokensHidden] = useState(() => {
     try { return localStorage.getItem('ftw-ag:hide-tokens') === '1'; } catch { return false; }
@@ -2194,6 +2195,22 @@ export default function TradePage({ address, onViewInventory, onRoomActiveChange
     document.getElementById('trade-inventory')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 
+  const openCetusAdvanced = () => {
+    if (tokensHidden) setTokensHidden(false);
+    try { localStorage.setItem('ftw-ag:hide-tokens', '0'); } catch {}
+    setAdvancedOpen(true);
+    if (window.matchMedia('(max-width: 600px)').matches) {
+      setItemSheetOpen(true);
+      window.setTimeout(() => {
+        document.querySelector('.mobile-item-sheet details.cetus-leg')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 120);
+      return;
+    }
+    window.setTimeout(() => {
+      document.querySelector('.trade-inventory details.cetus-leg')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 30);
+  };
+
   async function shareRoomLink() {
     const url = window.location.href;
     if (navigator.share) {
@@ -2274,6 +2291,8 @@ export default function TradePage({ address, onViewInventory, onRoomActiveChange
         disabled={stage !== 'lobby' || Boolean(busy)}
         v2={V2}
         hasToken={localItems.some((item) => item.coin)}
+        open={advancedOpen}
+        onOpenChange={setAdvancedOpen}
         onAdd={addCetusFundedToken}
       />
       {roomActions}
@@ -2557,6 +2576,7 @@ export default function TradePage({ address, onViewInventory, onRoomActiveChange
             onPreview={setPreview}
             onAdd={stage === 'lobby' ? openInventory : undefined}
             tokenOnAdd={openInventory}
+            tokenOnAdvanced={openCetusAdvanced}
             tokenOnRemove={removeToken}
             tokenOnQuickAdjust={adjustCash}
             tokenFlash={cashFlash?.side === role ? cashFlash.action : undefined}
@@ -2670,6 +2690,14 @@ export default function TradePage({ address, onViewInventory, onRoomActiveChange
               onAdd={addTokenOption}
               hidden={tokensHidden}
               onToggle={toggleTokens}
+            />
+            <CetusFundedTokenLeg
+              disabled={stage !== 'lobby' || Boolean(busy)}
+              v2={V2}
+              hasToken={localItems.some((item) => item.coin)}
+              open={advancedOpen}
+              onOpenChange={setAdvancedOpen}
+              onAdd={addCetusFundedToken}
             />
             {roomActions}
           </div>

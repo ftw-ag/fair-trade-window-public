@@ -23,11 +23,12 @@ type Props = {
   editable: boolean;
   flash?: 'added' | 'removed' | 'changed';
   onAdd?: () => void;
+  onAdvanced?: () => void;
   onRemove?: (item: TradeItem) => void;
   onQuickAdjust?: (delta: number) => void;
 };
 
-export default function TokenSlot({ items, editable, flash, onAdd, onRemove, onQuickAdjust }: Props) {
+export default function TokenSlot({ items, editable, flash, onAdd, onAdvanced, onRemove, onQuickAdjust }: Props) {
   const { t } = useI18n();
   useTokenRecognition();
   const [inspectOpen, setInspectOpen] = useState(false);
@@ -55,6 +56,9 @@ export default function TokenSlot({ items, editable, flash, onAdd, onRemove, onQ
           </span>
         )}
         <button type="button" className="btn ghost small token-inspect-trigger" onClick={() => setInspectOpen(true)}>Check token</button>
+        {editable && onAdvanced && !fund && (
+          <button type="button" className="btn ghost small token-advanced" onClick={onAdvanced}>Advanced options</button>
+        )}
 
           {editable && onQuickAdjust && !fund && (
             <div className="token-quick">
@@ -78,6 +82,9 @@ export default function TokenSlot({ items, editable, flash, onAdd, onRemove, onQ
         <>
           <span className="hint">{t('room.noTokenSelected')}</span>
           <button className="btn ghost small" onClick={onAdd}>{t('room.chooseToken')}</button>
+          {onAdvanced && (
+            <button type="button" className="btn ghost small token-advanced" onClick={onAdvanced}>Advanced options</button>
+          )}
         </>
       ) : (
         <span className="hint">{t('room.noToken')}</span>

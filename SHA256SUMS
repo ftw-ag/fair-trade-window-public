@@ -226,7 +226,7 @@ d1186ab78807974698eb13b64d14268952adfeefc40f8ab8abfcb7931a16bffc  ./app/src/comp
 b6fabecb1173a6f476a536fbf88423d7a1ca259e541d1b1e63a9bddc5f4a3d89  ./app/src/components/BeakerIcon.tsx
 1ed42be16450774e83aa3dfe925950875042a069573d1c7ecb0afe35d62bae85  ./app/src/components/BeastClaim.tsx
 5cf7c64d9e4640c7d6177db9ef6e814602a1af9287d1a054f4f75968d6be03b9  ./app/src/components/BundleChildRow.tsx
-4d2a7f87ff5850fe452cc05a3183eded2b9884bd986c444d49b9116800506362  ./app/src/components/CetusFundedTokenLeg.tsx
+43a8dde42c18304162aa13a13d885b0dde6033b066a2dbd7f44d6930fa7006f3  ./app/src/components/CetusFundedTokenLeg.tsx
 4df32f770b6a168c2ebd6c781ebb254cf17e342b1884d4d92b9117982edac3a7  ./app/src/components/ChatText.tsx
 41bc8f6a640876f24f50bb7bbe625b6df0d5c96910c01bc0c0e035c1e179a305  ./app/src/components/ConnectionDebug.tsx
 9539cd64399e5d334eff115c5d65a58f8c9b18e8cdab9e58e6a3068b1505ae20  ./app/src/components/CopyToast.tsx
@@ -264,11 +264,11 @@ b4331218e3cfe32bef7a98daa2a627cdbc4fae9fae6a0e4b001e237841ecf502  ./app/src/comp
 fefecf98b10f694e8f80b85cb3cd4a70c8d532f51eb128eca18e982818ca4a12  ./app/src/components/StatusIcons.tsx
 79623e6ca342518167f05cf44d0be3c94186d4849775a7441cfa96fe00f2741e  ./app/src/components/TokenIcon.tsx
 0144bd2ea80b65161f40dcdfeb2d30c4eb23062bb6aa927077b97dce23433358  ./app/src/components/TokenInspectModal.tsx
-cc92b3757ffa06a54020ae64630b4e620f67d604221db54951ff5bd750d0a5e8  ./app/src/components/TokenSlot.tsx
+d695bdc653fb52516ab4fc60fcd9054946b53705543ff613575e7a9f0888937d  ./app/src/components/TokenSlot.tsx
 cb3ebb68883ada28eb95792999a03334e1d8c38b191084e197c78c0406dfeddc  ./app/src/components/TokenVerificationBadge.tsx
 ca39658232ba2624842bf1e5fc3484ebeeb503d16e281d9ffc255d06fd4ff25c  ./app/src/components/TokenVerificationGuide.tsx
 97c90205b7b1552d18e7e8683d2d63a918aa441f939588f91d5a4afd7cb3bdd7  ./app/src/components/TradeActions.tsx
-304faad16cc8b2dae6b8bcfbee1f1300e951ac95dfb86c302f5f29e3b38f4a63  ./app/src/components/TradeOfferPanel.tsx
+adb82da31eaff5661ff55d5723b02538fb0ecb156cac142ca562c546ce9b70dd  ./app/src/components/TradeOfferPanel.tsx
 16c2768c473e4aa3981742fce0f2db6dd2a4b85f134e4c911a94c9816a4fe469  ./app/src/components/TradePriceCheck.tsx
 2b0b9ce37bc9fc5abc5218d2ff92038eae621616c7fdb6ce689c70bed8efbd91  ./app/src/components/TradeSnapshot.tsx
 e0ae5773e230705dd8a4b067945a756294de6f2185fa465e2fc4f625163d3242  ./app/src/components/TradeTermsCard.tsx
@@ -347,7 +347,7 @@ cecf8bff9233dc8199f867240e80cb7a26c440fef3fdfeed36534dfcd3d5ad39  ./app/src/page
 33cd89d75b6bddc5fc65d8b0408ccf4fd530ac280894b4bf3ca9dd681537b00f  ./app/src/pages/PublicKeyPage.tsx
 9ea95355ab23ee8fbd7ebb16dc20b7fb4a3916b23ba792b8d1c4e66dd8c55c11  ./app/src/pages/RecoveryPage.tsx
 809bbc090ad27b3715983863929733813f03d5ea95de6ef4fad69cb2e231d3a8  ./app/src/pages/TermsPage.tsx
-4c01e24d00bc13c8e198c0ba89a78ea6ff7ed9fcecc347109001bd278129c265  ./app/src/pages/TradePage.tsx
+f0e16d1737a3766fe3e43b10f3ebc870f8e85d5c8f8c7e57073db834b50532ff  ./app/src/pages/TradePage.tsx
 947400afbef867961c3710f20313f53a3fe6547f997f02dc3fae4fcf59f8d80a  ./app/src/pages/TrustPage.tsx
 4a94f20c7552404b944eab5a3a2290ea74838f96d2828749cdb2e922d098b994  ./app/src/pages/VaultCurvePage.tsx
 c56c1c8597f46d569cb0eeab0f2d64dfcb1df078062a43060c60d1606af92182  ./app/src/pages/WindowPage.tsx
