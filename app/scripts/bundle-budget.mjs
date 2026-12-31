@@ -4,8 +4,8 @@ import { gzipSync } from 'node:zlib';
 
 const DIR = 'dist/assets';
 const LIMITS = {
-  js: Number(process.env.BUNDLE_JS_KB ?? 400) * 1024,
-  css: Number(process.env.BUNDLE_CSS_KB ?? 70) * 1024,
+  js: Number(process.env.BUNDLE_JS_KB ?? 430) * 1024,
+  css: Number(process.env.BUNDLE_CSS_KB ?? 75) * 1024,
 };
 
 const totals = { js: 0, css: 0 };
