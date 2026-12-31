@@ -150,7 +150,11 @@ export default function App() {
     setPage('market');
   }
 
-  function goTab(next: 'trade' | 'book' | 'messages' | 'collection' | 'market' | 'labs') {
+  function goTab(next: 'trade' | 'book' | 'messages' | 'collection' | 'market' | 'labs' | 'tokenize') {
+    if (next === 'tokenize') {
+      window.location.assign('/vaultcurve');
+      return;
+    }
     const nextPath = next === 'labs' ? '/labs' : '/';
     if (window.location.pathname !== nextPath) window.history.pushState({}, '', nextPath);
     setItemId(null);

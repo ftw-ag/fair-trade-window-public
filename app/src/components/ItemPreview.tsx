@@ -18,12 +18,14 @@ export default function ItemPreview({
   onOpen,
   onClose,
   panel = false,
+  tokenizeHref,
 }: {
   item: TradeItem;
   seedContents?: BundleContent[];
   onOpen?: () => void;
   onClose: () => void;
   panel?: boolean;
+  tokenizeHref?: string;
 }) {
   // A bundle created moments ago is known locally before the read path catches
   // up; start from that so the contents never flash as empty.
@@ -145,6 +147,11 @@ export default function ItemPreview({
               <button className="btn primary small" onClick={onOpen}>
                 Open item page
               </button>
+            )}
+            {tokenizeHref && (
+              <a className="btn secondary small" href={tokenizeHref}>
+                Tokenize on VaultCurve
+              </a>
             )}
             <a
               className="btn ghost small"

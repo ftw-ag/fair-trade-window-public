@@ -1078,7 +1078,7 @@ export default function LabsPage() {
             ) : !selected ? (
               <div className="labs-not-found">
                 <p className="labs-eyebrow">NOT FOUND</p>
-                <h1>That sacrifice isn&apos;t here.</h1>
+                <h1>That legacy launch isn&apos;t here.</h1>
                 <p className="labs-muted">It may still be indexing. Give it a second, or go back to the feed.</p>
                 {feedError && <p className="labs-error labs-error--box" role="alert">{feedError}</p>}
                 <button type="button" className="labs-btn labs-btn--acid" onClick={goHome}>Back to the feed</button>
@@ -1097,7 +1097,7 @@ export default function LabsPage() {
                     </div>
                     <div className="labs-launch-art-meta">
                       <div>
-                        <p className="labs-eyebrow">Sacrificed / {timeAgo(selected.createdAtMs)}</p>
+                        <p className="labs-eyebrow">Legacy launch / {timeAgo(selected.createdAtMs)}</p>
                         <h1>{selected.name}</h1>
                         <p className="labs-launch-ticker">${selected.ticker}</p>
                       </div>
@@ -1184,13 +1184,13 @@ export default function LabsPage() {
           <>
             <section className="labs-page-head">
               <div className="labs-page-head-copy">
-                <p className="labs-eyebrow">LAUNCH BENCH / SUI TESTNET</p>
-                <h1>FTW Labs</h1>
-                <p className="labs-lede">Turn one NFT into a fixed-supply coin on a live curve. One NFT goes in, one million tokens come out, and the NFT is locked forever.</p>
+                <p className="labs-eyebrow">LEGACY LAUNCHES / SUI TESTNET</p>
+                <h1>FTW Labs archive</h1>
+                <p className="labs-lede">The original lock-forever launch board. Existing launches stay readable and tradeable. New NFT launches use VaultCurve, where holders get buyout and redemption exits.</p>
                 <div className="labs-page-actions">
-                  <button type="button" className="labs-btn labs-btn--acid" onClick={startLaunch}>Sacrifice an NFT <span>↗</span></button>
-                  <a className="labs-btn labs-btn--outline" href="#feed">Open the board</a>
-                  <a className="labs-btn labs-btn--outline" href="/vaultcurve">VaultCurve <span>↗</span></a>
+                  <a className="labs-btn labs-btn--acid" href="/vaultcurve/create">Tokenize on VaultCurve <span>↗</span></a>
+                  <a className="labs-btn labs-btn--outline" href="#feed">Open the legacy board</a>
+                  <a className="labs-btn labs-btn--outline" href="/vaultcurve">VaultCurve board <span>↗</span></a>
                 </div>
                 {lastTradeNote && <p className="labs-note">{lastTradeNote}</p>}
                 {lastLaunchDigest && !lastTradeNote && <p className="labs-note">Latest launch: <a href={EXPLORER_TX(lastLaunchDigest)} target="_blank" rel="noreferrer">tx {shortAddress(lastLaunchDigest)} ↗</a></p>}
@@ -1208,7 +1208,7 @@ export default function LabsPage() {
               <div className="labs-section-head">
                 <div>
                   <p className="labs-eyebrow">THE BOARD</p>
-                  <h2>Every sacrifice, ranked.</h2>
+                  <h2>Legacy launches, ranked.</h2>
                 </div>
                 <div className="labs-feed-controls">
                   <div className="labs-filters" role="tablist" aria-label="Filter launches">
@@ -1241,9 +1241,9 @@ export default function LabsPage() {
                 <div className="labs-empty-feed">
                   <div className="labs-empty-glyph" aria-hidden="true">Ø</div>
                   <div>
-                    <h3>{feed.length === 0 ? 'Nothing sacrificed yet.' : 'Nothing in this lane yet.'}</h3>
-                    <p className="labs-muted">{feed.length === 0 ? 'The first launch is the hardest. Put an NFT on the pyre.' : 'Try another filter, or be the next launch.'}</p>
-                    <button type="button" className="labs-btn labs-btn--acid" onClick={startLaunch}>Sacrifice an NFT</button>
+                    <h3>{feed.length === 0 ? 'No legacy launches yet.' : 'Nothing in this lane yet.'}</h3>
+                    <p className="labs-muted">{feed.length === 0 ? 'This archive lists the original lock-forever launches.' : 'Try another filter, or start a new launch on VaultCurve.'}</p>
+                    <a className="labs-btn labs-btn--acid" href="/vaultcurve/create">Tokenize on VaultCurve <span>↗</span></a>
                   </div>
                 </div>
               ) : (
@@ -1312,7 +1312,7 @@ export default function LabsPage() {
                 <h2>The NFT is the origin story.</h2>
               </div>
               <div className="labs-explainer-cols">
-                <p><strong>01 / Pick the object.</strong> A testnet PFP, a game item, a digital mistake. If your wallet holds it and the type can be stored, it can be sacrificed.</p>
+                <p><strong>01 / Pick the object.</strong> A testnet PFP, a game item, a digital collectible. The original launch format could lock any object a wallet held.</p>
                 <p><strong>02 / The curve opens.</strong> 1,000,000 tokens exist at launch. 800,000 sit in the curve. Buyers push the price up; sellers push it back down.</p>
                 <p><strong>03 / 40 SUI and it&apos;s over.</strong> At 40 SUI of net proceeds the curve closes and 200,000 tokens plus the raise are ready for the Cetus position.</p>
               </div>
