@@ -32,7 +32,7 @@ b9314dce854ac74f542da7bca8cd25a59348fc9f307db57183ad0a63b27d1e1d  ./app/local-up
 c95242228669ad29b4e71851a7bf6548849ed993c0b75d8b44d1dfce2c39dc7a  ./app/local-upgrade/main.tsx
 492bafda67407ac32fdc07477987779994103f17e9c228fba21acc102ecfba69  ./app/middleware.ts
 7ec41d178d4898416530a98f7d216054e00564c05beba63d7986e62c90b70a5f  ./app/package-lock.json
-70803716ecccab0875a32a340925b69faba65d6315c7b076dbb14f0bfd803534  ./app/package.json
+8028c622b9b75143a35841057ae069925ed85dc3499463cc7cb6a26da98257e0  ./app/package.json
 e410580febbf15b469eab4d64408eab3d5e43bdf29b1f5cb85b6da6fb9bc35b5  ./app/public/.well-known/ai-catalog.json
 e410580febbf15b469eab4d64408eab3d5e43bdf29b1f5cb85b6da6fb9bc35b5  ./app/public/.well-known/ard.json
 9f26b7638a19f696d98b9e8bd734ee88baf2172d828ea51ce3f84e5d52ae08f9  ./app/public/.well-known/claude-marketplace.json
@@ -183,6 +183,7 @@ ba2b0b8bb81af31683ba77ad4a5b755a788acf84c5a0107ce9ac6a3614416db5  ./app/scripts/
 8a34653ac093845ca43a313e40a977cbeab9768d79f4bf355ba3619e86935a24  ./app/scripts/room-sale-fixture.mjs
 f1c1ce15e33b0c3a4e6d57d1889709e6bca4398014e9419c56a5b6f1954ae814  ./app/scripts/room-security-regression.mjs
 854c1e7df3c10b9e9faafe2fa71e76f8fd1080d63e2d096d9c40d68d26efdd71  ./app/scripts/room-test.mjs
+09d41bb07334a24183ef0ee2447d532780edae06186b508f402d1ecbf671fe30  ./app/scripts/route-rewrites.test.mjs
 ad1a1a5c0f629e7e9f21d2bfe6ece46163e27c0c302c29e5d3bd783dbb41a1fe  ./app/scripts/safe-url.test.mjs
 4b7ed290cea2c71511ba9cc254cb59bfb60ab66a6a1894998e2719ec9e60dfab  ./app/scripts/security-monitor.mjs
 96aaf9d81d43d67621c74c2d23f405f5213fac18028a9a9b14c41fd2bf6ef587  ./app/scripts/security-smoke.mjs
@@ -372,7 +373,7 @@ e53515d69dbe42137fef60f49a8b78190398341b9b27183c90e16888f54f7c04  ./app/src/styl
 2b02130855ccceaae126a860db3dda154527eee71ba4180863643b6ebb35e08a  ./app/src/styles/studio.css
 16b986aa8119644363c310d9b820fa3d0a4878685b0e0144b869bac3488abc16  ./app/src/styles/theme.css
 5d36f142aeca74e9ecf0d217fd2bd5d6ffd6e9e5716ff4be6e0d94097cc43ce8  ./app/tsconfig.json
-fd02680ffcab9514fe2645eecff8c65f98d14929faa1b9efaf44273072e211af  ./app/vercel.json
+9907c566ce95e18fa5db1bedd6df3960e7de7f1a57be425ac7cfced2870581cb  ./app/vercel.json
 61935cf666eb2d27c261e5b459299a9eaabdd845b9942f57d0dbbf5095a14412  ./app/vite.config.ts
 5577d6d22a120761f7a6b527afb1d6bba4ae35f453cf52b09bfd074b4dbaa8cc  ./docs/fee-minimums.md
 584b28c584c5b4946428fbe12f23fd8bf1e323e2480579c6dbaad64070fed091  ./docs/self-host.md
