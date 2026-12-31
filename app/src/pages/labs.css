@@ -32,7 +32,7 @@
 .labs-root button, .labs-root input { font: inherit; }
 .labs-root :where(a) { color: var(--labs-acid); text-decoration: none; }
 .labs-root :where(a):hover { text-decoration: underline; }
-.labs-root h1, .labs-root h2, .labs-root h3, .labs-root p { margin: 0; }
+.labs-root h1, .labs-root h2, .labs-root h3, .labs-root p { margin: 0; color: inherit; }
 .labs-root main { display: block; color: var(--labs-ink); background: transparent !important; }
 
 .labs-ribbon {
@@ -392,7 +392,7 @@
 .labs-nft-option .labs-art { aspect-ratio: 1; }
 .labs-nft-option .labs-art > span { font-size: 52px; }
 .labs-nft-option > span { overflow: hidden; color: var(--labs-ink); font-size: 11px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
-.labs-nft-option small { overflow: hidden; color: var(--labs-faint); font: 8px/1.3 var(--labs-mono); text-overflow: ellipsis; white-space: nowrap; }
+.labs-nft-option small { overflow: hidden; color: var(--labs-muted); font: 8px/1.3 var(--labs-mono); text-overflow: ellipsis; white-space: nowrap; }
 .labs-empty-pick { display: grid; justify-items: start; gap: 9px; margin-top: 25px; padding: 22px; border: 1px dashed var(--labs-line-2); background: #1a130c; }
 .labs-empty-pick strong { font-size: 16px; }
 .labs-empty-pick .labs-btn { margin-top: 7px; }

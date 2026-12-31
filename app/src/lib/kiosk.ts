@@ -1,6 +1,6 @@
 import { SUI_GRAPHQL_URL } from '../config';
 import type { Transaction } from '@mysten/sui/transactions';
-import { normalizeMoveType, suiClient } from './sui';
+import { normalizeMoveType, normalizeOwned, suiClient } from './sui';
 
 export type KioskItem = {
   objectId: string;
@@ -51,7 +51,7 @@ async function fetchRoyaltyBps(itemType: string): Promise<number | null> {
   }
 }
 
-export async function fetchKioskItems(address: string): Promise<KioskItem[]> {
+export async function fetchKioskItems(address: string, includeRoyalty = true): Promise<KioskItem[]> {
   const royaltyCache = new Map<string, number | null>();
   const caps: any = await suiClient.listOwnedObjects({
     owner: address,
@@ -81,16 +81,17 @@ export async function fetchKioskItems(address: string): Promise<KioskItem[]> {
           objectId,
           include: { json: true, display: true },
         });
-        const name =
-          meta.object?.display?.data?.name ??
-          meta.object?.json?.name ??
-          `${objectId.slice(0, 8)}…`;
-        const image =
-          meta.object?.display?.data?.image_url ?? meta.object?.json?.image_url ?? undefined;
-        if (!royaltyCache.has(itemType)) {
+        const normalized = normalizeOwned({
+          ...(meta.object ?? {}),
+          objectId: String(meta.object?.objectId ?? objectId),
+          type: String(meta.object?.type ?? itemType),
+        });
+        const name = normalized.name || `${objectId.slice(0, 8)}…`;
+        const image = normalized.image || undefined;
+        if (includeRoyalty && !royaltyCache.has(itemType)) {
           royaltyCache.set(itemType, await fetchRoyaltyBps(itemType));
         }
-        const royaltyBps = royaltyCache.get(itemType) ?? undefined;
+        const royaltyBps = includeRoyalty ? (royaltyCache.get(itemType) ?? undefined) : undefined;
         out.push({
           objectId,
           itemType,

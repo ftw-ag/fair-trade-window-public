@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { fetchBundleCounts } from './dynamicFields';
 import { normalizeMoveType, normalizeOwned, suiClient } from './sui';
-import { isGenericTestNft, isVerifiedIssuer, issuerForType } from './issuers';
-import { isGameLantern, isBeast } from './sui';
+import { isGenericTestNft, issuerForType } from './issuers';
+import { isDebenNoteType, isKnownInventoryItemType, isSlabType } from './ownedItems';
 import type { OwnedItem } from './types';
 import { currencyForCoin } from './coinRegistry';
 
@@ -16,10 +16,8 @@ export type TokenOption = {
 };
 
 const isCoin = (item: OwnedItem) => item.type.includes('::coin::Coin<');
-const isDeben = (item: OwnedItem) => /::deben_auth::Note$/.test(item.type);
-const isSlab = (item: OwnedItem) => /::slab::Slab</.test(item.type);
 const rankOf = (item: OwnedItem) =>
-  isSlab(item) ? 0 : isDeben(item) ? 1 : isGenericTestNft(item.type) ? 2 : 3;
+  isSlabType(item.type) ? 0 : isDebenNoteType(item.type) ? 1 : isGenericTestNft(item.type) ? 2 : 3;
 
 /**
  * Owned objects for the collection and the trade picker.
@@ -63,8 +61,7 @@ export function useOwnedItems(address?: string, pageSize = 12, query = '', issue
       // Objects from earlier package versions share the module name but are a
       // different Move type; they cannot be deposited, bundled or burned by the
       // current package, so keep them out of every actionable surface.
-      const known = (item: OwnedItem) =>
-        isSlab(item) || isGenericTestNft(item.type) || isBeast(item.type) || isGameLantern(item.type) || (isDeben(item) && isVerifiedIssuer(item.type));
+      const known = (item: OwnedItem) => isKnownInventoryItemType(item.type);
       const current = permissionless ? owned : owned.filter(known);
       setLegacy(owned.length - owned.filter(known).length);
       const list = current
