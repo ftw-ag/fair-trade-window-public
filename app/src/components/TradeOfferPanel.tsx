@@ -14,6 +14,7 @@ type Props = {
   onPreview?: (item: TradeItem) => void;
   onAdd?: () => void;
   tokenOnAdd?: () => void;
+  tokenOnAdvanced?: () => void;
   tokenOnRemove?: (item: TradeItem) => void;
   tokenOnQuickAdjust?: (delta: number) => void;
   tokenFlash?: 'added' | 'removed' | 'changed';
@@ -22,6 +23,7 @@ type Props = {
 export default function TradeOfferPanel({
   title, accepted, total, unpriced, items, editable, maxItems,
   onRemove, onPreview, onAdd, tokenOnAdd, tokenOnRemove, tokenOnQuickAdjust, tokenFlash,
+  tokenOnAdvanced,
 }: Props) {
   return (
     <div className="side">
@@ -36,6 +38,7 @@ export default function TradeOfferPanel({
         items={items}
         editable={editable}
         onAdd={tokenOnAdd}
+        onAdvanced={tokenOnAdvanced}
         onRemove={tokenOnRemove}
         onQuickAdjust={tokenOnQuickAdjust}
         flash={tokenFlash}
