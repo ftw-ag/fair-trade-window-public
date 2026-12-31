@@ -66,6 +66,25 @@ export function normalizeRoomItem(value) {
       decimals: coin.decimals,
       ...(coin.fromBalance ? { fromBalance: true } : {}),
     };
+    if (coin.fund != null) {
+      const fund = coin.fund;
+      if (!fund || typeof fund !== 'object' || Array.isArray(fund)) return null;
+      if (fund.venue !== 'cetus') return null;
+      if (typeof fund.market !== 'string' || !/^[A-Za-z0-9_-]{1,32}$/.test(fund.market)) return null;
+      if (typeof fund.poolId !== 'string' || !/^0x[0-9a-fA-F]{64}$/.test(fund.poolId)) return null;
+      if (fund.inputType !== '0x2::sui::SUI') return null;
+      if (typeof fund.maxIn !== 'string' || !/^[1-9]\d{0,19}$/.test(fund.maxIn)) return null;
+      if (BigInt(fund.maxIn) > U64_MAX) return null;
+      if (!Number.isInteger(fund.slippageBps) || fund.slippageBps < 1 || fund.slippageBps > 5_000) return null;
+      item.coin.fund = {
+        venue: 'cetus',
+        market: fund.market.toLowerCase(),
+        poolId: fund.poolId.toLowerCase(),
+        inputType: fund.inputType,
+        maxIn: fund.maxIn,
+        slippageBps: fund.slippageBps,
+      };
+    }
   }
   return item;
 }

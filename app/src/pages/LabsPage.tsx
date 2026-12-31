@@ -1190,6 +1190,7 @@ export default function LabsPage() {
                 <div className="labs-page-actions">
                   <button type="button" className="labs-btn labs-btn--acid" onClick={startLaunch}>Sacrifice an NFT <span>↗</span></button>
                   <a className="labs-btn labs-btn--outline" href="#feed">Open the board</a>
+                  <a className="labs-btn labs-btn--outline" href="/vaultcurve">VaultCurve <span>↗</span></a>
                 </div>
                 {lastTradeNote && <p className="labs-note">{lastTradeNote}</p>}
                 {lastLaunchDigest && !lastTradeNote && <p className="labs-note">Latest launch: <a href={EXPLORER_TX(lastLaunchDigest)} target="_blank" rel="noreferrer">tx {shortAddress(lastLaunchDigest)} ↗</a></p>}

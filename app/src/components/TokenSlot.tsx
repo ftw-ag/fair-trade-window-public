@@ -6,6 +6,18 @@ import TokenInspectModal from './TokenInspectModal';
 import TokenVerificationBadge from './TokenVerificationBadge';
 import { useState } from 'react';
 
+function formatRawAmount(raw: string, decimals: number, digits = 4): string {
+  try {
+    const value = BigInt(raw);
+    const base = 10n ** BigInt(decimals);
+    const whole = value / base;
+    const fraction = (value % base).toString().padStart(decimals, '0').slice(0, digits).replace(/0+$/, '');
+    return `${whole.toLocaleString()}${fraction ? `.${fraction}` : ''}`;
+  } catch {
+    return raw;
+  }
+}
+
 type Props = {
   items: TradeItem[];
   editable: boolean;
@@ -20,6 +32,7 @@ export default function TokenSlot({ items, editable, flash, onAdd, onRemove, onQ
   useTokenRecognition();
   const [inspectOpen, setInspectOpen] = useState(false);
   const token = items.find((item) => item.coin);
+  const fund = token?.coin?.fund;
   const innerType = token?.type.match(/Coin<(.+)>/)?.[1] ?? token?.type ?? '';
   const verification = token ? tokenVerification(innerType) : null;
   return (
@@ -31,13 +44,19 @@ export default function TokenSlot({ items, editable, flash, onAdd, onRemove, onQ
             <TokenIcon symbol={(token.name.split(' ').pop() || 'TOKEN').toUpperCase()} verified={verification?.verified ?? false} />
             <span className="mono token-amount">{token.name}</span>
             {verification && <TokenVerificationBadge verification={verification} />}
-            {editable && onRemove && (
-              <button className="btn ghost small" onClick={() => onRemove(token)}>Remove</button>
-            )}
+          {editable && onRemove && (
+            <button className="btn ghost small" onClick={() => onRemove(token)}>Remove</button>
+          )}
+        </span>
+        {fund && (
+          <span className="token-fund">
+            Cetus-funded · max {formatRawAmount(fund.maxIn, 9)} SUI in
+            {' · '}{(fund.slippageBps / 100).toFixed(2)}% price guard
           </span>
-          <button type="button" className="btn ghost small token-inspect-trigger" onClick={() => setInspectOpen(true)}>Check token</button>
+        )}
+        <button type="button" className="btn ghost small token-inspect-trigger" onClick={() => setInspectOpen(true)}>Check token</button>
 
-          {editable && onQuickAdjust && (
+          {editable && onQuickAdjust && !fund && (
             <div className="token-quick">
               {[-10, -5, -1, 1, 5, 10].map((delta) => (
                 <button

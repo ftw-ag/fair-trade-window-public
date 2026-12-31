@@ -7,9 +7,26 @@ export type TradeItem = {
   serial?: number;
   mintedMs?: number;
   slabScore?: number;
-  coin?: { amount: string; decimals: number; fromBalance?: boolean };
+  coin?: {
+    amount: string;
+    decimals: number;
+    fromBalance?: boolean;
+    /** Optional Cetus-funded leg. These terms travel with the room item. */
+    fund?: CetusFundTerms;
+  };
   bundle?: number;
   unverified?: boolean;
+};
+
+export type CetusFundTerms = {
+  venue: 'cetus';
+  market: string;
+  poolId: string;
+  inputType: string;
+  /** Maximum SUI atoms the depositor will spend on the swap. */
+  maxIn: string;
+  /** Price limit in basis points from the pool price at deposit time. */
+  slippageBps: number;
 };
 
 export type OwnedItem = TradeItem & {
