@@ -330,7 +330,7 @@ f7451f582939b94a359383b5320a518dc1f8af3adefe9f727d234b781821ebb5  ./app/src/page
 d977b36281a0c3e03a588b5e01895160cae92f574b1cfd42b11ec6b35c43e519  ./app/src/pages/DocsPage.tsx
 2ac9b3df3995cab5e65087260b448fab6e183d4dc1e842eadd73b42981ac38f9  ./app/src/pages/ItemPage.tsx
 83255431277ea719877193a68aa5ce83a65a9b232c16c3a7e0a63092301444d4  ./app/src/pages/ItemPassportPage.tsx
-4b4706ede6651c64dbbff7ba9504fad47cf4e3751cf32890c7d76f3ada7f6dfb  ./app/src/pages/LabsPage.tsx
+977d382ea06e965d3dc0a70bfaa23ae39ce5dc85a7a68d58f47656aff938d49c  ./app/src/pages/LabsPage.tsx
 e5f7ca4eebe60e61a6a192ca51ba10dd8d164bf16346bae1e2ab5070015ae5b7  ./app/src/pages/MarketPage.tsx
 749cb99d11d79b78d022adbc9b58ac1b9ae14fb95e79e30a7c6eb366dcc46ded  ./app/src/pages/MultisigPage.tsx
 cecf8bff9233dc8199f867240e80cb7a26c440fef3fdfeed36534dfcd3d5ad39  ./app/src/pages/PrivacyPage.tsx
@@ -344,7 +344,7 @@ c56c1c8597f46d569cb0eeab0f2d64dfcb1df078062a43060c60d1606af92182  ./app/src/page
 768a413892978822c95ae2cd8f26368ceb683a7e10db316efc91f9400e236ba7  ./app/src/pages/collection.css
 ed146eb13b2413734fc60c8ed2bc93482af2aa5f30dfed5102d63067d0ed168e  ./app/src/pages/demo.css
 26a84946400a7b3ccf4af245eae975f48334c06056fabba41a75d44859aca9fe  ./app/src/pages/docs.css
-708f299adc946aeb322b167facc2fa7381070cf9570bb767ba3f77ad906e7c7d  ./app/src/pages/labs.css
+9a040e1d4147d7f35b3cb5d095ccf25fe0f8868cf5e64f420799a0f21107c1f6  ./app/src/pages/labs.css
 474976377aa3a84f22b31f8081c44415b72f1841821c36ccb93eb40cc72ddf6a  ./app/src/pages/passport.css
 770bbe7100fcdec63526419621fc1b2874427492301fb35bcc0e8b9e369936e6  ./app/src/pages/window.css
 8b70b4216ac4e260df27db17bef41c65778e5e66f8522c66884e96c763852803  ./app/src/styles.css

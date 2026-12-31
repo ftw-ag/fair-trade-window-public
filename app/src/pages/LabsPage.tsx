@@ -66,9 +66,9 @@ function timeAgo(ms: number): string {
 }
 
 function phaseLabel(phase: number): string {
-  if (phase === 0) return 'ON THE CURVE';
-  if (phase === 1) return 'CURVE CLOSED';
-  return 'LIVE ON CETUS';
+  if (phase === 0) return 'On the curve';
+  if (phase === 1) return 'Curve closed';
+  return 'Live on Cetus';
 }
 
 function phaseClass(phase: number): string {
@@ -146,7 +146,7 @@ function ConnectModal({ onClose }: { onClose: () => void }) {
       <div className="labs-panel labs-connect-panel" role="dialog" aria-modal="true" aria-label="Connect a Sui wallet" ref={ref}>
         <button type="button" className="labs-close" onClick={onClose} aria-label="Close wallet connection" data-autofocus>×</button>
         <p className="labs-eyebrow">CONNECT / SUI TESTNET</p>
-        <h2>PLUG IN.</h2>
+        <h2>Connect a wallet.</h2>
         <p className="labs-muted">Use a Sui wallet with testnet SUI. TEST WALLET is fastest for a fresh browser.</p>
         <WalletChoices />
       </div>
@@ -296,7 +296,7 @@ function LaunchModal({
         <button type="button" className="labs-close" onClick={closeIfIdle} aria-label="Close launch" disabled={busy !== 'idle'} data-autofocus>×</button>
         <div className="labs-modal-head">
           <p className="labs-eyebrow">SACRIFICE MODE / ONE NFT → 1,000,000 TOKENS</p>
-          <h2>{prepared ? 'FINISH THE SACRIFICE.' : 'PICK YOUR SACRIFICE.'}</h2>
+          <h2>{prepared ? 'Finish the sacrifice.' : 'Pick a sacrifice.'}</h2>
           <p className="labs-muted">
             The NFT goes into the launch contract permanently. There is no unlock, no reclaim, and no redemption.
           </p>
@@ -325,7 +325,7 @@ function LaunchModal({
                 onClick={() => { setSelectedId(''); setName(''); setError(''); }}
                 disabled={busy !== 'idle'}
               >
-                ← CHANGE NFT
+                ← Change NFT
               </button>
             </div>
           </div>
@@ -334,7 +334,7 @@ function LaunchModal({
             <div className="labs-pick-head">
               <span>YOUR INVENTORY</span>
               <button type="button" className="labs-text-btn" onClick={() => void refreshNfts()} disabled={nftsLoading || busy !== 'idle'}>
-                {nftsLoading ? 'READING…' : 'REFRESH'}
+                {nftsLoading ? 'Reading…' : 'Refresh'}
               </button>
             </div>
             {nftsError && <p className="labs-error" role="alert">{nftsError}</p>}
@@ -367,14 +367,14 @@ function LaunchModal({
                 <p>Nothing in your wallet or Kiosk can be sacrificed. Mint a free testnet NFT to try the full flow.</p>
                 {!IS_MAINNET && (
                   <button type="button" className="labs-btn labs-btn--outline" onClick={() => void mintTestNft()} disabled={busy !== 'idle'}>
-                    {busy === 'minting' ? 'MINTING…' : 'MINT A TEST NFT'}
+                    {busy === 'minting' ? 'Minting…' : 'Mint a test NFT'}
                   </button>
                 )}
               </div>
             )}
             {nfts.length > 0 && !IS_MAINNET && (
               <button type="button" className="labs-text-btn labs-mint-more" onClick={() => void mintTestNft()} disabled={busy !== 'idle'}>
-                {busy === 'minting' ? 'MINTING…' : '+ MINT A TEST NFT'}
+                {busy === 'minting' ? 'Minting…' : '+ Mint a test NFT'}
               </button>
             )}
           </>
@@ -403,7 +403,7 @@ function LaunchModal({
               onClick={() => void launch()}
               disabled={busy !== 'idle' || !selected}
             >
-              {busy === 'publishing' ? 'PUBLISHING COIN…' : busy === 'launching' ? 'LOCKING FOREVER…' : prepared ? 'RETRY LOCK' : 'SACRIFICE & LAUNCH'}
+              {busy === 'publishing' ? 'Publishing coin…' : busy === 'launching' ? 'Locking forever…' : prepared ? 'Retry lock' : 'Sacrifice & launch'}
             </button>
           </div>
         )}
@@ -569,9 +569,9 @@ function TradePanel({
     return (
       <aside className="labs-trade-panel">
         <p className="labs-eyebrow">TRADE</p>
-        <h2>PLUG IN TO APE.</h2>
+        <h2>Connect to trade.</h2>
         <p className="labs-muted">Connect a Sui wallet to buy or sell on the curve.</p>
-        <button type="button" className="labs-btn labs-btn--acid labs-btn--big" onClick={onConnect}>CONNECT WALLET</button>
+        <button type="button" className="labs-btn labs-btn--acid labs-btn--big" onClick={onConnect}>Connect wallet</button>
       </aside>
     );
   }
@@ -580,8 +580,8 @@ function TradePanel({
     <aside className="labs-trade-panel" aria-label="Trade launch">
       {!closed && (
         <div className="labs-side-tabs" role="tablist" aria-label="Trade side">
-          <button type="button" role="tab" aria-selected={side === 'buy'} className={side === 'buy' ? 'is-active' : ''} onClick={() => { setSide('buy'); setError(''); setNote(''); }}>BUY</button>
-          <button type="button" role="tab" aria-selected={side === 'sell'} className={side === 'sell' ? 'is-active' : ''} onClick={() => { setSide('sell'); setError(''); setNote(''); }}>SELL</button>
+          <button type="button" role="tab" aria-selected={side === 'buy'} className={side === 'buy' ? 'is-active' : ''} onClick={() => { setSide('buy'); setError(''); setNote(''); }}>Buy</button>
+          <button type="button" role="tab" aria-selected={side === 'sell'} className={side === 'sell' ? 'is-active' : ''} onClick={() => { setSide('sell'); setError(''); setNote(''); }}>Sell</button>
         </div>
       )}
 
@@ -595,7 +595,7 @@ function TradePanel({
                 <p className="labs-muted">
                   {formatMilliTokens(launch.migration.baseUsed, 0)} ${launch.ticker} and {formatMist(launch.migration.quoteUsed, 4)} SUI are locked in a full-range Cetus position.
                 </p>
-                <a className="labs-btn labs-btn--outline labs-btn--small" href={EXPLORER_OBJECT(launch.migration.poolId)} target="_blank" rel="noreferrer">VIEW CETUS POOL ↗</a>
+                <a className="labs-btn labs-btn--outline labs-btn--small" href={EXPLORER_OBJECT(launch.migration.poolId)} target="_blank" rel="noreferrer">View Cetus pool ↗</a>
               </>
             ) : (
               <p className="labs-muted">The Cetus position is locked. Waiting for its migration receipt to index…</p>
@@ -610,7 +610,7 @@ function TradePanel({
               {formatMilliTokens(launch.lpReserve, 0)} tokens and {formatMist(launch.curveQuote, 4)} SUI are reserved for the Cetus position. Any wallet can trigger the migration; the funds can only go into the locked position.
             </p>
             <button type="button" className="labs-btn labs-btn--acid labs-btn--big" onClick={() => void migrate()} disabled={busy}>
-              {busy ? 'MIGRATING…' : account ? 'MIGRATE TO CETUS' : 'CONNECT TO MIGRATE'}
+              {busy ? 'Migrating…' : account ? 'Migrate to Cetus' : 'Connect to migrate'}
             </button>
           </div>
         )
@@ -642,7 +642,7 @@ function TradePanel({
           )}
           {buyQuoteResult.error && <p className="labs-error" role="alert">{buyQuoteResult.error}</p>}
           <button type="button" className="labs-btn labs-btn--acid labs-btn--big" onClick={() => void trade()} disabled={busy || !buyQuoteResult.quote}>
-            {busy ? 'SENDING…' : `BUY $${launch.ticker}`}
+            {busy ? 'Sending…' : `Buy $${launch.ticker}`}
           </button>
         </>
       ) : (
@@ -661,7 +661,7 @@ function TradePanel({
                 placeholder="0.00"
                 aria-label={`${launch.ticker} to sell`}
               />
-              <button type="button" className="labs-max" onClick={() => setSellInput(rawToDecimal(balance, 9, 9))} disabled={balance <= 0n}>MAX</button>
+              <button type="button" className="labs-max" onClick={() => setSellInput(rawToDecimal(balance, 9, 9))} disabled={balance <= 0n}>Max</button>
             </div>
           </label>
           <div className="labs-quote-row">
@@ -674,7 +674,7 @@ function TradePanel({
           </div>
           {sellQuoteResult.error && <p className="labs-error" role="alert">{sellQuoteResult.error}</p>}
           <button type="button" className="labs-btn labs-btn--acid labs-btn--big" onClick={() => void trade()} disabled={busy || !sellQuoteResult.quote || coinsLoading}>
-            {busy ? 'SENDING…' : `SELL $${launch.ticker}`}
+            {busy ? 'Sending…' : `Sell $${launch.ticker}`}
           </button>
         </>
       )}
@@ -740,7 +740,7 @@ export default function LabsPage() {
 
   useEffect(() => {
     const previous = document.title;
-    document.title = 'FTW Labs — One NFT. One million tokens.';
+    document.title = 'FTW Labs — FTW.AG';
     const onPop = () => setSelectedId(launchIdFromPath());
     window.addEventListener('popstate', onPop);
     return () => {
@@ -833,25 +833,19 @@ export default function LabsPage() {
 
   return (
     <div className="labs-root">
-      <div className="labs-ribbon" role="region" aria-label="FTW Labs">
-        <span className="labs-ribbon-brand"><BeakerIcon size={13} /> FTW LABS</span><i />
-        <span>ONE NFT → 1,000,000 TOKENS</span><i />
-        <span>LOCKED FOREVER</span><i />
-        <span>SUI TESTNET PREVIEW</span>
-      </div>
       <main>
         {selectedId ? (
           <section className="labs-launch-view">
-            <button type="button" className="labs-back" onClick={goHome}>← THE FEED</button>
+            <button type="button" className="labs-back" onClick={goHome}>← The feed</button>
             {!selected && feedLoading ? (
-              <div className="labs-loading">READING THE CHAIN…</div>
+              <div className="labs-loading">Reading the chain…</div>
             ) : !selected ? (
               <div className="labs-not-found">
                 <p className="labs-eyebrow">NOT FOUND</p>
                 <h1>That sacrifice isn&apos;t here.</h1>
                 <p className="labs-muted">It may still be indexing. Give it a second, or go back to the feed.</p>
                 {feedError && <p className="labs-error labs-error--box" role="alert">{feedError}</p>}
-                <button type="button" className="labs-btn labs-btn--acid" onClick={goHome}>BACK TO THE FEED</button>
+                <button type="button" className="labs-btn labs-btn--acid" onClick={goHome}>Back to the feed</button>
               </div>
             ) : (
               <>
@@ -867,17 +861,17 @@ export default function LabsPage() {
                     </div>
                     <div className="labs-launch-art-meta">
                       <div>
-                        <p className="labs-eyebrow">SACRIFICED / {timeAgo(selected.createdAtMs).toUpperCase()}</p>
+                        <p className="labs-eyebrow">Sacrificed / {timeAgo(selected.createdAtMs)}</p>
                         <h1>{selected.name}</h1>
                         <p className="labs-launch-ticker">${selected.ticker}</p>
                       </div>
-                      <div className="labs-locked-stamp">LOCKED<br />FOREVER</div>
+                      <div className="labs-locked-stamp">Locked forever</div>
                     </div>
                     <div className="labs-launch-creator">
                       <span>CREATOR</span>
                       <code>{shortAddress(selected.creator)}</code>
                       <span className="labs-dot-sep">·</span>
-                      <a href={`${EXPLORER_OBJECT(selected.id)}`} target="_blank" rel="noreferrer">OBJECT ↗</a>
+                      <a href={`${EXPLORER_OBJECT(selected.id)}`} target="_blank" rel="noreferrer">Object ↗</a>
                     </div>
                   </article>
 
@@ -906,7 +900,7 @@ export default function LabsPage() {
                     <div className="labs-panel-head">
                       <div>
                         <p className="labs-eyebrow">ON-CHAIN TAPE</p>
-                        <h2>RECENT TRADES</h2>
+                        <h2>Recent trades</h2>
                       </div>
                       <span className="labs-live-label"><i /> LIVE</span>
                     </div>
@@ -933,7 +927,7 @@ export default function LabsPage() {
                   </div>
                   <div className="labs-panel labs-mechanism">
                     <p className="labs-eyebrow">THE MECHANISM</p>
-                    <h2>ONE WAY IN.</h2>
+                    <h2>One way in.</h2>
                     <ul>
                       <li><b>0</b><span>NFT redemption paths. It stays inside the launch forever.</span></li>
                       <li><b>800,000</b><span>tokens sold on the curve. The other 200,000 wait for graduation.</span></li>
@@ -948,66 +942,55 @@ export default function LabsPage() {
           </section>
         ) : (
           <>
-            <section className="labs-hero">
-              <div className="labs-hero-glow" aria-hidden="true" />
-              <div className="labs-hero-copy">
-                <p className="labs-eyebrow">THE FTW LAUNCH BENCH FOR THINGS YOU OWN</p>
-                <h1>ONE NFT.<br /><em>ONE MILLION</em><br />TOKENS.</h1>
-                <p className="labs-lede">Lock the NFT forever. Launch a fixed-supply coin on a live curve. No presale. No team bag. No way back.</p>
-                <div className="labs-hero-actions">
-                  <button type="button" className="labs-btn labs-btn--acid labs-btn--hero" onClick={startLaunch}>SACRIFICE AN NFT <span>↗</span></button>
-                  <a className="labs-hero-link" href="#feed">SEE THE FEED <span>↓</span></a>
+            <section className="labs-page-head">
+              <div className="labs-page-head-copy">
+                <p className="labs-eyebrow">LAUNCH BENCH / SUI TESTNET</p>
+                <h1>FTW Labs</h1>
+                <p className="labs-lede">Turn one NFT into a fixed-supply coin on a live curve. One NFT goes in, one million tokens come out, and the NFT is locked forever.</p>
+                <div className="labs-page-actions">
+                  <button type="button" className="labs-btn labs-btn--acid" onClick={startLaunch}>Sacrifice an NFT <span>↗</span></button>
+                  <a className="labs-btn labs-btn--outline" href="#feed">See the feed</a>
                 </div>
                 {lastTradeNote && <p className="labs-note">{lastTradeNote}</p>}
                 {lastLaunchDigest && !lastTradeNote && <p className="labs-note">Latest launch: <a href={EXPLORER_TX(lastLaunchDigest)} target="_blank" rel="noreferrer">tx {shortAddress(lastLaunchDigest)} ↗</a></p>}
               </div>
-              <div className="labs-ticket" aria-label="The FTW Labs rule">
-                <div className="labs-ticket-top"><span>THE LAB RULE</span><span>01 / 01</span></div>
-                <div className="labs-ticket-main">
-                  <span className="labs-ticket-small">1 NFT</span>
-                  <span className="labs-ticket-arrow">→</span>
-                  <strong>1,000,000</strong>
-                  <span className="labs-ticket-unit">TOKENS</span>
-                </div>
-                <div className="labs-ticket-foot"><span>LOCKED FOREVER</span><span>FTW.AG / LABS</span></div>
-              </div>
             </section>
 
-            <div className="labs-proof-strip">
-              <span><b>1,000,000</b> FIXED SUPPLY</span>
-              <span><b>80%</b> CURVE INVENTORY</span>
-              <span><b>1%</b> CURVE FEE</span>
-              <span><b>0</b> UNLOCK FUNCTIONS</span>
+            <div className="labs-proof-strip" aria-label="Launch rules">
+              <span><b>1,000,000</b> Fixed supply</span>
+              <span><b>80%</b> Curve inventory</span>
+              <span><b>1%</b> Curve fee</span>
+              <span><b>40 SUI</b> Graduation</span>
             </div>
 
             <section id="feed" className="labs-feed-section">
               <div className="labs-section-head">
                 <div>
-                  <p className="labs-eyebrow">LIVE FROM THE CURVE</p>
-                  <h2>WHAT JUST GOT<br /><em>SACRIFICED.</em></h2>
+                  <p className="labs-eyebrow">ON-CHAIN FEED</p>
+                  <h2>Live launches</h2>
                 </div>
                 <div className="labs-feed-controls">
                   <div className="labs-filters" role="tablist" aria-label="Filter launches">
                     {(['all', 'live', 'graduated', 'cetus'] as FeedFilter[]).map((value) => (
                       <button key={value} type="button" role="tab" aria-selected={filter === value} className={filter === value ? 'is-active' : ''} onClick={() => setFilter(value)}>
-                        {value === 'all' ? 'ALL' : value === 'live' ? 'ON THE CURVE' : value === 'graduated' ? 'CURVE CLOSED' : 'ON CETUS'}
+                        {value === 'all' ? 'All' : value === 'live' ? 'On the curve' : value === 'graduated' ? 'Curve closed' : 'On Cetus'}
                       </button>
                     ))}
                   </div>
-                  <button type="button" className="labs-text-btn" onClick={() => void loadFeed()} disabled={feedLoading}>{feedLoading ? 'SYNCING…' : 'SYNC'}</button>
+                  <button type="button" className="labs-text-btn" onClick={() => void loadFeed()} disabled={feedLoading}>{feedLoading ? 'Syncing…' : 'Sync'}</button>
                 </div>
               </div>
 
               {feedError && <div className="labs-error labs-error--box" role="alert">{feedError}</div>}
               {feedLoading && feed.length === 0 ? (
-                <div className="labs-loading">READING THE CHAIN…</div>
+                <div className="labs-loading">Reading the chain…</div>
               ) : filtered.length === 0 ? (
                 <div className="labs-empty-feed">
                   <div className="labs-empty-glyph" aria-hidden="true">Ø</div>
                   <div>
-                    <h3>{feed.length === 0 ? 'NOTHING SACRIFICED YET.' : 'NOTHING IN THIS LANE YET.'}</h3>
+                    <h3>{feed.length === 0 ? 'Nothing sacrificed yet.' : 'Nothing in this lane yet.'}</h3>
                     <p className="labs-muted">{feed.length === 0 ? 'The first launch is the hardest. Put an NFT on the pyre.' : 'Try another filter, or be the next launch.'}</p>
-                    <button type="button" className="labs-btn labs-btn--acid" onClick={startLaunch}>SACRIFICE AN NFT</button>
+                    <button type="button" className="labs-btn labs-btn--acid" onClick={startLaunch}>Sacrifice an NFT</button>
                   </div>
                 </div>
               ) : (
@@ -1032,7 +1015,7 @@ export default function LabsPage() {
                             <div><span>RAISED</span><strong>{formatMist(launch.curveQuote, 3)} SUI</strong></div>
                           </div>
                           <div className="labs-progress"><i style={{ width: `${progress}%` }} /></div>
-                          <div className="labs-card-foot"><span>{progress.toFixed(1)}% of curve</span><span>VIEW ↗</span></div>
+                          <div className="labs-card-foot"><span>{progress.toFixed(1)}% of curve</span><span>View ↗</span></div>
                         </div>
                       </button>
                     );
@@ -1043,8 +1026,8 @@ export default function LabsPage() {
 
             <section className="labs-explainer">
               <div>
-                <p className="labs-eyebrow">NO ROADMAP. JUST A CURVE.</p>
-                <h2>THE NFT IS THE<br /><em>ORIGIN STORY.</em></h2>
+                <p className="labs-eyebrow">HOW IT WORKS</p>
+                <h2>The NFT is the origin story.</h2>
               </div>
               <div className="labs-explainer-cols">
                 <p><strong>01 / Pick the object.</strong> A testnet PFP, a game item, a digital mistake. If your wallet holds it and the type can be stored, it can be sacrificed.</p>
@@ -1054,7 +1037,7 @@ export default function LabsPage() {
             </section>
           </>
         )}
-        <p className="labs-beta-note"><BeakerIcon size={13} /> FTW LABS · TESTNET EXPERIMENT · UNAUDITED · CETUS MIGRATION ENABLED</p>
+        <p className="labs-beta-note"><BeakerIcon size={13} /> FTW Labs · Testnet experiment · Unaudited · Cetus migration enabled</p>
       </main>
       {connectOpen && <ConnectModal onClose={() => setConnectOpen(false)} />}
       {launchOpen && account && (
