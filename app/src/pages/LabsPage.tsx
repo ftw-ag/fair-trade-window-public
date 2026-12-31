@@ -77,6 +77,100 @@ function phaseClass(phase: number): string {
   return 'is-migrated';
 }
 
+type BoardSort = 'hot' | 'new' | 'almost' | 'raised';
+
+type LaunchActivity = {
+  tradeCount: number;
+  traders: number;
+  lastAtMs: number;
+  lastIsBuy: boolean | null;
+  recentBuys: number;
+  momentum: number;
+};
+
+const GRADUATION_RAISE_MIST = 40_000_000_000n;
+const ACTIVITY_WINDOW_MS = 15 * 60_000;
+
+/** Group trades per launch and derive the signals the board sorts on. */
+function foldActivity(trades: MilliTrade[], now: number): Map<string, LaunchActivity> {
+  const activities = new Map<string, LaunchActivity>();
+  const traders = new Map<string, Set<string>>();
+  for (const trade of trades) {
+    let activity = activities.get(trade.launchId);
+    if (!activity) {
+      activity = { tradeCount: 0, traders: 0, lastAtMs: 0, lastIsBuy: null, recentBuys: 0, momentum: 0 };
+      activities.set(trade.launchId, activity);
+      traders.set(trade.launchId, new Set());
+    }
+    activity.tradeCount += 1;
+    const seen = traders.get(trade.launchId)!;
+    if (!seen.has(trade.trader)) {
+      seen.add(trade.trader);
+      activity.traders += 1;
+    }
+    if (trade.atMs > activity.lastAtMs) {
+      activity.lastAtMs = trade.atMs;
+      activity.lastIsBuy = trade.isBuy;
+    }
+    if (now - trade.atMs <= ACTIVITY_WINDOW_MS && trade.isBuy) activity.recentBuys += 1;
+  }
+  for (const activity of activities.values()) {
+    const age = now - activity.lastAtMs;
+    const recency = age < 60_000 ? 300 : age < 5 * 60_000 ? 180 : age < 60 * 60_000 ? 80 : 0;
+    activity.momentum =
+      activity.recentBuys * 40 + Math.min(activity.traders, 25) * 4 + Math.min(activity.tradeCount, 200) * 0.5 + recency;
+  }
+  return activities;
+}
+
+function raisedMist(launch: MilliLaunch): bigint {
+  return launch.phase === 2 && launch.migration ? launch.migration.quoteUsed : launch.curveQuote;
+}
+
+function sortBoard(
+  launches: MilliLaunch[],
+  sort: BoardSort,
+  activities: Map<string, LaunchActivity>,
+): MilliLaunch[] {
+  const momentum = (launch: MilliLaunch) => activities.get(launch.id)?.momentum ?? 0;
+  const settledAt = (launch: MilliLaunch) =>
+    launch.migration?.atMs || launch.completedAtMs || launch.createdAtMs;
+  return [...launches].sort((a, b) => {
+    if (sort === 'new') return b.createdAtMs - a.createdAtMs;
+    if (sort === 'raised') return Number(raisedMist(b) - raisedMist(a)) || b.createdAtMs - a.createdAtMs;
+    const liveA = a.phase === 0 ? 0 : 1;
+    const liveB = b.phase === 0 ? 0 : 1;
+    if (liveA !== liveB) return liveA - liveB;
+    if (sort === 'almost') {
+      return milliProgressBps(b) - milliProgressBps(a) || b.createdAtMs - a.createdAtMs;
+    }
+    if (liveA === 0) {
+      const delta = momentum(b) - momentum(a);
+      if (delta !== 0) return delta;
+      return milliProgressBps(b) - milliProgressBps(a) || b.createdAtMs - a.createdAtMs;
+    }
+    return settledAt(b) - settledAt(a) || b.createdAtMs - a.createdAtMs;
+  });
+}
+
+function launchFlags(launch: MilliLaunch, activity: LaunchActivity | undefined, now: number): string[] {
+  if (launch.phase !== 0) return [];
+  const flags: string[] = [];
+  if (now - launch.createdAtMs < 60 * 60_000) flags.push('New');
+  if ((activity?.recentBuys ?? 0) >= 3) flags.push('Hot');
+  if (milliProgressBps(launch) >= 8_000) flags.push('Almost');
+  return flags;
+}
+
+function activityLabel(launch: MilliLaunch, activity: LaunchActivity | undefined): string {
+  if (launch.phase === 2) return 'Migrated to Cetus';
+  if (!activity || activity.tradeCount === 0) {
+    return launch.phase === 1 ? 'Curve complete' : 'Waiting for the first buy';
+  }
+  if (launch.phase === 1) return `Curve closed ${timeAgo(launch.completedAtMs)}`;
+  return `Last ${activity.lastIsBuy ? 'buy' : 'sell'} ${timeAgo(activity.lastAtMs)}`;
+}
+
 function friendlyTradeError(error: unknown): string {
   const message = error instanceof Error ? error.message : String(error);
   if (/ETooLittleOut|abort.*13|code.?13/i.test(message)) return 'The price moved past your slippage guard. Nothing was filled. Refresh and try again.';
@@ -701,6 +795,123 @@ function TradePanel({
   );
 }
 
+function SpotlightCard({
+  launch,
+  activity,
+  onOpen,
+}: {
+  launch: MilliLaunch;
+  activity: LaunchActivity | undefined;
+  onOpen: (id: string) => void;
+}) {
+  const progress = Math.min(100, milliProgressBps(launch) / 100);
+  const raised = raisedMist(launch);
+  const remaining = GRADUATION_RAISE_MIST > raised ? GRADUATION_RAISE_MIST - raised : 0n;
+  const live = launch.phase === 0;
+  const flags = launchFlags(launch, activity, Date.now());
+  const kicker = live ? 'Live now' : launch.phase === 2 ? 'Latest on Cetus' : 'Latest launch';
+  const raceLabel = live
+    ? remaining > 0n
+      ? `${formatMist(remaining, 3)} SUI to graduation`
+      : 'Curve complete · ready for Cetus'
+    : launch.phase === 2
+      ? 'Curve complete · locked on Cetus'
+      : 'Curve complete · ready for Cetus';
+  const eventLabel =
+    activity && activity.tradeCount > 0
+      ? `Last ${activity.lastIsBuy ? 'buy' : 'sell'} ${timeAgo(activity.lastAtMs)} · ${activity.tradeCount} trade${activity.tradeCount === 1 ? '' : 's'}`
+      : live
+        ? 'No trades yet. Be first on the curve.'
+        : 'Traded on the curve';
+  return (
+    <article className="labs-spotlight">
+      <button
+        type="button"
+        className="labs-spotlight-art"
+        onClick={() => onOpen(launch.id)}
+      >
+        <Art image={launch.image} name={launch.name} />
+        <span className="sr-only">Open {launch.name}</span>
+        <span className={`labs-status ${phaseClass(launch.phase)}`}><i />{phaseLabel(launch.phase)}</span>
+        <span className="labs-card-seq">#{String(launch.sequence).padStart(4, '0')}</span>
+        <span className="labs-card-age">{timeAgo(launch.createdAtMs)}</span>
+      </button>
+      <div className="labs-spotlight-body">
+        <div className="labs-spotlight-top">
+          <p className="labs-eyebrow">{kicker}</p>
+          {flags.map((flag) => (
+            <span key={flag} className={`labs-flag labs-flag--${flag.toLowerCase()}`}>{flag}</span>
+          ))}
+        </div>
+        <div>
+          <h2 className="labs-spotlight-name">{launch.name}</h2>
+          <p className="labs-spotlight-ticker">${launch.ticker}</p>
+        </div>
+        <div className="labs-spotlight-race">
+          <div className="labs-spotlight-race-head">
+            <span>Curve progress</span>
+            <strong>{progress.toFixed(1)}%</strong>
+          </div>
+          <div className="labs-progress labs-progress--lg"><i style={{ width: `${progress}%` }} /></div>
+          <p className="labs-spotlight-race-foot">{raceLabel}</p>
+        </div>
+        <div className="labs-spotlight-stats">
+          <div><span>Raised</span><strong>{formatMist(raised, 3)} SUI</strong></div>
+          <div><span>FDV</span><strong>{formatMist(milliFdvMist(launch), 2)} SUI</strong></div>
+          <div><span>Trades</span><strong>{activity?.tradeCount ?? 0}</strong></div>
+        </div>
+        <p className="labs-spotlight-activity"><i aria-hidden="true" />{eventLabel}</p>
+        <div className="labs-spotlight-actions">
+          <button type="button" className="labs-btn labs-btn--acid" onClick={() => onOpen(launch.id)}>
+            {live ? `Buy $${launch.ticker}` : 'Open launch'} <span aria-hidden="true">↗</span>
+          </button>
+          <span className="labs-spotlight-meta">#{String(launch.sequence).padStart(4, '0')} · {shortAddress(launch.creator)}</span>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function LiveTape({
+  rows,
+  onOpen,
+}: {
+  rows: { trade: MilliTrade; launch: MilliLaunch }[];
+  onOpen: (id: string) => void;
+}) {
+  return (
+    <aside className="labs-tape" aria-label="Recent trades">
+      <div className="labs-tape-head">
+        <div>
+          <p className="labs-eyebrow">THE TAPE</p>
+          <h3>Latest trades</h3>
+        </div>
+        <span className="labs-live-label"><i />Live</span>
+      </div>
+      {rows.length === 0 ? (
+        <p className="labs-tape-empty">No trades yet. The tape lights up on the first buy.</p>
+      ) : (
+        <ol className="labs-tape-list">
+          {rows.map(({ trade, launch }, index) => (
+            <li key={`${trade.launchId}-${trade.atMs}-${index}`}>
+              <button type="button" className="labs-tape-row" onClick={() => onOpen(launch.id)}>
+                <span className={`labs-tape-side ${trade.isBuy ? 'is-buy' : 'is-sell'}`} aria-hidden="true">
+                  {trade.isBuy ? '↑' : '↓'}
+                </span>
+                <span className="labs-tape-main">
+                  <strong>{trade.isBuy ? 'Buy' : 'Sell'} ${launch.ticker}</strong>
+                  <span>{formatMilliTokens(trade.baseAmount, 0)} tokens · {formatMist(trade.quoteGross, 3)} SUI</span>
+                </span>
+                <span className="labs-tape-age">{timeAgo(trade.atMs)}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+      )}
+    </aside>
+  );
+}
+
 export default function LabsPage() {
   const { account } = useWallet();
   const [feed, setFeed] = useState<MilliLaunch[]>([]);
@@ -709,6 +920,7 @@ export default function LabsPage() {
   const [feedError, setFeedError] = useState('');
   const [selectedId, setSelectedId] = useState<string | null>(launchIdFromPath);
   const [filter, setFilter] = useState<FeedFilter>('all');
+  const [sort, setSort] = useState<BoardSort>('hot');
   const [connectOpen, setConnectOpen] = useState(false);
   const [launchOpen, setLaunchOpen] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
@@ -761,6 +973,30 @@ export default function LabsPage() {
     if (filter === 'cetus') return feed.filter((launch) => launch.phase === 2);
     return feed;
   }, [feed, filter]);
+  const activity = useMemo(() => foldActivity(trades, Date.now()), [trades]);
+  const ranked = useMemo(() => sortBoard(filtered, sort, activity), [filtered, sort, activity]);
+  const tape = useMemo(() => {
+    const byId = new Map(feed.map((launch) => [launch.id, launch]));
+    return [...trades]
+      .filter((trade) => byId.has(trade.launchId))
+      .sort((a, b) => b.atMs - a.atMs)
+      .slice(0, 12)
+      .map((trade) => ({ trade, launch: byId.get(trade.launchId)! }));
+  }, [feed, trades]);
+  const spotlight = useMemo(() => {
+    const live = feed.filter((launch) => launch.phase === 0);
+    if (live.length > 0) return sortBoard(live, 'hot', activity)[0];
+    return sortBoard(feed, 'hot', activity)[0] ?? null;
+  }, [feed, activity]);
+  const counts = useMemo(
+    () => ({
+      all: feed.length,
+      live: feed.filter((launch) => launch.phase === 0).length,
+      graduated: feed.filter((launch) => launch.phase === 1).length,
+      cetus: feed.filter((launch) => launch.phase === 2).length,
+    }),
+    [feed],
+  );
   const recentTrades = useMemo(
     () => selected ? trades.filter((trade) => trade.launchId === selected.id).slice(0, 14) : [],
     [selected, trades],
@@ -886,7 +1122,11 @@ export default function LabsPage() {
 
                 <div className="labs-stat-grid">
                   <Stat label="FDV" value={`${formatMist(milliFdvMist(selected), 2)} SUI`} hint="price × 1,000,000 supply" />
-                  <Stat label="CURVE RAISED" value={`${formatMist(selected.curveQuote, 4)} SUI`} hint={`${milliPriceSui(selected).toFixed(7)} SUI / token`} />
+                  <Stat
+                    label={selected.phase === 2 ? 'TOTAL RAISED' : 'CURVE RAISED'}
+                    value={`${formatMist(raisedMist(selected), 4)} SUI`}
+                    hint={`${milliPriceSui(selected).toFixed(7)} SUI / token`}
+                  />
                   <Stat label="TOKENS SOLD" value={formatMilliTokens(800_000_000_000_000n - selected.curveBase, 0)} hint={`${(milliProgressBps(selected) / 100).toFixed(2)}% of the 800,000 curve`} />
                   <Stat
                     label={selected.phase === 2 ? 'CETUS LP' : 'LP RESERVE'}
@@ -949,34 +1189,46 @@ export default function LabsPage() {
                 <p className="labs-lede">Turn one NFT into a fixed-supply coin on a live curve. One NFT goes in, one million tokens come out, and the NFT is locked forever.</p>
                 <div className="labs-page-actions">
                   <button type="button" className="labs-btn labs-btn--acid" onClick={startLaunch}>Sacrifice an NFT <span>↗</span></button>
-                  <a className="labs-btn labs-btn--outline" href="#feed">See the feed</a>
+                  <a className="labs-btn labs-btn--outline" href="#feed">Open the board</a>
                 </div>
                 {lastTradeNote && <p className="labs-note">{lastTradeNote}</p>}
                 {lastLaunchDigest && !lastTradeNote && <p className="labs-note">Latest launch: <a href={EXPLORER_TX(lastLaunchDigest)} target="_blank" rel="noreferrer">tx {shortAddress(lastLaunchDigest)} ↗</a></p>}
               </div>
             </section>
 
-            <div className="labs-proof-strip" aria-label="Launch rules">
-              <span><b>1,000,000</b> Fixed supply</span>
-              <span><b>80%</b> Curve inventory</span>
-              <span><b>1%</b> Curve fee</span>
-              <span><b>40 SUI</b> Graduation</span>
-            </div>
+            {feed.length > 0 && spotlight && (
+              <section className="labs-home-live" aria-label="Live launch board">
+                <SpotlightCard launch={spotlight} activity={activity.get(spotlight.id)} onOpen={openLaunch} />
+                <LiveTape rows={tape} onOpen={openLaunch} />
+              </section>
+            )}
 
             <section id="feed" className="labs-feed-section">
               <div className="labs-section-head">
                 <div>
-                  <p className="labs-eyebrow">ON-CHAIN FEED</p>
-                  <h2>Live launches</h2>
+                  <p className="labs-eyebrow">THE BOARD</p>
+                  <h2>Every sacrifice, ranked.</h2>
                 </div>
                 <div className="labs-feed-controls">
                   <div className="labs-filters" role="tablist" aria-label="Filter launches">
                     {(['all', 'live', 'graduated', 'cetus'] as FeedFilter[]).map((value) => (
                       <button key={value} type="button" role="tab" aria-selected={filter === value} className={filter === value ? 'is-active' : ''} onClick={() => setFilter(value)}>
                         {value === 'all' ? 'All' : value === 'live' ? 'On the curve' : value === 'graduated' ? 'Curve closed' : 'On Cetus'}
+                        {' '}<span className="labs-filter-count">{counts[value]}</span>
                       </button>
                     ))}
                   </div>
+                  <select
+                    className="labs-sort"
+                    aria-label="Sort launches"
+                    value={sort}
+                    onChange={(event) => setSort(event.target.value as BoardSort)}
+                  >
+                    <option value="hot">Hot</option>
+                    <option value="new">Newest</option>
+                    <option value="almost">Almost there</option>
+                    <option value="raised">Most raised</option>
+                  </select>
                   <button type="button" className="labs-text-btn" onClick={() => void loadFeed()} disabled={feedLoading}>{feedLoading ? 'Syncing…' : 'Sync'}</button>
                 </div>
               </div>
@@ -984,7 +1236,7 @@ export default function LabsPage() {
               {feedError && <div className="labs-error labs-error--box" role="alert">{feedError}</div>}
               {feedLoading && feed.length === 0 ? (
                 <div className="labs-loading">Reading the chain…</div>
-              ) : filtered.length === 0 ? (
+              ) : ranked.length === 0 ? (
                 <div className="labs-empty-feed">
                   <div className="labs-empty-glyph" aria-hidden="true">Ø</div>
                   <div>
@@ -995,9 +1247,15 @@ export default function LabsPage() {
                 </div>
               ) : (
                 <div className="labs-grid">
-                  {filtered.map((launch) => {
+                  {ranked.map((launch) => {
                     const progress = Math.min(100, milliProgressBps(launch) / 100);
                     const symbol = `$${launch.ticker}`;
+                    const stats = activity.get(launch.id);
+                    const live = launch.phase === 0;
+                    const raised = raisedMist(launch);
+                    const flags = launchFlags(launch, stats, Date.now());
+                    const remaining = GRADUATION_RAISE_MIST > raised ? GRADUATION_RAISE_MIST - raised : 0n;
+                    const fresh = live && stats?.lastAtMs ? Date.now() - stats.lastAtMs < 5 * 60_000 : false;
                     return (
                       <button type="button" className="labs-card" key={launch.id} onClick={() => openLaunch(launch.id)}>
                         <div className="labs-card-art">
@@ -1005,17 +1263,33 @@ export default function LabsPage() {
                           <span className={`labs-status ${phaseClass(launch.phase)}`}>
                             <i />{phaseLabel(launch.phase)}
                           </span>
-                          <span className="labs-card-seq">#{launch.sequence}</span>
+                          <span className="labs-card-seq">#{String(launch.sequence).padStart(4, '0')}</span>
                           <span className="labs-card-age">{timeAgo(launch.createdAtMs)}</span>
                         </div>
                         <div className="labs-card-body">
+                          {flags.length > 0 && (
+                            <div className="labs-card-flags">
+                              {flags.map((flag) => (
+                                <span key={flag} className={`labs-flag labs-flag--${flag.toLowerCase()}`}>{flag}</span>
+                              ))}
+                            </div>
+                          )}
                           <div className="labs-card-title"><h3>{launch.name}</h3><span>{symbol}</span></div>
                           <div className="labs-card-stats">
+                            <div><span>Raised</span><strong>{formatMist(raised, 3)} SUI</strong></div>
                             <div><span>FDV</span><strong>{formatMist(milliFdvMist(launch), 2)} SUI</strong></div>
-                            <div><span>RAISED</span><strong>{formatMist(launch.curveQuote, 3)} SUI</strong></div>
+                            <div><span>Trades</span><strong>{stats?.tradeCount ?? 0}</strong></div>
                           </div>
                           <div className="labs-progress"><i style={{ width: `${progress}%` }} /></div>
-                          <div className="labs-card-foot"><span>{progress.toFixed(1)}% of curve</span><span>View ↗</span></div>
+                          <div className="labs-card-foot">
+                            <span>{progress.toFixed(1)}% of curve</span>
+                            <span>{live ? `${formatMist(remaining, 2)} SUI to go` : progress >= 99.9 ? 'Graduated' : 'Closed'}</span>
+                          </div>
+                          <span className="labs-card-activity">
+                            <i className={fresh ? 'is-live' : ''} aria-hidden="true" />
+                            {activityLabel(launch, stats)}
+                          </span>
+                          <span className="labs-card-cta">{live ? `Buy ${symbol}` : 'Open launch'} <span aria-hidden="true">↗</span></span>
                         </div>
                       </button>
                     );
@@ -1023,6 +1297,13 @@ export default function LabsPage() {
                 </div>
               )}
             </section>
+
+            <div className="labs-proof-strip" aria-label="Launch rules">
+              <span><b>1,000,000</b> Fixed supply</span>
+              <span><b>80%</b> Curve inventory</span>
+              <span><b>1%</b> Curve fee</span>
+              <span><b>40 SUI</b> Graduation</span>
+            </div>
 
             <section className="labs-explainer">
               <div>
