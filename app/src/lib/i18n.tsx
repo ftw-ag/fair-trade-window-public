@@ -6,7 +6,7 @@ const KEY = 'ftw-ag:locale';
 const en = {
   'lang.label': 'Language',
   'nav.skip': 'Skip to content',
-  'nav.trade': 'Trade',
+  'nav.trade': 'OTC',
   'nav.messages': 'Messages',
   'labs.tab': 'Labs',
   'nav.inventory': 'Inventory',
@@ -268,7 +268,7 @@ const en = {
 const zh: Record<keyof typeof en, string> = {
   'lang.label': '语言',
   'nav.skip': '跳到内容',
-  'nav.trade': '交易',
+  'nav.trade': 'OTC',
   'nav.messages': '消息',
   'labs.tab': '实验室',
   'nav.inventory': '库存',
@@ -529,7 +529,7 @@ const zh: Record<keyof typeof en, string> = {
 const vi: Record<keyof typeof en, string> = {
   'lang.label': 'Ngôn ngữ',
   'nav.skip': 'Chuyển đến nội dung',
-  'nav.trade': 'Giao dịch',
+  'nav.trade': 'OTC',
   'nav.messages': 'Tin nhắn',
   'labs.tab': 'Thí nghiệm',
   'nav.inventory': 'Kho đồ',
@@ -789,7 +789,7 @@ export type TranslationKey = keyof typeof en;
 const es: Record<keyof typeof en, string> = {
   "lang.label": "Idioma",
   "nav.skip": "Saltar al contenido",
-  "nav.trade": "Intercambio",
+  "nav.trade": "OTC",
   "nav.messages": "Mensajes",
   "labs.tab": "Laboratorio",
   "nav.inventory": "Inventario",
@@ -1044,7 +1044,7 @@ const es: Record<keyof typeof en, string> = {
 const fr: Record<keyof typeof en, string> = {
   "lang.label": "Langue",
   "nav.skip": "Passer au contenu",
-  "nav.trade": "Échange",
+  "nav.trade": "OTC",
   "nav.messages": "Messages",
   "labs.tab": "Labo",
   "nav.inventory": "Inventaire",
@@ -1299,7 +1299,7 @@ const fr: Record<keyof typeof en, string> = {
 const pt: Record<keyof typeof en, string> = {
   "lang.label": "Idioma",
   "nav.skip": "Pular para o conteúdo",
-  "nav.trade": "Negociar",
+  "nav.trade": "OTC",
   "nav.messages": "Mensagens",
   "labs.tab": "Laboratório",
   "nav.inventory": "Inventário",

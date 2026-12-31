@@ -58,10 +58,10 @@ try {
   if (await consent.count()) await consent.click();
 
   const tabNames = (await page.locator('.mobile-tabbar button').allTextContents()).map((text) => text.trim());
-  check(['Trade', 'Inventory', 'Labs', 'Messages'].every((name) => tabNames.includes(name)), `mobile bottom tabs: ${tabNames.join(', ')}`);
+  check(['OTC', 'Inventory', 'Labs', 'Messages'].every((name) => tabNames.includes(name)), `mobile bottom tabs: ${tabNames.join(', ')}`);
   check(await page.locator('.mobile-tabbar').evaluate((nav) => nav.parentElement === document.body), 'mobile tab bar is a body portal (outside #root)');
 
-  for (const name of ['Trade', 'Inventory', 'Labs', 'Messages']) {
+  for (const name of ['OTC', 'Inventory', 'Labs', 'Messages']) {
     await page.locator('.mobile-tabbar button').filter({ hasText: name }).first().click();
     await page.waitForTimeout(900);
     const colors = await page.locator('.mobile-tabbar button').evaluateAll((buttons) => buttons.map((button) => {
@@ -79,7 +79,7 @@ try {
   if (/^https:\/\/(?:www\.)?ftw\.ag$/.test(new URL(BASE).origin)) {
     // Open the exact mobile inventory sheet from a live room. This is a
     // separate surface from the tab screens and has its own dark chrome.
-    await page.locator('.mobile-tabbar button').filter({ hasText: 'Trade' }).first().click();
+    await page.locator('.mobile-tabbar button').filter({ hasText: 'OTC' }).first().click();
     await page.waitForTimeout(500);
     await page.getByRole('button', { name: 'Create trade', exact: true }).click();
     const signIn = page.getByRole('button', { name: 'Sign in to room', exact: true });

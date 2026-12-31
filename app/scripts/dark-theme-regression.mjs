@@ -123,7 +123,7 @@ try {
   await scan(page, 'dark account menu');
   await page.locator('.account-trigger').click();
 
-  for (const name of ['Trade', 'Inventory', 'Labs', 'Messages']) {
+  for (const name of ['OTC', 'Inventory', 'Labs', 'Messages']) {
     await page.locator('.mobile-tabbar button').filter({ hasText: name }).first().click();
     await page.waitForTimeout(650);
     await scan(page, `dark ${name} tab`);

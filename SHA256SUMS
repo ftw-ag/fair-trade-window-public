@@ -160,7 +160,7 @@ f2aea7c2d38d5eee8ef0247df36090f0a187c278d9aabf2dab8c87c85703ec39  ./app/scripts/
 4c563fca08a04cb0f38f4880411f45f428f27a5169ff207da09b71c4e8aee7a7  ./app/scripts/content-safety-check.mjs
 f026226501d0265d0c4445f6284f98179c092b90ccd96ef25e487bc01ef5bd6b  ./app/scripts/create-open-canonical.mjs
 aa5130ccf2b851685811ca7c0143771dbcc39a88bdd7d7335283853d81c9f3b3  ./app/scripts/csp.test.mjs
-3f2bdb01994d23836fa0e3cfe75868526e4dbedd91960f890b9d9854f1621656  ./app/scripts/dark-theme-regression.mjs
+b1b976812f4e10ead08fa63e2191c55b7738fe1294dcd65e353774d4c3103f84  ./app/scripts/dark-theme-regression.mjs
 48052114257253f233e44d6da50753dacc20a773c4a09a0fc26f17714ac87bde  ./app/scripts/fresh-fixture.mjs
 2fc310591b99f9532842108cc6f660de1729a6a8833c7080506d53bab33792da  ./app/scripts/fresh-sales.mjs
 b50b3940117d462a85d131a188ff006a8856d42d89fe48e59ace1c78637b6f1d  ./app/scripts/gamefun-fixture.mjs
@@ -170,7 +170,7 @@ b50b3940117d462a85d131a188ff006a8856d42d89fe48e59ace1c78637b6f1d  ./app/scripts/
 201d2896302243d5ec36f7c3e3f947fb1fd3828b75a39bfb5efd1a52a82a42ee  ./app/scripts/load-smoke.mjs
 c207c3e664b307d465398a160dc07911c60ba50e1e2e72ada7320f8566a42782  ./app/scripts/local-contrast-regression.mjs
 72ac0868eb60439573d54fbc9621192a085d79c4d43fa3730fc148e545064f61  ./app/scripts/milli-math.test.mjs
-1ba5278ce641f30066ffe3eddf4a6e53fe22614690bfb782f724133b69ef1221  ./app/scripts/mobile-tab-contrast-regression.mjs
+020ad6193cb7b07a23659cfe1735a9553b1d9bb201e055a5af30c5712cf22255  ./app/scripts/mobile-tab-contrast-regression.mjs
 c1fe2f5415bd09f420d1366b6a4ae130bfef7e5c120cc14094cad1ab16fb7fe5  ./app/scripts/onchain-test.mjs
 e56e5ac722c2cea743618e7795e93a89929a529e706b47948150da561d9d8468  ./app/scripts/resilience-smoke.mjs
 1766bd8027adeeacc0f24d4ee4ce9a6780374cf8196d61f811a4d95b45d5715b  ./app/scripts/rfq-preflight.mjs
@@ -214,7 +214,7 @@ beb6371be6fa5eb6fb9dd0e0e53705c45a94d4da15e2b4bbeedca173ef964dc6  ./app/shared/R
 9d653d42f5d5eadc59f03d346c898f0a9af74813edc4ed291c90ab571dc3b454  ./app/shared/settlement-v2.json
 572c0253dddd1899aa7cf3ca0a5ce85efa8c1e00560f19dd37b8574913313777  ./app/shared/signature-domain.js
 559c530e8d17fe71a503a8cddb1aadf0cafec08e59854d9d15ae694ecb7afaf2  ./app/shared/sui-networks.json
-d9efc6523c04270ce13844daf30a26d741819dd77957a4c5c4f5ff3789a7f797  ./app/src/App.tsx
+a33c2e565e0849ac0ae37da877c9fc8f6cdcb6836326e2173e80fac748588418  ./app/src/App.tsx
 39b9004c8abb910ebd62429c069bdc4748882ad17a8afaac24bd4eea1171de29  ./app/src/clientRegistry.ts
 d1186ab78807974698eb13b64d14268952adfeefc40f8ab8abfcb7931a16bffc  ./app/src/components/AccountMenu.tsx
 12ff36dfb549a77514d61c8b2a1a33730b6b629dcd5a5b80ee37e4495c161211  ./app/src/components/AddressChip.tsx
@@ -283,7 +283,7 @@ dfb2c7b6199c8bd44ddcca6eb093d6958c5c5785a9e942000c3d53575c38f72f  ./app/src/lib/
 3a47d352ca819aef4c8794f790d56aea001af2be8bb766d7b7184632203e8720  ./app/src/lib/dynamicFields.ts
 a854ff15c56615517726fedf9b7d69dfc33d8a847400d34c35660a4e81be7fe4  ./app/src/lib/fees.ts
 d14e19165422315e4df153fac67006bbfb91e3f23211263d1d57e1d95dfaa0df  ./app/src/lib/grading.ts
-3989d2d1faa3b507435585aed9b3eef1095025d52892177a323aabe02b25e8a4  ./app/src/lib/i18n.tsx
+2c09cec10234123318c86d06c6515d4b64b1acaa5ff267b14b0e9bb84fcbd95d  ./app/src/lib/i18n.tsx
 794b60d2bb40dff4d3effa503394a34f8022e2e270242e4d2876288947e37f69  ./app/src/lib/issuers.ts
 6dcda3bec3788fd7e71e482100aba3187b5c2d092cb229de112c94b6dc153bb9  ./app/src/lib/kiosk.ts
 c5e912d2939e8e9b76f1563fc16f0f5bacc72b71a696900d66b7a56ecd85f7fc  ./app/src/lib/localReset.ts

@@ -80,7 +80,7 @@ export default function App() {
     return match ? match[1] : null;
   });
 
-  // A deep link to a category should land on the Desk, not the Trade tab.
+  // A deep link to a category should land on the Desk, not the OTC tab.
   useEffect(() => {
     if (!categoryId) return;
     setMarketMounted(true);
