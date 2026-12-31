@@ -334,7 +334,7 @@ function LaunchModal({
                     <span>{nft.name}</span>
                     <small>
                       {nft.locked
-                        ? 'LOCKED IN KIOSK · DELIST IN INVENTORY'
+                        ? 'LOCKED IN KIOSK · DELIST FIRST'
                         : `${nft.kioskId ? 'KIOSK' : 'WALLET'} · ${nft.type.split('::').slice(-2).join('::')}`}
                     </small>
                   </button>
