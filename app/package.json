@@ -33,12 +33,14 @@
     "test:window-intent": "node --experimental-strip-types --test scripts/window-intent-origin.test.mjs",
     "test:mobile-tabs": "node scripts/mobile-tab-contrast-regression.mjs",
     "test:dark-theme": "node scripts/dark-theme-regression.mjs",
-    "test:room-http": "node --experimental-strip-types --test scripts/room-http.test.mjs"
+    "test:room-http": "node --experimental-strip-types --test scripts/room-http.test.mjs",
+    "test:milli": "node --experimental-strip-types --test scripts/milli-math.test.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@mysten/dapp-kit-react": "^2.1.43",
     "@mysten/enoki": "^1.5.0",
+    "@mysten/move-bytecode-template": "^0.4.1",
     "@mysten/sui": "^2.37.0",
     "@mysten/suins": "^2.0.18",
     "@vercel/analytics": "^2.0.1",

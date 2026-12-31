@@ -33,6 +33,7 @@ import DesktopDock from './components/DesktopDock';
 import CopyToast from './components/CopyToast';
 import ConnectionDebug from './components/ConnectionDebug';
 import SiteFooter from './components/SiteFooter';
+import MilliPage from './pages/MilliPage';
 
 export default function App() {
   resetLegacyLocalState();
@@ -167,6 +168,7 @@ export default function App() {
   if (window.location.pathname === '/recover') return <RecoveryPage />;
   if (/^\/passport\/[0-9a-f]{64}$/.test(window.location.pathname)) return <ItemPassportPage />;
   if (window.location.pathname === '/docs') return <DocsPage />;
+  if (window.location.pathname === '/milli' || window.location.pathname.startsWith('/milli/')) return <MilliPage />;
   {
     const offerPath = window.location.pathname.match(/^\/offer\/([0-9a-f]{64})$/i);
     if (offerPath) {

@@ -3,6 +3,9 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
+  optimizeDeps: {
+    exclude: ['@mysten/move-bytecode-template'],
+  },
   server: {
     host: '::',
     port: 5173,
