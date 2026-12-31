@@ -285,15 +285,16 @@ a854ff15c56615517726fedf9b7d69dfc33d8a847400d34c35660a4e81be7fe4  ./app/src/lib/
 d14e19165422315e4df153fac67006bbfb91e3f23211263d1d57e1d95dfaa0df  ./app/src/lib/grading.ts
 3989d2d1faa3b507435585aed9b3eef1095025d52892177a323aabe02b25e8a4  ./app/src/lib/i18n.tsx
 794b60d2bb40dff4d3effa503394a34f8022e2e270242e4d2876288947e37f69  ./app/src/lib/issuers.ts
-bad014ad1f6b60424b9d9e863d082baaf48f151efd9320bfdadfc35eb9766c92  ./app/src/lib/kiosk.ts
+6dcda3bec3788fd7e71e482100aba3187b5c2d092cb229de112c94b6dc153bb9  ./app/src/lib/kiosk.ts
 c5e912d2939e8e9b76f1563fc16f0f5bacc72b71a696900d66b7a56ecd85f7fc  ./app/src/lib/localReset.ts
 e50de80310447b74e148ffec14a61c22aab8f827ec2564e33dba4408b996c8e2  ./app/src/lib/market.ts
 b96c4aee9e2f79d306ef878f040b85c02155185fd0e10f3f61c6a3aae1301da5  ./app/src/lib/marketMap.ts
 0c68aed05c2f1ed365825c235a2e91944f45204885167eaf8d02d5bde829fe5f  ./app/src/lib/memeTemplate.ts
 a810c19ec7506b5b51766b20409a354490eba6d5868ab7eed34ff5532e5e9ab1  ./app/src/lib/metrics.ts
-2d0be28f310316fc85362abdb689cab1eaed4b46bac64ccb77804275fcd429aa  ./app/src/lib/milli.ts
+b3425ade004d2a6536deb5383d318f434d5f9a27702cd1878963b4957f7085fc  ./app/src/lib/milli.ts
 797c6f20a9c0ac737884bd11995586ee9b68656f176cdfc1139ca703cfed9e00  ./app/src/lib/milliCoinTemplate.json
 06495b2112b8599a83173eb901208ac8f8baed1afb99dadac3ca3cb0ab00981b  ./app/src/lib/milliMath.ts
+8ec4f47cdb4f20af16ae2d971713dd6cfe1593cfd9db843249f76d24acd9c615  ./app/src/lib/ownedItems.ts
 870da7a2b193a793bc71e79f3c61fef1fc2d20cd054dcb4d1c273a12d5cd51cb  ./app/src/lib/prices.ts
 0b63caa49c52b2c04ca738731abb5926ba3f1a8853d6e93265e52d5963d311d8  ./app/src/lib/room.ts
 d1119c3a89155b37db925b92feb4e7ebc21f92a8745362c325202e6edfbf94f0  ./app/src/lib/roomHttp.ts
@@ -310,7 +311,7 @@ cdc27e2ee77e0f19b44ebbe121f2e1845a4aff79764d881dc27aecb5daca8aff  ./app/src/lib/
 f0c0c37c6a9c9983d01a5084c90d56e8ef55ccc98af92d40fb3c8b663bd083a2  ./app/src/lib/tradeHistory.ts
 e54090af17e11ed62240e68b3e4e6fb12eee42011a752ddff3b940fa30a466fa  ./app/src/lib/types.ts
 f4a07d2badc807028e6ebe06b74822dd8d6fdd2235b504b4498825e00075d1a7  ./app/src/lib/useDialogA11y.ts
-b031cba23bdcdb19780646d21a48b920ac2773c3d8129cad5599576e1d1c9918  ./app/src/lib/useOwnedItems.ts
+3e4f76b8272533a0e76faf657fa440e097cf2336a75169c8ef927166293a13b7  ./app/src/lib/useOwnedItems.ts
 5e5c66a287baff9139896a7e268a1c6a687f4edd82f38d89f14fbdfda675bac3  ./app/src/lib/utility.ts
 1e11236bcf30441aca614d5708c87ac4ac6257d69faf6263bedef476587d1fa8  ./app/src/lib/valuation.ts
 d832aeed6348f7573fc21bd6ef7a156ce25839a374184cc49f0a2f802336b39c  ./app/src/lib/verifiedTokens.ts
@@ -329,7 +330,7 @@ f7451f582939b94a359383b5320a518dc1f8af3adefe9f727d234b781821ebb5  ./app/src/page
 d977b36281a0c3e03a588b5e01895160cae92f574b1cfd42b11ec6b35c43e519  ./app/src/pages/DocsPage.tsx
 2ac9b3df3995cab5e65087260b448fab6e183d4dc1e842eadd73b42981ac38f9  ./app/src/pages/ItemPage.tsx
 83255431277ea719877193a68aa5ce83a65a9b232c16c3a7e0a63092301444d4  ./app/src/pages/ItemPassportPage.tsx
-aaf682f1e0e3c6b44075cbcbb46edd9f5be206155577a29ba9bdffc65fa291f2  ./app/src/pages/LabsPage.tsx
+5b4de820e8ea02309034735420b25fb0912d88f318a2a20de1d1da20daff0ce6  ./app/src/pages/LabsPage.tsx
 e5f7ca4eebe60e61a6a192ca51ba10dd8d164bf16346bae1e2ab5070015ae5b7  ./app/src/pages/MarketPage.tsx
 749cb99d11d79b78d022adbc9b58ac1b9ae14fb95e79e30a7c6eb366dcc46ded  ./app/src/pages/MultisigPage.tsx
 cecf8bff9233dc8199f867240e80cb7a26c440fef3fdfeed36534dfcd3d5ad39  ./app/src/pages/PrivacyPage.tsx
@@ -343,7 +344,7 @@ c56c1c8597f46d569cb0eeab0f2d64dfcb1df078062a43060c60d1606af92182  ./app/src/page
 768a413892978822c95ae2cd8f26368ceb683a7e10db316efc91f9400e236ba7  ./app/src/pages/collection.css
 ed146eb13b2413734fc60c8ed2bc93482af2aa5f30dfed5102d63067d0ed168e  ./app/src/pages/demo.css
 26a84946400a7b3ccf4af245eae975f48334c06056fabba41a75d44859aca9fe  ./app/src/pages/docs.css
-9da2df4b801090d8fc3926c87b6bfb9371c5701f9e59917fec70a6133716a38a  ./app/src/pages/labs.css
+708f299adc946aeb322b167facc2fa7381070cf9570bb767ba3f77ad906e7c7d  ./app/src/pages/labs.css
 474976377aa3a84f22b31f8081c44415b72f1841821c36ccb93eb40cc72ddf6a  ./app/src/pages/passport.css
 770bbe7100fcdec63526419621fc1b2874427492301fb35bcc0e8b9e369936e6  ./app/src/pages/window.css
 8b70b4216ac4e260df27db17bef41c65778e5e66f8522c66884e96c763852803  ./app/src/styles.css

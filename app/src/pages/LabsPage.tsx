@@ -170,9 +170,12 @@ function LaunchModal({
     try {
       const next = await fetchMilliNfts(address);
       setNfts(next);
-      if (selectedId && !next.some((nft) => nft.objectId === selectedId)) {
-        setSelectedId('');
-        setName('');
+      if (selectedId) {
+        const current = next.find((nft) => nft.objectId === selectedId);
+        if (!current || current.locked) {
+          setSelectedId('');
+          setName('');
+        }
       }
     } catch (err) {
       setNftsError(err instanceof Error ? err.message : String(err));
@@ -188,7 +191,7 @@ function LaunchModal({
   }, [address]);
 
   function pick(nft: MilliNft) {
-    if (locked) return;
+    if (locked || nft.locked) return;
     setSelectedId(nft.objectId);
     setName(nft.name);
     setError('');
@@ -248,6 +251,8 @@ function LaunchModal({
       const launchTx = buildMilliLaunchTx({
         nftType: nft.type,
         nftId: nft.objectId,
+        kioskId: nft.kioskId,
+        kioskCapId: nft.kioskCapId,
         coinObjectId: coin.objectId,
         coinType: coin.coinType,
         name: finalName,
@@ -307,7 +312,7 @@ function LaunchModal({
         ) : (
           <>
             <div className="labs-pick-head">
-              <span>YOUR WALLET OBJECTS</span>
+              <span>YOUR INVENTORY</span>
               <button type="button" className="labs-text-btn" onClick={() => void refreshNfts()} disabled={nftsLoading || busy !== 'idle'}>
                 {nftsLoading ? 'READING…' : 'REFRESH'}
               </button>
@@ -323,19 +328,23 @@ function LaunchModal({
                     aria-selected={selectedId === nft.objectId}
                     className={`labs-nft-option${selectedId === nft.objectId ? ' is-selected' : ''}`}
                     onClick={() => pick(nft)}
-                    disabled={busy !== 'idle'}
+                    disabled={busy !== 'idle' || Boolean(nft.locked)}
                   >
                     <Art image={nft.image} name={nft.name} />
                     <span>{nft.name}</span>
-                    <small>{nft.type.split('::').slice(-2).join('::')}</small>
+                    <small>
+                      {nft.locked
+                        ? 'LOCKED IN KIOSK · DELIST IN INVENTORY'
+                        : `${nft.kioskId ? 'KIOSK' : 'WALLET'} · ${nft.type.split('::').slice(-2).join('::')}`}
+                    </small>
                   </button>
                 ))}
               </div>
             )}
             {!nftsLoading && nfts.length === 0 && (
               <div className="labs-empty-pick">
-                <strong>No named objects found.</strong>
-                <p>Mint a free testnet NFT to try the full sacrifice.</p>
+                <strong>No eligible NFTs found.</strong>
+                <p>Nothing in your wallet or Kiosk can be sacrificed. Mint a free testnet NFT to try the full flow.</p>
                 {!IS_MAINNET && (
                   <button type="button" className="labs-btn labs-btn--outline" onClick={() => void mintTestNft()} disabled={busy !== 'idle'}>
                     {busy === 'minting' ? 'MINTING…' : 'MINT A TEST NFT'}

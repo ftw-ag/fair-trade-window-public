@@ -4,7 +4,9 @@ import { bcs } from '@mysten/bcs';
 import initMoveBytecode, { update_constants } from '@mysten/move-bytecode-template';
 import moveBytecodeWasmUrl from '@mysten/move-bytecode-template/web/move_bytecode_template_bg.wasm?url';
 import { SUI_GRAPHQL_URL, TRADE_PACKAGE_ID } from '../config';
-import { suiClient } from './sui';
+import { fetchKioskItems } from './kiosk';
+import { isKnownInventoryItemType } from './ownedItems';
+import { normalizeOwned, suiClient } from './sui';
 import { safeImageUrl } from './safeUrl';
 import coinTemplate from './milliCoinTemplate.json';
 import {
@@ -70,6 +72,9 @@ export type MilliNft = {
   type: string;
   name: string;
   image: string;
+  kioskId?: string;
+  kioskCapId?: string;
+  locked?: boolean;
 };
 
 export type MilliCoinObject = {
@@ -126,7 +131,7 @@ async function listAllOwnedObjects(address: string): Promise<OwnedObject[]> {
   for (let page = 0; page < 20; page++) {
     const result: any = await suiClient.listOwnedObjects({
       owner: address,
-      limit: 50,
+      limit: 200,
       ...(cursor ? { cursor } : {}),
       include: { json: true, display: true },
     });
@@ -196,8 +201,12 @@ export async function waitForNewMilliCoin(
 }
 
 export async function fetchMilliNfts(address: string): Promise<MilliNft[]> {
-  const objects = await listAllOwnedObjects(address);
+  const [objects, kioskItems] = await Promise.all([
+    listAllOwnedObjects(address),
+    fetchKioskItems(address, false).catch(() => []),
+  ]);
   const nfts: MilliNft[] = [];
+  const seen = new Set<string>();
   for (const object of objects) {
     const type = ownedType(object);
     if (!type || isCoinType(type)) continue;
@@ -206,11 +215,11 @@ export async function fetchMilliNfts(address: string): Promise<MilliNft[]> {
 
     const display = ownedDisplay(object);
     const json = ownedJson(object);
-    const name =
+    const explicitName =
       (typeof json?.name === 'string' && json.name.trim()) ||
       (typeof display?.name === 'string' && display.name.trim()) ||
       '';
-    if (!name) continue;
+    if (!explicitName && !isKnownInventoryItemType(type)) continue;
 
     const rawImage =
       (typeof json?.image_url === 'string' && json.image_url) ||
@@ -218,14 +227,37 @@ export async function fetchMilliNfts(address: string): Promise<MilliNft[]> {
       (typeof display?.image_url === 'string' && display.image_url) ||
       (typeof display?.image === 'string' && display.image) ||
       '';
+    const objectId = String(object.objectId ?? json?.id ?? '');
+    if (!objectId) continue;
+    const normalized = normalizeOwned({ ...object, objectId, type });
+    const name = normalized.name || explicitName;
+    if (!name) continue;
+    seen.add(objectId);
     nfts.push({
-      objectId: String(object.objectId ?? json?.id ?? ''),
+      objectId,
       type,
       name: String(name).slice(0, 64),
-      image: safeImageUrl(rawImage),
+      image: normalized.image || safeImageUrl(rawImage),
     });
   }
-  return nfts.sort((a, b) => a.name.localeCompare(b.name));
+
+  // Inventory shows these separately from plain wallet objects. They can be
+  // taken from the kiosk and locked in the same launch transaction.
+  for (const item of kioskItems) {
+    if (!item.objectId || seen.has(item.objectId)) continue;
+    seen.add(item.objectId);
+    nfts.push({
+      objectId: item.objectId,
+      type: item.itemType,
+      name: String(item.name).slice(0, 64),
+      image: safeImageUrl(item.image ?? ''),
+      kioskId: item.kioskId,
+      kioskCapId: item.capId,
+      locked: item.locked,
+    });
+  }
+
+  return nfts.sort((a, b) => Number(Boolean(a.locked)) - Number(Boolean(b.locked)) || a.name.localeCompare(b.name));
 }
 
 async function gqlEvents(type: string): Promise<Array<Record<string, any>>> {
@@ -422,18 +454,31 @@ export async function buildMilliPublishTx(meta: { name: string; symbol: string; 
 export function buildMilliLaunchTx(input: {
   nftType: string;
   nftId: string;
+  kioskId?: string;
+  kioskCapId?: string;
   coinObjectId: string;
   coinType: string;
   name: string;
   image: string;
 }): Transaction {
   const tx = new Transaction();
+  const nft = input.kioskId && input.kioskCapId
+    ? tx.moveCall({
+        target: '0x2::kiosk::take',
+        typeArguments: [fullType(input.nftType)],
+        arguments: [
+          tx.object(input.kioskId),
+          tx.object(input.kioskCapId),
+          tx.pure.id(input.nftId),
+        ],
+      })
+    : tx.object(input.nftId);
   tx.moveCall({
     target: `${MILLI_PACKAGE_ID}::launch::launch`,
     typeArguments: [fullType(input.nftType), fullType(input.coinType)],
     arguments: [
       tx.object(MILLI_REGISTRY_ID),
-      tx.object(input.nftId),
+      nft,
       tx.object(input.coinObjectId),
       tx.pure.string(input.name.slice(0, 64)),
       tx.pure.string(input.image.slice(0, 512)),
