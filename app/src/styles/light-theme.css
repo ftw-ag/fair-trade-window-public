@@ -455,14 +455,14 @@ main { background-color: var(--color-surface) !important; color: var(--color-tex
   p, span, small, strong, em, b, i, h1, h2, h3, h4, h5, h6,
   li, dt, dd, th, td, label, legend, summary, blockquote, figcaption,
   a, button, input, select, textarea, option, time, code
-):not(.account-panel *, .slab-card *, .trade-snapshot-card *, .account-trigger, .account-trigger *, .window-page .window-sign, .window-page .window-sign *) {
+):not(.account-panel *, .slab-card *, .trade-snapshot-card *, .account-trigger, .account-trigger *, .window-page .window-sign, .window-page .window-sign *, .milli-root *) {
   color: var(--color-text-fill) !important;
   font-weight: 700 !important;
 }
-#root :where(h1, h2, h3, h4, h5, h6):not(.account-panel *, .slab-card *, .trade-snapshot-card *, .account-trigger, .account-trigger *, .window-page .window-sign, .window-page .window-sign *) {
+#root :where(h1, h2, h3, h4, h5, h6):not(.account-panel *, .slab-card *, .trade-snapshot-card *, .account-trigger, .account-trigger *, .window-page .window-sign, .window-page .window-sign *, .milli-root *) {
   font-weight: 800 !important;
 }
-#root :where(strong, b):not(.account-panel *, .slab-card *, .trade-snapshot-card *, .account-trigger, .account-trigger *, .window-page .window-sign, .window-page .window-sign *) {
+#root :where(strong, b):not(.account-panel *, .slab-card *, .trade-snapshot-card *, .account-trigger, .account-trigger *, .window-page .window-sign, .window-page .window-sign *, .milli-root *) {
   font-weight: 800 !important;
 }
 #root :where(input, textarea, select)::placeholder {
@@ -501,7 +501,7 @@ main { background-color: var(--color-surface) !important; color: var(--color-tex
   p, span, small, strong, em, b, i, h1, h2, h3, h4, h5, h6,
   li, dt, dd, th, td, label, legend, summary, blockquote, figcaption,
   a, button, input, select, textarea, option, time, code
-):not(.account-panel *, .slab-card *, .trade-snapshot-card *, .account-trigger, .account-trigger *, .window-page .window-sign, .window-page .window-sign *) {
+):not(.account-panel *, .slab-card *, .trade-snapshot-card *, .account-trigger, .account-trigger *, .window-page .window-sign, .window-page .window-sign *, .milli-root *) {
   -webkit-text-fill-color: var(--color-text-fill) !important;
 }
 #root .btn:not(.ghost):not(.secondary):not(.primary),

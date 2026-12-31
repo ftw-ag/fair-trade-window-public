@@ -186,6 +186,14 @@
     {
       "source": "/agents/new",
       "destination": "/index.html"
+    },
+    {
+      "source": "/milli",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/milli/launch/:id",
+      "destination": "/index.html"
     }
   ],
   "headers": [
