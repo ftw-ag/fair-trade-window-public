@@ -314,6 +314,8 @@ f4a07d2badc807028e6ebe06b74822dd8d6fdd2235b504b4498825e00075d1a7  ./app/src/lib/
 3e4f76b8272533a0e76faf657fa440e097cf2336a75169c8ef927166293a13b7  ./app/src/lib/useOwnedItems.ts
 5e5c66a287baff9139896a7e268a1c6a687f4edd82f38d89f14fbdfda675bac3  ./app/src/lib/utility.ts
 1e11236bcf30441aca614d5708c87ac4ac6257d69faf6263bedef476587d1fa8  ./app/src/lib/valuation.ts
+9cd69df9a65ecf49df963dfc79457486cb0a29341ca3d6790985315142d45f2e  ./app/src/lib/vaultcurve.ts
+44cbca919c0bc6b094b659f8821b7d29ff3f5c3f55fbc24cde695f5d999a3f68  ./app/src/lib/vaultcurveShareTemplate.json
 d832aeed6348f7573fc21bd6ef7a156ce25839a374184cc49f0a2f802336b39c  ./app/src/lib/verifiedTokens.ts
 65e43add5fd7830ebdbed5770db8390211deab7c183cc1af80dbd10aaf6bf366  ./app/src/lib/wallet.tsx
 c389fe4dfb298194d70ed1cad230b2344d1c76aa0672604f4700ae0cf3ea52fe  ./app/src/lib/walletBrand.ts
