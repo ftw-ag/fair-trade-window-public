@@ -2,6 +2,7 @@ import { Transaction } from '@mysten/sui/transactions';
 import { USDC_COIN_TYPE } from '../config';
 import settlementV2 from '../../shared/settlement-v2.json';
 import { normalizeMoveType } from './sui';
+import { buildCetusFundedCoin } from './cetusSwap';
 import type { TradeItem } from './types';
 
 /**
@@ -96,7 +97,15 @@ export function createSessionV2(
 
 export function depositV2(
   tx: Transaction,
-  input: { sessionId: string; sessionVersion: string; item: TradeItem; slot: number },
+  input: {
+    sessionId: string;
+    sessionVersion: string;
+    item: TradeItem;
+    slot: number;
+    sender?: string;
+    /** Current Cetus pool sqrt price, fetched during deposit preparation. */
+    poolSqrtPrice?: bigint;
+  },
 ) {
   const item = input.item;
   if (!item.coin) {
@@ -113,7 +122,15 @@ export function depositV2(
   const moveType = normalizeMoveType(item.type);
   const inner = moveType.match(/^0x2::coin::Coin<(.+)>$/)?.[1] ?? moveType;
   let coin: any;
-  if (item.coin.fromBalance) {
+  if (item.coin.fund) {
+    if (!input.sender) throw new Error('The wallet address is required for a Cetus-funded deposit.');
+    if (!input.poolSqrtPrice) throw new Error('The Cetus price guard was not prepared. Reopen the session and retry.');
+    coin = buildCetusFundedCoin(tx, {
+      item,
+      sender: input.sender,
+      poolSqrtPrice: input.poolSqrtPrice,
+    });
+  } else if (item.coin.fromBalance) {
     coin = tx.coin({ balance: BigInt(item.coin.amount), type: inner });
   } else {
     const source = inner === '0x2::sui::SUI' ? tx.gas : tx.object(item.objectId);

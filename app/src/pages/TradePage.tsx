@@ -2,6 +2,14 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Transaction } from '@mysten/sui/transactions';
 import { CLOCK_ID, EXPLORER_OBJECT, EXPLORER_TX, SUI_CHAIN_ID, SUI_NETWORK_LABEL, USDC_COIN_TYPE } from '../config';
 import { useOwnedTokens, type TokenOption } from '../lib/useOwnedItems';
+import { parseDecimalToRaw } from '../lib/milliMath';
+import {
+  SUI_COIN_TYPE,
+  cetusMarketById,
+  resolveCetusFund,
+} from '../lib/cetusSwap';
+import { fetchCetusPoolSqrtPrice } from '../lib/cetusPools';
+import CetusFundedTokenLeg from '../components/CetusFundedTokenLeg';
 import { useRoom } from '../lib/room';
 import { trackEvent } from '../lib/analytics';
 import { safeImageUrl } from '../lib/safeUrl';
@@ -100,9 +108,16 @@ import PriceSheet from '../components/PriceSheet';
 import TradePriceCheck from '../components/TradePriceCheck';
 import TradeSnapshot from '../components/TradeSnapshot';
 import LocalPairing from '../components/LocalPairing';
+import {
+  MAX_ASSETS_PER_SIDE,
+  MAX_ITEM_SLOTS,
+  canAddToken,
+  itemCount,
+  tokenCount,
+} from '../lib/tradeWindowLimits';
 
-// Each side can list up to five assets total: items plus the optional token leg.
-const MAX_ITEMS = 5;
+// Four item windows per side. The optional token leg is the separate fifth asset.
+const MAX_ITEMS = MAX_ITEM_SLOTS;
 
 function formatTokenBalance(balance: bigint, decimals: number): string {
   const value = Number(balance) / 10 ** decimals;
@@ -255,6 +270,8 @@ type DepositPrep = {
   guestFee: bigint;
   feeKey: string;
   mismatch: string | null;
+  /** Pool sqrt prices keyed by basket slot for Cetus-funded token legs. */
+  fundPrices: Record<number, bigint>;
 };
 
 type SettlePrep = {
@@ -898,9 +915,9 @@ export default function TradePage({ address, onViewInventory, onRoomActiveChange
             fetchSharedVersion(room.sessionId!),
           ]);
           let mismatch: string | null = fresh ? null : 'Terminus session not found.';
+          const basket = room.items[role];
           if (fresh) {
             const expected = role === 'maker' ? fresh.expectedA : fresh.expectedB;
-            const basket = room.items[role];
             if (expected.length !== basket.length) mismatch = 'The room basket does not match Terminus. Cancel/refund and create a new room.';
             else for (let i = 0; i < basket.length; i += 1) {
               const want = expected[i], item = basket[i];
@@ -910,7 +927,21 @@ export default function TradePage({ address, onViewInventory, onRoomActiveChange
               }
             }
           }
-          if (live) setDepositPrep({ policy: null, sessionVersion, fresh, guestFee: 0n, feeKey: '', mismatch });
+          const fundPrices: Record<number, bigint> = {};
+          if (!mismatch) {
+            for (let i = 0; i < basket.length; i += 1) {
+              const item = basket[i];
+              if (!item.coin?.fund) continue;
+              try {
+                const { market } = resolveCetusFund(item);
+                fundPrices[i] = await fetchCetusPoolSqrtPrice(market.poolId);
+              } catch (reason) {
+                mismatch = reason instanceof Error ? reason.message : 'The Cetus funding terms are not supported.';
+                break;
+              }
+            }
+          }
+          if (live) setDepositPrep({ policy: null, sessionVersion, fresh, guestFee: 0n, feeKey: '', mismatch, fundPrices });
         } catch { if (live) setDepositPrep(null); }
       })();
       return () => { live = false; };
@@ -952,7 +983,10 @@ export default function TradePage({ address, onViewInventory, onRoomActiveChange
             }
           }
         }
-        if (live) setDepositPrep({ policy, sessionVersion, fresh, guestFee, feeKey: key, mismatch });
+        if (!mismatch && room.items[role].some((item) => item.coin?.fund)) {
+          mismatch = 'Cetus-funded token legs require a Terminus v2 room.';
+        }
+        if (live) setDepositPrep({ policy, sessionVersion, fresh, guestFee, feeKey: key, mismatch, fundPrices: {} });
       } catch {
         if (live) setDepositPrep(null);
       }
@@ -1170,8 +1204,8 @@ export default function TradePage({ address, onViewInventory, onRoomActiveChange
         return;
       }
     }
-    if (!existing && localItems.length >= MAX_ITEMS) {
-      setLocalError(`The trade window holds ${MAX_ITEMS} assets.`);
+    if (!existing && !canAddToken(localItems)) {
+      setLocalError('Each side holds up to four items plus one token.');
       return;
     }
     if (!Number.isFinite(amount) || amount <= 0) {
@@ -1199,6 +1233,69 @@ export default function TradePage({ address, onViewInventory, onRoomActiveChange
     const next = existing
       ? localItems.map((row) => (row === existing ? item : row))
       : [...localItems, item];
+    pendingItems.current = { roomId: room.id, items: next };
+    setLocalItems(next);
+    setItems(next);
+  }
+
+  function addCetusFundedToken(input: {
+    marketId: string;
+    amount: string;
+    maxIn: string;
+    slippageBps: number;
+  }) {
+    if (!room || !role || room.stage !== 'lobby' || busy) return;
+    setLocalError('');
+    if (!V2) {
+      setLocalError('Cetus-funded token legs require a Terminus v2 room.');
+      return;
+    }
+    if (localItems.some((item) => item.coin)) {
+      setLocalError('Remove the current token leg before adding a Cetus-funded leg.');
+      return;
+    }
+    if (localItems.length >= MAX_ASSETS_PER_SIDE) {
+      setLocalError('Each side holds up to four items plus one token.');
+      return;
+    }
+    const market = cetusMarketById(input.marketId);
+    if (!market) {
+      setLocalError('Choose a supported Cetus market.');
+      return;
+    }
+    const units = parseDecimalToRaw(input.amount, market.decimals);
+    if (units == null || units <= 0n) {
+      setLocalError(`Enter a positive ${market.symbol} amount with at most ${market.decimals} decimals.`);
+      return;
+    }
+    const maxIn = parseDecimalToRaw(input.maxIn, 9);
+    if (maxIn == null || maxIn <= 0n) {
+      setLocalError('Enter a positive maximum SUI spend.');
+      return;
+    }
+    if (!Number.isInteger(input.slippageBps) || input.slippageBps < 1 || input.slippageBps > 5_000) {
+      setLocalError('Choose a slippage guard between 0.01% and 50%.');
+      return;
+    }
+    const coinType = normalizeMoveType(market.tokenType);
+    const item: TradeItem = {
+      objectId: `0x${'0'.repeat(64)}`,
+      type: `0x2::coin::Coin<${coinType}>`,
+      name: `${input.amount.trim()} ${market.symbol}`,
+      coin: {
+        amount: units.toString(),
+        decimals: market.decimals,
+        fund: {
+          venue: 'cetus',
+          market: market.id,
+          poolId: market.poolId,
+          inputType: SUI_COIN_TYPE,
+          maxIn: maxIn.toString(),
+          slippageBps: input.slippageBps,
+        },
+      },
+    };
+    const next = [...localItems, item];
     pendingItems.current = { roomId: room.id, items: next };
     setLocalItems(next);
     setItems(next);
@@ -1244,8 +1341,8 @@ export default function TradePage({ address, onViewInventory, onRoomActiveChange
             bundle: item.bundle,
           },
         ];
-    if (next.length > MAX_ITEMS) {
-      setLocalError(`The trade window holds ${MAX_ITEMS} items.`);
+    if (itemCount(next) > MAX_ITEMS || next.length > MAX_ASSETS_PER_SIDE) {
+      setLocalError('Each side holds up to four items plus one token.');
       return;
     }
     pendingItems.current = { roomId: room.id, items: next };
@@ -1460,6 +1557,8 @@ export default function TradePage({ address, onViewInventory, onRoomActiveChange
               sessionVersion: prep.sessionVersion,
               item,
               slot,
+              sender: address,
+              poolSqrtPrice: prep.fundPrices[slot],
             });
           });
           // Set readiness in the same transaction as the deposit.
@@ -2144,7 +2243,7 @@ export default function TradePage({ address, onViewInventory, onRoomActiveChange
             {showUnverified ? t('room.showingUnverified') : t('room.verifiedOnly')}
           </button>
           <span className="hint">
-            {localItems.length}/{MAX_ITEMS} in the offer
+            {itemCount(localItems)}/{MAX_ITEMS} items + {tokenCount(localItems) ? '1 token' : 'no token'}
           </span>
         </div>
       </div>
@@ -2170,6 +2269,12 @@ export default function TradePage({ address, onViewInventory, onRoomActiveChange
         onAdd={addTokenOption}
         hidden={tokensHidden}
         onToggle={toggleTokens}
+      />
+      <CetusFundedTokenLeg
+        disabled={stage !== 'lobby' || Boolean(busy)}
+        v2={V2}
+        hasToken={localItems.some((item) => item.coin)}
+        onAdd={addCetusFundedToken}
       />
       {roomActions}
     </section>
@@ -2539,7 +2644,7 @@ export default function TradePage({ address, onViewInventory, onRoomActiveChange
               </div>
               <button className="btn ghost small" onClick={() => setItemSheetOpen(false)}> {t('room.done')}</button>
             </header>
-            <p className="hint">{localItems.length}/{MAX_ITEMS} in the offer · tap to add or remove</p>
+            <p className="hint">{itemCount(localItems)}/{MAX_ITEMS} items + {tokenCount(localItems) ? '1 token' : 'no token'} · tap to add or remove</p>
             <button
               type="button"
               className={`btn ghost small open-market-toggle${showUnverified ? ' on' : ''}`}

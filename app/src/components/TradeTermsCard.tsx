@@ -14,9 +14,22 @@ type Props = {
 function describe(items: TradeItem[]) {
   const objects = items.filter((item) => !item.coin);
   const cash = items.find((item) => item.coin);
+  const fund = cash?.coin?.fund;
+  let funding: string | null = null;
+  if (fund) {
+    try {
+      const maxIn = BigInt(fund.maxIn);
+      const whole = maxIn / 1_000_000_000n;
+      const fraction = (maxIn % 1_000_000_000n).toString().padStart(9, '0').slice(0, 4).replace(/0+$/, '');
+      funding = `Cetus-funded · max ${whole.toLocaleString()}${fraction ? `.${fraction}` : ''} SUI in · ${(fund.slippageBps / 100).toFixed(2)}% price guard`;
+    } catch {
+      funding = 'Cetus-funded token leg';
+    }
+  }
   return {
     objects: objects.map((item) => item.name).join(' · ') || cash?.name || '',
     cash: objects.length > 0 ? cash?.name : null,
+    funding,
   };
 }
 
@@ -36,11 +49,13 @@ export default function TradeTermsCard({ localItems, theirItems, youFee, themFee
           <span className="hint">{t('room.youGive')}</span>
           <strong>{give.objects || t('common.nothing')}</strong>
           {give.cash && <span className="hint">{give.cash}</span>}
+          {give.funding && <span className="hint">{give.funding}</span>}
         </div>
         <div>
           <span className="hint">{t('room.youReceive')}</span>
           <strong>{receive.objects || t('common.nothing')}</strong>
           {receive.cash && <span className="hint">{receive.cash}</span>}
+          {receive.funding && <span className="hint">{receive.funding}</span>}
         </div>
         <div>
           <span className="hint">{t('terms.protocolFee')}</span>

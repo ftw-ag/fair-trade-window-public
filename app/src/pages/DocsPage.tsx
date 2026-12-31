@@ -140,7 +140,7 @@ export default function DocsPage() {
             <h2>Quickstart</h2>
             <ol>
               <li>Open <a href="/">ftw.ag</a> and connect a Sui wallet, continue with Google through zkLogin, or use a test wallet on testnet.</li>
-              <li>Choose the items you own. You may add one token leg.</li>
+              <li>Choose the items you own. You may add one token leg, or fund that leg from SUI through Cetus in a Terminus v2 room.</li>
               <li>Enter the assets you want in return and set an expiry, then sign the offer. Signing is free.</li>
               <li>Share the offer link or find a matching offer in the Book. Counter it or claim it.</li>
               <li>Both sides verify the basket in the Trade Window and sign the session terms.</li>
@@ -163,8 +163,9 @@ export default function DocsPage() {
 
           <section id="trade-window">
             <h2>Trade Window</h2>
-            <p>The Trade Window is the two-sided basket both parties agree to settle. Each side can commit to as many as five assets in total, with at most one token type per side. For example, one side can contain four items plus one token.</p>
-            <div className="docs-code">Assets per side: maximum 5<br />Token legs per side: maximum 1<br />Token types per side: maximum 1</div>
+            <p>The Trade Window is the two-sided basket both parties agree to settle. Each side shows four item windows plus an optional token leg — five assets in total, with at most one token type per side.</p>
+            <div className="docs-code">Item windows per side: 4<br />Token legs per side: maximum 1<br />Assets per side: maximum 5</div>
+            <p>Advanced token legs can be Cetus-funded. Choose a curated Cetus market, the token amount, the maximum SUI the deposit may spend, and a slippage guard. Those terms travel with the offer and are visible to both sides. The deposit transaction swaps SUI for the exact token amount and stops if it would exceed the SUI cap or the price guard; the exact output coin then deposits into the settlement session in the same transaction.</p>
             <p>The wallet shows the exact assets, amounts and settlement details before signature. Assets remain in the user&apos;s wallet until an explicit deposit into the Sui settlement session.</p>
             <p>A Trade Window can finish only when both sides complete the required actions for the same confirmed basket. If the session is cancelled or expires, escrowed assets can be returned through the published recovery path.</p>
           </section>

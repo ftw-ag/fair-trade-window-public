@@ -39,3 +39,51 @@ test('accepts an empty list for clearing an offer and rejects duplicate or overs
   assert.equal(normalizeRoomItems([usdc, { ...usdc, objectId: usdc.objectId.toUpperCase(), name: 'dupe' }], 9), null);
   assert.equal(normalizeRoomItems(Array.from({ length: 10 }, (_, i) => ({ ...usdc, objectId: '0x' + i.toString(16) })), 9), null);
 });
+
+const FUND = {
+  venue: 'cetus',
+  market: 'usdt-test',
+  poolId: '0x' + 'a'.repeat(64),
+  inputType: '0x2::sui::SUI',
+  maxIn: '300000000',
+  slippageBps: 100,
+};
+const funded = {
+  ...usdc,
+  name: '1 USDT',
+  coin: { amount: '1000000', decimals: 6, fund: FUND },
+};
+
+test('normalizes Cetus-funded token leg terms as room terms', () => {
+  const item = normalizeRoomItem(funded);
+  assert.deepEqual(item.coin, {
+    amount: '1000000',
+    decimals: 6,
+    fund: { ...FUND, market: 'usdt-test' },
+  });
+  assert.deepEqual(
+    normalizeRoomItem({ ...funded, coin: { ...funded.coin, fund: { ...FUND, market: 'USDT-TEST', poolId: FUND.poolId.toUpperCase().replace('0X', '0x') } } }).coin.fund,
+    { ...FUND, market: 'usdt-test', poolId: FUND.poolId },
+  );
+});
+
+test('rejects invalid Cetus funding guards and unknown fields stay dropped', () => {
+  for (const fund of [
+    { ...FUND, venue: 'deepbook' },
+    { ...FUND, market: 'bad market' },
+    { ...FUND, poolId: '0x1234' },
+    { ...FUND, inputType: '0x2::sui::SUI ' },
+    { ...FUND, maxIn: '0' },
+    { ...FUND, maxIn: '-1' },
+    { ...FUND, maxIn: '9'.repeat(21) },
+    { ...FUND, slippageBps: 0 },
+    { ...FUND, slippageBps: 5001 },
+    { ...FUND, slippageBps: 1.5 },
+    [],
+  ]) {
+    assert.equal(normalizeRoomItem({ ...funded, coin: { ...funded.coin, fund } }), null, JSON.stringify(fund));
+  }
+  const item = normalizeRoomItem({ ...funded, coin: { ...funded.coin, fund: { ...FUND, extra: 'drop me' }, extra: true } });
+  assert.equal(item.coin.fund.extra, undefined);
+  assert.equal(item.coin.extra, undefined);
+});
