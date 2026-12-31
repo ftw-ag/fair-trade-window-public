@@ -9,6 +9,7 @@ import { safeImageUrl } from '../lib/safeUrl';
 import {
   buildMilliBuyTx,
   buildMilliLaunchTx,
+  buildMilliMigrateTx,
   buildMilliPublishTx,
   buildMilliSellTx,
   buildMilliTestNftTx,
@@ -41,7 +42,7 @@ import './labs.css';
 const SLIPPAGE_BPS = 300n;
 const FEED_REFRESH_MS = 12_000;
 
-type FeedFilter = 'all' | 'live' | 'graduated';
+type FeedFilter = 'all' | 'live' | 'graduated' | 'cetus';
 type ModalStage = 'idle' | 'publishing' | 'launching' | 'minting';
 
 type PreparedCoin = {
@@ -64,6 +65,18 @@ function timeAgo(ms: number): string {
   return `${Math.floor(delta / 86_400_000)}d ago`;
 }
 
+function phaseLabel(phase: number): string {
+  if (phase === 0) return 'ON THE CURVE';
+  if (phase === 1) return 'CURVE CLOSED';
+  return 'LIVE ON CETUS';
+}
+
+function phaseClass(phase: number): string {
+  if (phase === 0) return 'is-live';
+  if (phase === 1) return 'is-graduated';
+  return 'is-migrated';
+}
+
 function friendlyTradeError(error: unknown): string {
   const message = error instanceof Error ? error.message : String(error);
   if (/ETooLittleOut|abort.*13|code.?13/i.test(message)) return 'The price moved past your slippage guard. Nothing was filled. Refresh and try again.';
@@ -71,6 +84,13 @@ function friendlyTradeError(error: unknown): string {
   if (/ETooMuchBase|abort.*5|code.?5/i.test(message)) return 'That is more than the curve has sold.';
   if (/insufficient|gas|balance/i.test(message)) return 'Not enough SUI or tokens for this transaction.';
   if (/reject|declin|cancel/i.test(message)) return 'Transaction cancelled.';
+  return message;
+}
+
+function friendlyMigrationError(error: unknown): string {
+  const message = error instanceof Error ? error.message : String(error);
+  if (/insufficient|gas|balance/i.test(message)) return 'Not enough SUI for the Cetus migration gas.';
+  if (/reject|declin|cancel/i.test(message)) return 'Migration cancelled.';
   return message;
 }
 
@@ -390,7 +410,7 @@ function LaunchModal({
 
         {error && <p className="labs-error labs-error--box" role="alert">{error}</p>}
         {note && <p className="labs-note" aria-live="polite">{note}</p>}
-        <p className="labs-fineprint">Two wallet signatures: publish coin, then lock NFT. Publishing needs about 1.5 SUI of testnet gas. The per-launch coin is immutable; the main FTW Labs testnet program remains upgradeable while Cetus migration is built.</p>
+        <p className="labs-fineprint">Two wallet signatures: publish coin, then lock NFT. Publishing needs about 1.5 SUI of testnet gas. The per-launch coin is immutable; migrated Cetus LP positions are permanently locked.</p>
       </div>
     </div>
   );
@@ -518,7 +538,34 @@ function TradePanel({
     }
   }
 
-  if (!account) {
+  async function migrate() {
+    if (!account) {
+      onConnect();
+      return;
+    }
+    setError('');
+    setNote('');
+    setLastDigest('');
+    setBusy(true);
+    try {
+      const tx = buildMilliMigrateTx({
+        launchId: launch.id,
+        nftType: launch.nftType,
+        coinType: launch.coinType,
+      });
+      const result = await signAndExecute(tx);
+      await waitForMilliTx(result.digest);
+      setLastDigest(result.digest);
+      setNote('Migrated to Cetus. The full-range LP position is locked permanently.');
+      onTraded(result.digest);
+    } catch (err) {
+      setError(friendlyMigrationError(err));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  if (!account && !closed) {
     return (
       <aside className="labs-trade-panel">
         <p className="labs-eyebrow">TRADE</p>
@@ -531,17 +578,42 @@ function TradePanel({
 
   return (
     <aside className="labs-trade-panel" aria-label="Trade launch">
-      <div className="labs-side-tabs" role="tablist" aria-label="Trade side">
-        <button type="button" role="tab" aria-selected={side === 'buy'} className={side === 'buy' ? 'is-active' : ''} onClick={() => { setSide('buy'); setError(''); setNote(''); }}>BUY</button>
-        <button type="button" role="tab" aria-selected={side === 'sell'} className={side === 'sell' ? 'is-active' : ''} onClick={() => { setSide('sell'); setError(''); setNote(''); }}>SELL</button>
-      </div>
+      {!closed && (
+        <div className="labs-side-tabs" role="tablist" aria-label="Trade side">
+          <button type="button" role="tab" aria-selected={side === 'buy'} className={side === 'buy' ? 'is-active' : ''} onClick={() => { setSide('buy'); setError(''); setNote(''); }}>BUY</button>
+          <button type="button" role="tab" aria-selected={side === 'sell'} className={side === 'sell' ? 'is-active' : ''} onClick={() => { setSide('sell'); setError(''); setNote(''); }}>SELL</button>
+        </div>
+      )}
 
       {closed ? (
-        <div className="labs-closed">
-                      <span className="labs-chip labs-chip--orange">CURVE CLOSED</span>
-          <h3>{formatMilliTokens(launch.lpReserve, 0)} tokens are reserved for the next step.</h3>
-          <p className="labs-muted">Trading is closed. Cetus migration is the next milestone and is not part of this testnet build.</p>
-        </div>
+        launch.phase === 2 ? (
+          <div className="labs-closed">
+            <span className="labs-chip">LIVE ON CETUS</span>
+            <h3>The curve moved to Cetus.</h3>
+            {launch.migration ? (
+              <>
+                <p className="labs-muted">
+                  {formatMilliTokens(launch.migration.baseUsed, 0)} ${launch.ticker} and {formatMist(launch.migration.quoteUsed, 4)} SUI are locked in a full-range Cetus position.
+                </p>
+                <a className="labs-btn labs-btn--outline labs-btn--small" href={EXPLORER_OBJECT(launch.migration.poolId)} target="_blank" rel="noreferrer">VIEW CETUS POOL ↗</a>
+              </>
+            ) : (
+              <p className="labs-muted">The Cetus position is locked. Waiting for its migration receipt to index…</p>
+            )}
+            <p className="labs-fineprint">LP principal is permanently locked. Creator fee collection is the next upgrade.</p>
+          </div>
+        ) : (
+          <div className="labs-closed">
+            <span className="labs-chip labs-chip--orange">CURVE CLOSED</span>
+            <h3>Ready for Cetus.</h3>
+            <p className="labs-muted">
+              {formatMilliTokens(launch.lpReserve, 0)} tokens and {formatMist(launch.curveQuote, 4)} SUI are reserved for the Cetus position. Any wallet can trigger the migration; the funds can only go into the locked position.
+            </p>
+            <button type="button" className="labs-btn labs-btn--acid labs-btn--big" onClick={() => void migrate()} disabled={busy}>
+              {busy ? 'MIGRATING…' : account ? 'MIGRATE TO CETUS' : 'CONNECT TO MIGRATE'}
+            </button>
+          </div>
+        )
       ) : side === 'buy' ? (
         <>
           <label className="labs-field labs-amount-field">
@@ -613,11 +685,18 @@ function TradePanel({
           {note}{lastDigest && <> <a href={EXPLORER_TX(lastDigest)} target="_blank" rel="noreferrer">tx ↗</a></>}
         </p>
       )}
-      <div className="labs-trade-foot">
-        <span>1% curve fee</span>
-        <span>50% to creator</span>
-        <span>3% max slippage</span>
-      </div>
+      {!closed ? (
+        <div className="labs-trade-foot">
+          <span>1% curve fee</span>
+          <span>50% to creator</span>
+          <span>3% max slippage</span>
+        </div>
+      ) : (
+        <div className="labs-trade-foot">
+          <span>{launch.phase === 2 ? 'CETUS FULL RANGE' : 'PERMISSIONLESS MIGRATION'}</span>
+          <span>PRINCIPAL LOCKED</span>
+        </div>
+      )}
     </aside>
   );
 }
@@ -678,7 +757,8 @@ export default function LabsPage() {
   const selected = useMemo(() => feed.find((launch) => launch.id === selectedId) ?? null, [feed, selectedId]);
   const filtered = useMemo(() => {
     if (filter === 'live') return feed.filter((launch) => launch.phase === 0);
-    if (filter === 'graduated') return feed.filter((launch) => launch.phase !== 0);
+    if (filter === 'graduated') return feed.filter((launch) => launch.phase === 1);
+    if (filter === 'cetus') return feed.filter((launch) => launch.phase === 2);
     return feed;
   }, [feed, filter]);
   const recentTrades = useMemo(
@@ -780,8 +860,8 @@ export default function LabsPage() {
                     <div className="labs-launch-art-wrap">
                       <Art image={selected.image} name={selected.name} />
                       <div className="labs-launch-badge">
-                        <span className={selected.phase === 0 ? 'labs-live-dot' : 'labs-live-dot is-done'} />
-                        {selected.phase === 0 ? 'ON THE CURVE' : 'CURVE CLOSED'}
+                        <span className={`labs-live-dot${selected.phase === 0 ? '' : selected.phase === 1 ? ' is-done' : ' is-migrated'}`} />
+                        {phaseLabel(selected.phase)}
                       </div>
                       <span className="labs-launch-seq">#{selected.sequence}</span>
                     </div>
@@ -814,7 +894,11 @@ export default function LabsPage() {
                   <Stat label="FDV" value={`${formatMist(milliFdvMist(selected), 2)} SUI`} hint="price × 1,000,000 supply" />
                   <Stat label="CURVE RAISED" value={`${formatMist(selected.curveQuote, 4)} SUI`} hint={`${milliPriceSui(selected).toFixed(7)} SUI / token`} />
                   <Stat label="TOKENS SOLD" value={formatMilliTokens(800_000_000_000_000n - selected.curveBase, 0)} hint={`${(milliProgressBps(selected) / 100).toFixed(2)}% of the 800,000 curve`} />
-                  <Stat label="LP RESERVE" value={formatMilliTokens(selected.lpReserve, 0)} hint="held for Cetus migration" />
+                  <Stat
+                    label={selected.phase === 2 ? 'CETUS LP' : 'LP RESERVE'}
+                    value={formatMilliTokens(selected.phase === 2 && selected.migration ? selected.migration.baseUsed : selected.lpReserve, 0)}
+                    hint={selected.phase === 2 ? 'locked full-range position' : selected.phase === 1 ? 'ready for Cetus migration' : 'held for Cetus migration'}
+                  />
                 </div>
 
                 <section className="labs-lower-grid">
@@ -856,7 +940,7 @@ export default function LabsPage() {
                       <li><b>40 SUI</b><span>net raised triggers graduation and closes the curve.</span></li>
                       <li><b>50%</b><span>of the 1% curve fee goes to the creator.</span></li>
                     </ul>
-                    <p className="labs-fineprint">Cetus migration is the next testnet milestone. Until then, completed curves hold their assets in the launch object.</p>
+                    <p className="labs-fineprint">At graduation, anyone can move the reserve into a locked full-range Cetus position. The NFT never leaves custody.</p>
                   </div>
                 </section>
               </>
@@ -904,9 +988,9 @@ export default function LabsPage() {
                 </div>
                 <div className="labs-feed-controls">
                   <div className="labs-filters" role="tablist" aria-label="Filter launches">
-                    {(['all', 'live', 'graduated'] as FeedFilter[]).map((value) => (
+                    {(['all', 'live', 'graduated', 'cetus'] as FeedFilter[]).map((value) => (
                       <button key={value} type="button" role="tab" aria-selected={filter === value} className={filter === value ? 'is-active' : ''} onClick={() => setFilter(value)}>
-                        {value === 'all' ? 'ALL' : value === 'live' ? 'ON THE CURVE' : 'CURVE CLOSED'}
+                        {value === 'all' ? 'ALL' : value === 'live' ? 'ON THE CURVE' : value === 'graduated' ? 'CURVE CLOSED' : 'ON CETUS'}
                       </button>
                     ))}
                   </div>
@@ -935,8 +1019,8 @@ export default function LabsPage() {
                       <button type="button" className="labs-card" key={launch.id} onClick={() => openLaunch(launch.id)}>
                         <div className="labs-card-art">
                           <Art image={launch.image} name={launch.name} />
-                          <span className={`labs-status ${launch.phase === 0 ? 'is-live' : 'is-graduated'}`}>
-                            <i />{launch.phase === 0 ? 'ON THE CURVE' : 'CURVE CLOSED'}
+                          <span className={`labs-status ${phaseClass(launch.phase)}`}>
+                            <i />{phaseLabel(launch.phase)}
                           </span>
                           <span className="labs-card-seq">#{launch.sequence}</span>
                           <span className="labs-card-age">{timeAgo(launch.createdAtMs)}</span>
@@ -965,12 +1049,12 @@ export default function LabsPage() {
               <div className="labs-explainer-cols">
                 <p><strong>01 / Pick the object.</strong> A testnet PFP, a game item, a digital mistake. If your wallet holds it and the type can be stored, it can be sacrificed.</p>
                 <p><strong>02 / The curve opens.</strong> 1,000,000 tokens exist at launch. 800,000 sit in the curve. Buyers push the price up; sellers push it back down.</p>
-                <p><strong>03 / 40 SUI and it&apos;s over.</strong> At 40 SUI of net proceeds the curve closes with 200,000 tokens reserved for graduation. Cetus migration is the next milestone.</p>
+                <p><strong>03 / 40 SUI and it&apos;s over.</strong> At 40 SUI of net proceeds the curve closes and 200,000 tokens plus the raise are ready for the Cetus position.</p>
               </div>
             </section>
           </>
         )}
-        <p className="labs-beta-note"><BeakerIcon size={13} /> FTW LABS · TESTNET EXPERIMENT · UNAUDITED · CETUS MIGRATION NEXT</p>
+        <p className="labs-beta-note"><BeakerIcon size={13} /> FTW LABS · TESTNET EXPERIMENT · UNAUDITED · CETUS MIGRATION ENABLED</p>
       </main>
       {connectOpen && <ConnectModal onClose={() => setConnectOpen(false)} />}
       {launchOpen && account && (

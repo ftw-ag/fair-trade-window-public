@@ -268,7 +268,7 @@ ca39658232ba2624842bf1e5fc3484ebeeb503d16e281d9ffc255d06fd4ff25c  ./app/src/comp
 16c2768c473e4aa3981742fce0f2db6dd2a4b85f134e4c911a94c9816a4fe469  ./app/src/components/TradePriceCheck.tsx
 2b0b9ce37bc9fc5abc5218d2ff92038eae621616c7fdb6ce689c70bed8efbd91  ./app/src/components/TradeSnapshot.tsx
 286b3ceb59766e73fc625e57d4e885aa48739349deaf17306ac69bbf79fab6e0  ./app/src/components/TradeTermsCard.tsx
-1ca470487aa164724a19f981d62ece659cb6148fcd06b742fe342b0b3dd7bfe8  ./app/src/config.ts
+67b8c85a535e115967b32a88f9c42c50ed871183b8ed3e88afa2e228868f9a1f  ./app/src/config.ts
 ed2257956dc15f26265c6890fc56b19c73d3089e13b9c410dd568a3b5aac8c05  ./app/src/lib/agentCanonical.ts
 59c3333bdcd96f903a2caff362f7308239e210ed3e43392028fc816a9c8edf78  ./app/src/lib/agents.ts
 a4c149a9abe4122341f1fae3da1d20620dc5850b1879fb4f151991019cd06213  ./app/src/lib/analytics.ts
@@ -291,7 +291,7 @@ e50de80310447b74e148ffec14a61c22aab8f827ec2564e33dba4408b996c8e2  ./app/src/lib/
 b96c4aee9e2f79d306ef878f040b85c02155185fd0e10f3f61c6a3aae1301da5  ./app/src/lib/marketMap.ts
 0c68aed05c2f1ed365825c235a2e91944f45204885167eaf8d02d5bde829fe5f  ./app/src/lib/memeTemplate.ts
 a810c19ec7506b5b51766b20409a354490eba6d5868ab7eed34ff5532e5e9ab1  ./app/src/lib/metrics.ts
-b3425ade004d2a6536deb5383d318f434d5f9a27702cd1878963b4957f7085fc  ./app/src/lib/milli.ts
+fc64239c8c37b14beeda03e2801b4acc3b0b1cbeac25df1dd08337bda5050f9c  ./app/src/lib/milli.ts
 797c6f20a9c0ac737884bd11995586ee9b68656f176cdfc1139ca703cfed9e00  ./app/src/lib/milliCoinTemplate.json
 06495b2112b8599a83173eb901208ac8f8baed1afb99dadac3ca3cb0ab00981b  ./app/src/lib/milliMath.ts
 8ec4f47cdb4f20af16ae2d971713dd6cfe1593cfd9db843249f76d24acd9c615  ./app/src/lib/ownedItems.ts
@@ -330,7 +330,7 @@ f7451f582939b94a359383b5320a518dc1f8af3adefe9f727d234b781821ebb5  ./app/src/page
 d977b36281a0c3e03a588b5e01895160cae92f574b1cfd42b11ec6b35c43e519  ./app/src/pages/DocsPage.tsx
 2ac9b3df3995cab5e65087260b448fab6e183d4dc1e842eadd73b42981ac38f9  ./app/src/pages/ItemPage.tsx
 83255431277ea719877193a68aa5ce83a65a9b232c16c3a7e0a63092301444d4  ./app/src/pages/ItemPassportPage.tsx
-fe5609be0d63c3902059ecde276e086d4ec8c62bd881893c66878af759fc3f8d  ./app/src/pages/LabsPage.tsx
+4b4706ede6651c64dbbff7ba9504fad47cf4e3751cf32890c7d76f3ada7f6dfb  ./app/src/pages/LabsPage.tsx
 e5f7ca4eebe60e61a6a192ca51ba10dd8d164bf16346bae1e2ab5070015ae5b7  ./app/src/pages/MarketPage.tsx
 749cb99d11d79b78d022adbc9b58ac1b9ae14fb95e79e30a7c6eb366dcc46ded  ./app/src/pages/MultisigPage.tsx
 cecf8bff9233dc8199f867240e80cb7a26c440fef3fdfeed36534dfcd3d5ad39  ./app/src/pages/PrivacyPage.tsx

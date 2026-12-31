@@ -3,7 +3,12 @@ import { fromBase64, toBase64 } from '@mysten/sui/utils';
 import { bcs } from '@mysten/bcs';
 import initMoveBytecode, { update_constants } from '@mysten/move-bytecode-template';
 import moveBytecodeWasmUrl from '@mysten/move-bytecode-template/web/move_bytecode_template_bg.wasm?url';
-import { SUI_GRAPHQL_URL, TRADE_PACKAGE_ID } from '../config';
+import {
+  CETUS_GLOBAL_CONFIG_ID,
+  CETUS_POOLS_ID,
+  SUI_GRAPHQL_URL,
+  TRADE_PACKAGE_ID,
+} from '../config';
 import { fetchKioskItems } from './kiosk';
 import { isKnownInventoryItemType } from './ownedItems';
 import { normalizeOwned, suiClient } from './sui';
@@ -20,15 +25,21 @@ import {
 
 const ENV = ((import.meta as any).env ?? {}) as Record<string, string | undefined>;
 
+// Calls target the latest published package. Events and Move types stay bound
+// to the original package ID that first defined them.
+const MILLI_ORIGINAL_PACKAGE_ID =
+  '0x238f14f5ed3d406e25fa0671cb36bcc61d15772678fde63d71cbf553e329e22c';
 export const MILLI_PACKAGE_ID =
-  ENV.VITE_MILLI_PACKAGE_ID || '0x238f14f5ed3d406e25fa0671cb36bcc61d15772678fde63d71cbf553e329e22c';
+  ENV.VITE_MILLI_PACKAGE_ID || '0x10b590eb48d9a51aaf7f114f6741aa02a27c51950ee644799a37f2ffbf633b94';
 export const MILLI_REGISTRY_ID =
   ENV.VITE_MILLI_REGISTRY_ID || '0xb7d1e54d34d0f1ed3b78f17bd035dc729c580551a7a195ad8bd9ad12b9d38dfd';
 export const MILLI_CLOCK_ID = '0x6';
 export const MILLI_TESTNET_PREVIEW = true;
 
-const LAUNCHED_EVENT = `${MILLI_PACKAGE_ID}::launch::Launched`;
-const TRADED_EVENT = `${MILLI_PACKAGE_ID}::launch::Traded`;
+const LAUNCHED_EVENT = `${MILLI_ORIGINAL_PACKAGE_ID}::launch::Launched`;
+const TRADED_EVENT = `${MILLI_ORIGINAL_PACKAGE_ID}::launch::Traded`;
+// Modules newly defined in v2 keep the v2 package as their type origin.
+const MIGRATED_EVENT = `${MILLI_PACKAGE_ID}::cetus_migration::Migrated`;
 
 // Earlier MILLI-branded dev sacrifices are kept on-chain for provenance but
 // are not product content in the FTW Labs feed.
@@ -50,6 +61,20 @@ export type MilliLaunch = MilliMarketState & {
   createdAtMs: number;
   completedAtMs: number;
   lpReserve: bigint;
+  migration?: MilliMigration;
+};
+
+export type MilliMigration = {
+  migrationId: string;
+  poolId: string;
+  positionId: string;
+  creator: string;
+  baseUsed: bigint;
+  quoteUsed: bigint;
+  baseDust: bigint;
+  quoteDust: bigint;
+  tickSpacing: number;
+  atMs: number;
 };
 
 export type MilliTrade = {
@@ -294,6 +319,25 @@ function parseTrade(raw: Record<string, any>): MilliTrade {
   };
 }
 
+function parseMigration(raw: Record<string, any>): (MilliMigration & { launchId: string }) | null {
+  const launchId = String(raw.launch_id ?? '');
+  const migrationId = String(raw.migration_id ?? '');
+  if (!launchId || !migrationId) return null;
+  return {
+    launchId,
+    migrationId,
+    poolId: String(raw.pool_id ?? ''),
+    positionId: String(raw.position_id ?? ''),
+    creator: String(raw.creator ?? ''),
+    baseUsed: uint(raw.base_used),
+    quoteUsed: uint(raw.quote_used),
+    baseDust: uint(raw.base_dust),
+    quoteDust: uint(raw.quote_dust),
+    tickSpacing: numberValue(raw.tick_spacing),
+    atMs: numberValue(raw.at_ms),
+  };
+}
+
 type LaunchMeta = {
   id: string;
   nftId: string;
@@ -306,7 +350,12 @@ type LaunchMeta = {
   createdAtMs: number;
 };
 
-function launchFromObject(meta: LaunchMeta, json: any, fallback?: MilliTrade): MilliLaunch {
+function launchFromObject(
+  meta: LaunchMeta,
+  json: any,
+  fallback?: MilliTrade,
+  migration?: MilliMigration,
+): MilliLaunch {
   const initial = {
     virtualBase: MILLI_INITIAL_VIRTUAL_BASE,
     virtualQuote: MILLI_INITIAL_VIRTUAL_QUOTE,
@@ -324,6 +373,10 @@ function launchFromObject(meta: LaunchMeta, json: any, fallback?: MilliTrade): M
       }
     : initial;
 
+  const phase = json?.phase !== undefined ? numberValue(json.phase) : state.phase;
+  const migratedTotalBase = migration ? migration.baseUsed + migration.baseDust : null;
+  const migratedTotalQuote = migration ? migration.quoteUsed + migration.quoteDust : null;
+
   return {
     ...meta,
     image: safeImageUrl(json?.image_url ?? meta.image),
@@ -333,18 +386,24 @@ function launchFromObject(meta: LaunchMeta, json: any, fallback?: MilliTrade): M
     virtualBase: json?.virtual_base !== undefined ? uint(json.virtual_base) : state.virtualBase,
     virtualQuote: json?.virtual_quote !== undefined ? uint(json.virtual_quote) : state.virtualQuote,
     curveBase: json?.base !== undefined ? uint(json.base) : state.curveBase,
-    curveQuote: json?.quote !== undefined ? uint(json.quote) : state.curveQuote,
-    phase: json?.phase !== undefined ? numberValue(json.phase) : state.phase,
+    curveQuote: migratedTotalQuote !== null
+      ? migratedTotalQuote
+      : json?.quote !== undefined ? uint(json.quote) : state.curveQuote,
+    phase,
     createdAtMs: json?.created_ms !== undefined ? numberValue(json.created_ms) : meta.createdAtMs,
     completedAtMs: json?.completed_ms !== undefined ? numberValue(json.completed_ms) : 0,
-    lpReserve: json?.lp_reserve !== undefined ? uint(json.lp_reserve) : MILLI_LP_RESERVE_RAW,
+    lpReserve: migratedTotalBase !== null
+      ? migratedTotalBase
+      : json?.lp_reserve !== undefined ? uint(json.lp_reserve) : MILLI_LP_RESERVE_RAW,
+    ...(migration ? { migration } : {}),
   };
 }
 
 export async function fetchMilliFeed(): Promise<{ launches: MilliLaunch[]; trades: MilliTrade[] }> {
-  const [launchRows, tradeRows] = await Promise.all([
+  const [launchRows, tradeRows, migrationRows] = await Promise.all([
     gqlEvents(LAUNCHED_EVENT),
     gqlEvents(TRADED_EVENT),
+    gqlEvents(MIGRATED_EVENT).catch(() => []),
   ]);
 
   const metaById = new Map<string, LaunchMeta>();
@@ -373,6 +432,13 @@ export async function fetchMilliFeed(): Promise<{ launches: MilliLaunch[]; trade
     if (!current || trade.atMs >= current.atMs) latestTrade.set(trade.launchId, trade);
   }
 
+  const migrations = new Map<string, MilliMigration>();
+  for (const raw of migrationRows) {
+    const migration = parseMigration(raw);
+    if (!migration) continue;
+    migrations.set(migration.launchId, migration);
+  }
+
   const ids = [...metaById.keys()].slice(0, 80);
   let objects: any[] = [];
   if (ids.length) {
@@ -384,7 +450,7 @@ export async function fetchMilliFeed(): Promise<{ launches: MilliLaunch[]; trade
     .map((id) => {
       const meta = metaById.get(id)!;
       const object = objects.find((entry: any) => entry.objectId === id);
-      return launchFromObject(meta, object?.json ?? {}, latestTrade.get(id));
+      return launchFromObject(meta, object?.json ?? {}, latestTrade.get(id), migrations.get(id));
     })
     .sort((a, b) => b.createdAtMs - a.createdAtMs || b.sequence - a.sequence);
 
@@ -536,6 +602,26 @@ export function buildMilliSellTx(input: {
     ],
   });
   tx.setGasBudget(100_000_000);
+  return tx;
+}
+
+export function buildMilliMigrateTx(input: {
+  launchId: string;
+  nftType: string;
+  coinType: string;
+}): Transaction {
+  const tx = new Transaction();
+  tx.moveCall({
+    target: `${MILLI_PACKAGE_ID}::cetus_migration::migrate`,
+    typeArguments: [fullType(input.nftType), fullType(input.coinType)],
+    arguments: [
+      tx.object(input.launchId),
+      tx.object(CETUS_GLOBAL_CONFIG_ID),
+      tx.object(CETUS_POOLS_ID),
+      tx.object(MILLI_CLOCK_ID),
+    ],
+  });
+  tx.setGasBudget(300_000_000);
   return tx;
 }
 

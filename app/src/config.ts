@@ -24,6 +24,12 @@ export const PACKAGE_ID = pick(
 export const TRADE_PACKAGE_ID =
   '0x3f208e320dcf9c7c6b26c937ef7db43d17e2857c7e8e5df9967df9428f25ac5d';
 
+// Cetus CLMM testnet objects pinned by milli::cetus_migration.
+export const CETUS_GLOBAL_CONFIG_ID =
+  '0xc6273f844b4bc258952c4e477697aa12c918c8e08106fac6b934811298c9820a';
+export const CETUS_POOLS_ID =
+  '0x20a086e6fa0741b3ca77d033a65faf0871349b986ddbdde6fa1d85d78a5f4222';
+
 // Type origin for objects first published in the canonical trade package.
 export const TRADE_ORIGINAL_ID =
   '0xcdb93506679e6a48424dec777adf437dd7359820f8cfe17633d4e9d608406a53';
