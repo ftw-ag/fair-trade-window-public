@@ -1002,9 +1002,10 @@ function VaultDetail({ vault, account, onBack, onRefresh }: {
 
 // === Create ===
 
-function CreatePanel({ onBack, onLaunched }: {
+function CreatePanel({ onBack, onLaunched, initialNftId }: {
   onBack: () => void;
   onLaunched: (vaultId: string | null, digest: string, name: string) => Promise<void>;
+  initialNftId?: string;
 }) {
   const { account, signAndExecute } = useWallet();
   const [nfts, setNfts] = useState<MilliNft[]>([]);
@@ -1078,6 +1079,14 @@ function CreatePanel({ onBack, onLaunched }: {
     setImage((nft.image || '').slice(0, 512));
     setSymbol(defaultSymbol(nft.name || ''));
   }
+
+  useEffect(() => {
+    if (!initialNftId || nftId || nfts.length === 0) return;
+    const match = nfts.find((nft) => nft.objectId === initialNftId);
+    if (match) pickNft(match);
+    // Preselect once when the inventory deep-link arrives.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialNftId, nftId, nfts]);
 
   function collected(): { launch: Omit<PendingLaunch, 'shareCoinObjectId' | 'shareType' | 'publishedDigest'>; targetMist: bigint; bMinMist: bigint; deadlineMs: bigint } {
     if (!account) throw new Error('Connect a wallet first.');
@@ -1686,7 +1695,7 @@ export default function VaultCurvePage() {
         <nav className="vc-links" aria-label="VaultCurve">
           <button type="button" className={!selectedId && !createOpen ? 'is-active' : ''} onClick={goBoard}>Board</button>
           <button type="button" className={createOpen ? 'is-active' : ''} onClick={openCreate}>Create a vault</button>
-          <a href="/labs">Labs</a>
+          <a href="/labs">Legacy Labs</a>
           <a href="/docs">Docs</a>
         </nav>
         <div className="vc-wallet">
@@ -1718,7 +1727,11 @@ export default function VaultCurvePage() {
           )
         ) : createOpen ? (
           account ? (
-            <CreatePanel onBack={goBoard} onLaunched={handleLaunched} />
+            <CreatePanel
+              onBack={goBoard}
+              onLaunched={handleLaunched}
+              initialNftId={new URLSearchParams(window.location.search).get('nft') || undefined}
+            />
           ) : (
             <ConnectCard onBack={goBoard} />
           )
@@ -1726,15 +1739,15 @@ export default function VaultCurvePage() {
           <>
             <section className="vc-hero">
               <div className="vc-hero-copy">
-                <p className="vc-eyebrow">VAULTCURVE · SUI TESTNET</p>
-                <h1>One NFT.<br />One million shares.<br /><span>Every holder exits.</span></h1>
+                <p className="vc-eyebrow">VAULTCURVE · NFT TOKENIZATION · SUI TESTNET</p>
+                <h1>Tokenize one NFT.<br />One million shares.<br /><span>Every holder exits.</span></h1>
                 <p className="vc-lede">
                   Launch an NFT on a curve that graduates into a vault-owned Cetus position. A creator-set
                   buyout floor opens an auction; if it settles, every share redeems from the same fixed pool.
                   Basic launch uses the standard terms, and Advanced sets the auction length, creator share, and Cetus fee tier per vault.
                 </p>
                 <div className="vc-hero-actions">
-                  <button type="button" className="vc-btn primary" onClick={openCreate}>Create a vault <span>↗</span></button>
+                  <button type="button" className="vc-btn primary" onClick={openCreate}>Tokenize an NFT <span>↗</span></button>
                   <a className="vc-btn ghost" href="#board">Open the board</a>
                 </div>
                 {!account && (
@@ -1798,7 +1811,7 @@ export default function VaultCurvePage() {
                         ? 'Pick one NFT, set the raise and buyout floor, and publish the share package.'
                         : 'Try another filter, or launch the next vault.'}
                     </p>
-                    <button type="button" className="vc-btn primary" onClick={openCreate}>Create a vault</button>
+                    <button type="button" className="vc-btn primary" onClick={openCreate}>Tokenize an NFT</button>
                   </div>
                 </div>
               ) : (

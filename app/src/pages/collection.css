@@ -128,3 +128,6 @@
 .beast-owned-meta code { display: block; color: #5f5a52; font-size: 8px; margin-top: 5px; }
 @media (max-width: 800px) { .beast-owned-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 430px) { .beast-owned-grid { grid-template-columns: 1fr; } }
+.collection-head-tokenize { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.collection-head-tokenize .btn { white-space: nowrap; }
+@media (max-width: 520px) { .collection-head-tokenize { align-items: flex-start; } }

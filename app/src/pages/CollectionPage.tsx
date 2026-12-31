@@ -402,9 +402,14 @@ export default function CollectionPage({
 
   return (
     <main className="collection studio-page">
-      <header className="collection-head">
-        <p className="eyebrow">{t('inv.yourWallet')}</p>
-        <h1>{t('inv.title')}</h1>
+      <header className="collection-head collection-head-tokenize">
+        <div>
+          <p className="eyebrow">{t('inv.yourWallet')}</p>
+          <h1>{t('inv.title')}</h1>
+        </div>
+        <a className="btn primary small" href="/vaultcurve/create">
+          Tokenize an NFT <span aria-hidden="true">↗</span>
+        </a>
       </header>
 
       {isDemoHost && <DemoFaucet address={address} />}
@@ -868,6 +873,7 @@ export default function CollectionPage({
         <ItemPreview
           item={preview}
           seedContents={knownContents[preview.objectId]}
+          tokenizeHref={`/vaultcurve/create?nft=${preview.objectId}`}
           onOpen={() => {
             const id = preview.objectId;
             setPreview(null);
