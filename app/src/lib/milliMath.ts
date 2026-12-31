@@ -1,4 +1,4 @@
-/** Pure math for the MILLI launch page. Mirrors milli::launch. */
+/** Pure math for the FTW Labs launch page. Mirrors milli::launch. */
 
 export const MILLI_TOTAL_SUPPLY_RAW = 1_000_000_000_000_000n;
 export const MILLI_CURVE_SUPPLY_RAW = 800_000_000_000_000n;
@@ -141,7 +141,7 @@ export function milliTicker(name: string): string {
     .normalize('NFKD')
     .replace(/[^A-Za-z0-9]/g, '')
     .toUpperCase();
-  if (!value) value = 'MILLI';
+  if (!value) value = 'LABS';
   if (/^\d/.test(value)) value = `M${value}`;
   return value.slice(0, 8).padEnd(3, 'X');
 }

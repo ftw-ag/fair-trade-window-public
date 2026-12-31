@@ -20,7 +20,7 @@ export default function DesktopDock({
     { id: 'trade', label: t('nav.trade') },
     { id: 'collection', label: t('nav.inventory') },
   ];
-  tabs.push({ id: 'book', label: t('book.tab') }, { id: 'messages', label: t('nav.messages') });
+  tabs.push({ id: 'labs', label: t('labs.tab') }, { id: 'messages', label: t('nav.messages') });
 
   return createPortal(
     <nav className="desktop-dock" aria-label="Primary desktop">

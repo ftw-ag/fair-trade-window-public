@@ -2,8 +2,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { isEnokiWallet } from '@mysten/enoki';
 import { useWallet } from '../lib/wallet';
 import EnokiLogin from '../components/EnokiLogin';
+import BeakerIcon from '../components/BeakerIcon';
 import { useDialogA11y } from '../lib/useDialogA11y';
-import { EXPLORER_OBJECT, EXPLORER_TX, IS_MAINNET, SUI_NETWORK_LABEL } from '../config';
+import { EXPLORER_OBJECT, EXPLORER_TX, IS_MAINNET } from '../config';
 import { safeImageUrl } from '../lib/safeUrl';
 import {
   buildMilliBuyTx,
@@ -35,7 +36,7 @@ import {
   rawToDecimal,
   shortAddress,
 } from '../lib/milliMath';
-import './milli.css';
+import './labs.css';
 
 const SLIPPAGE_BPS = 300n;
 const FEED_REFRESH_MS = 12_000;
@@ -50,7 +51,7 @@ type PreparedCoin = {
 };
 
 function launchIdFromPath(): string | null {
-  const match = window.location.pathname.match(/^\/milli\/launch\/(0x[0-9a-f]{64})$/i);
+  const match = window.location.pathname.match(/^\/labs\/launch\/(0x[0-9a-f]{64})$/i);
   return match ? match[1] : null;
 }
 
@@ -76,7 +77,7 @@ function friendlyTradeError(error: unknown): string {
 function Art({ image, name, className = '' }: { image?: string; name: string; className?: string }) {
   const src = safeImageUrl(image);
   return (
-    <div className={`milli-art ${className}`}>
+    <div className={`labs-art ${className}`}>
       {src ? (
         <img src={src} alt="" referrerPolicy="no-referrer" loading="lazy" />
       ) : (
@@ -90,12 +91,12 @@ function WalletChoices() {
   const { wallets, connect, connectTestWallet, connecting, error } = useWallet();
   const regular = wallets.filter((wallet) => !isEnokiWallet(wallet as any));
   return (
-    <div className="milli-wallet-choices">
+    <div className="labs-wallet-choices">
       {regular.map((wallet) => (
         <button
           key={wallet.name}
           type="button"
-          className="milli-btn milli-btn--dark milli-wallet-choice"
+          className="labs-btn labs-btn--dark labs-wallet-choice"
           disabled={connecting}
           onClick={() => void connect(wallet)}
         >
@@ -106,13 +107,13 @@ function WalletChoices() {
       {!IS_MAINNET && (
         <button
           type="button"
-          className="milli-btn milli-btn--outline milli-wallet-choice"
+          className="labs-btn labs-btn--outline labs-wallet-choice"
           onClick={() => connectTestWallet()}
         >
           Use test wallet
         </button>
       )}
-      {error && <p className="milli-error" role="alert">{error}</p>}
+      {error && <p className="labs-error" role="alert">{error}</p>}
     </div>
   );
 }
@@ -121,12 +122,12 @@ function ConnectModal({ onClose }: { onClose: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
   useDialogA11y(ref, onClose);
   return (
-    <div className="milli-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
-      <div className="milli-panel milli-connect-panel" role="dialog" aria-modal="true" aria-label="Connect a Sui wallet" ref={ref}>
-        <button type="button" className="milli-close" onClick={onClose} aria-label="Close wallet connection" data-autofocus>×</button>
-        <p className="milli-eyebrow">CONNECT / SUI TESTNET</p>
+    <div className="labs-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
+      <div className="labs-panel labs-connect-panel" role="dialog" aria-modal="true" aria-label="Connect a Sui wallet" ref={ref}>
+        <button type="button" className="labs-close" onClick={onClose} aria-label="Close wallet connection" data-autofocus>×</button>
+        <p className="labs-eyebrow">CONNECT / SUI TESTNET</p>
         <h2>PLUG IN.</h2>
-        <p className="milli-muted">Use a Sui wallet with testnet SUI. TEST WALLET is fastest for a fresh browser.</p>
+        <p className="labs-muted">Use a Sui wallet with testnet SUI. TEST WALLET is fastest for a fresh browser.</p>
         <WalletChoices />
       </div>
     </div>
@@ -155,7 +156,7 @@ function LaunchModal({
   const [prepared, setPrepared] = useState<PreparedCoin | null>(null);
 
   const selected = nfts.find((nft) => nft.objectId === selectedId) ?? null;
-  const ticker = milliTicker(name.trim() || selected?.name || 'MILLI');
+  const ticker = milliTicker(name.trim() || selected?.name || 'LABS');
   const locked = Boolean(prepared);
 
   const closeIfIdle = useCallback(() => {
@@ -199,7 +200,7 @@ function LaunchModal({
     setError('');
     setNote('Minting a test NFT…');
     try {
-      const tx = buildMilliTestNftTx(`MILLI TEST ${Math.floor(1000 + Math.random() * 9000)}`);
+      const tx = buildMilliTestNftTx(`FTW LAB ${Math.floor(1000 + Math.random() * 9000)}`);
       await signAndExecute(tx);
       await new Promise((resolve) => setTimeout(resolve, 1000));
       await refreshNfts();
@@ -265,37 +266,37 @@ function LaunchModal({
   }
 
   return (
-    <div className="milli-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) closeIfIdle(); }}>
-      <div className="milli-panel milli-launch-modal" role="dialog" aria-modal="true" aria-label="Sacrifice an NFT and launch MILLI" ref={ref}>
-        <button type="button" className="milli-close" onClick={closeIfIdle} aria-label="Close launch" disabled={busy !== 'idle'} data-autofocus>×</button>
-        <div className="milli-modal-head">
-          <p className="milli-eyebrow">SACRIFICE MODE / ONE NFT → 1,000,000 TOKENS</p>
+    <div className="labs-modal-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) closeIfIdle(); }}>
+      <div className="labs-panel labs-launch-modal" role="dialog" aria-modal="true" aria-label="Sacrifice an NFT and launch FTW Labs" ref={ref}>
+        <button type="button" className="labs-close" onClick={closeIfIdle} aria-label="Close launch" disabled={busy !== 'idle'} data-autofocus>×</button>
+        <div className="labs-modal-head">
+          <p className="labs-eyebrow">SACRIFICE MODE / ONE NFT → 1,000,000 TOKENS</p>
           <h2>{prepared ? 'FINISH THE SACRIFICE.' : 'PICK YOUR SACRIFICE.'}</h2>
-          <p className="milli-muted">
+          <p className="labs-muted">
             The NFT goes into the launch contract permanently. There is no unlock, no reclaim, and no redemption.
           </p>
         </div>
 
         {prepared ? (
-          <div className="milli-prepared">
+          <div className="labs-prepared">
             <Art image={prepared.nft.image} name={prepared.nft.name} />
             <div>
-              <span className="milli-chip">COIN READY</span>
+              <span className="labs-chip">COIN READY</span>
               <h3>{prepared.name}</h3>
-              <p className="milli-muted">The 1,000,000 tokens exist. Lock <strong>{prepared.nft.name}</strong> to open the curve.</p>
-              <p className="milli-code">{prepared.coin.objectId}</p>
+              <p className="labs-muted">The 1,000,000 tokens exist. Lock <strong>{prepared.nft.name}</strong> to open the curve.</p>
+              <p className="labs-code">{prepared.coin.objectId}</p>
             </div>
           </div>
         ) : selected ? (
-          <div className="milli-prepared milli-picked">
+          <div className="labs-prepared labs-picked">
             <Art image={selected.image} name={selected.name} />
             <div>
-              <span className="milli-chip">SELECTED FOR SACRIFICE</span>
+              <span className="labs-chip">SELECTED FOR SACRIFICE</span>
               <h3>{selected.name}</h3>
-              <p className="milli-muted">The selected object will be stored inside the launch contract. No unlock function ever reads it out.</p>
+              <p className="labs-muted">The selected object will be stored inside the launch contract. No unlock function ever reads it out.</p>
               <button
                 type="button"
-                className="milli-text-btn milli-change-pick"
+                className="labs-text-btn labs-change-pick"
                 onClick={() => { setSelectedId(''); setName(''); setError(''); }}
                 disabled={busy !== 'idle'}
               >
@@ -305,22 +306,22 @@ function LaunchModal({
           </div>
         ) : (
           <>
-            <div className="milli-pick-head">
+            <div className="labs-pick-head">
               <span>YOUR WALLET OBJECTS</span>
-              <button type="button" className="milli-text-btn" onClick={() => void refreshNfts()} disabled={nftsLoading || busy !== 'idle'}>
+              <button type="button" className="labs-text-btn" onClick={() => void refreshNfts()} disabled={nftsLoading || busy !== 'idle'}>
                 {nftsLoading ? 'READING…' : 'REFRESH'}
               </button>
             </div>
-            {nftsError && <p className="milli-error" role="alert">{nftsError}</p>}
+            {nftsError && <p className="labs-error" role="alert">{nftsError}</p>}
             {nfts.length > 0 && (
-              <div className="milli-nft-grid" role="listbox" aria-label="Choose an NFT">
+              <div className="labs-nft-grid" role="listbox" aria-label="Choose an NFT">
                 {nfts.map((nft) => (
                   <button
                     type="button"
                     key={nft.objectId}
                     role="option"
                     aria-selected={selectedId === nft.objectId}
-                    className={`milli-nft-option${selectedId === nft.objectId ? ' is-selected' : ''}`}
+                    className={`labs-nft-option${selectedId === nft.objectId ? ' is-selected' : ''}`}
                     onClick={() => pick(nft)}
                     disabled={busy !== 'idle'}
                   >
@@ -332,18 +333,18 @@ function LaunchModal({
               </div>
             )}
             {!nftsLoading && nfts.length === 0 && (
-              <div className="milli-empty-pick">
+              <div className="labs-empty-pick">
                 <strong>No named objects found.</strong>
                 <p>Mint a free testnet NFT to try the full sacrifice.</p>
                 {!IS_MAINNET && (
-                  <button type="button" className="milli-btn milli-btn--outline" onClick={() => void mintTestNft()} disabled={busy !== 'idle'}>
+                  <button type="button" className="labs-btn labs-btn--outline" onClick={() => void mintTestNft()} disabled={busy !== 'idle'}>
                     {busy === 'minting' ? 'MINTING…' : 'MINT A TEST NFT'}
                   </button>
                 )}
               </div>
             )}
             {nfts.length > 0 && !IS_MAINNET && (
-              <button type="button" className="milli-text-btn milli-mint-more" onClick={() => void mintTestNft()} disabled={busy !== 'idle'}>
+              <button type="button" className="labs-text-btn labs-mint-more" onClick={() => void mintTestNft()} disabled={busy !== 'idle'}>
                 {busy === 'minting' ? 'MINTING…' : '+ MINT A TEST NFT'}
               </button>
             )}
@@ -351,8 +352,8 @@ function LaunchModal({
         )}
 
         {(selected || prepared) && (
-          <div className="milli-launch-form">
-            <label className="milli-field">
+          <div className="labs-launch-form">
+            <label className="labs-field">
               <span>COIN NAME</span>
               <input
                 value={prepared?.name ?? name}
@@ -363,13 +364,13 @@ function LaunchModal({
               />
               <small>${ticker} · fixed supply 1,000,000 · 9 decimals</small>
             </label>
-            <div className="milli-warning">
+            <div className="labs-warning">
               <span aria-hidden="true">!</span>
               <p><strong>The launch contract has no unlock function.</strong> The NFT is stored inside the shared launch object. You receive no tokens or SUI directly; the creator earns a share of trading fees.</p>
             </div>
             <button
               type="button"
-              className="milli-btn milli-btn--acid milli-btn--big"
+              className="labs-btn labs-btn--acid labs-btn--big"
               onClick={() => void launch()}
               disabled={busy !== 'idle' || !selected}
             >
@@ -378,9 +379,9 @@ function LaunchModal({
           </div>
         )}
 
-        {error && <p className="milli-error milli-error--box" role="alert">{error}</p>}
-        {note && <p className="milli-note" aria-live="polite">{note}</p>}
-        <p className="milli-fineprint">Two wallet signatures: publish coin, then lock NFT. Publishing needs about 1.5 SUI of testnet gas. The per-launch coin is immutable; the main MILLI testnet program remains upgradeable while Cetus migration is built.</p>
+        {error && <p className="labs-error labs-error--box" role="alert">{error}</p>}
+        {note && <p className="labs-note" aria-live="polite">{note}</p>}
+        <p className="labs-fineprint">Two wallet signatures: publish coin, then lock NFT. Publishing needs about 1.5 SUI of testnet gas. The per-launch coin is immutable; the main FTW Labs testnet program remains upgradeable while Cetus migration is built.</p>
       </div>
     </div>
   );
@@ -388,7 +389,7 @@ function LaunchModal({
 
 function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
-    <div className="milli-stat">
+    <div className="labs-stat">
       <span>{label}</span>
       <strong>{value}</strong>
       {hint && <small>{hint}</small>}
@@ -510,31 +511,31 @@ function TradePanel({
 
   if (!account) {
     return (
-      <aside className="milli-trade-panel">
-        <p className="milli-eyebrow">TRADE</p>
+      <aside className="labs-trade-panel">
+        <p className="labs-eyebrow">TRADE</p>
         <h2>PLUG IN TO APE.</h2>
-        <p className="milli-muted">Connect a Sui wallet to buy or sell on the curve.</p>
-        <button type="button" className="milli-btn milli-btn--acid milli-btn--big" onClick={onConnect}>CONNECT WALLET</button>
+        <p className="labs-muted">Connect a Sui wallet to buy or sell on the curve.</p>
+        <button type="button" className="labs-btn labs-btn--acid labs-btn--big" onClick={onConnect}>CONNECT WALLET</button>
       </aside>
     );
   }
 
   return (
-    <aside className="milli-trade-panel" aria-label="Trade launch">
-      <div className="milli-side-tabs" role="tablist" aria-label="Trade side">
+    <aside className="labs-trade-panel" aria-label="Trade launch">
+      <div className="labs-side-tabs" role="tablist" aria-label="Trade side">
         <button type="button" role="tab" aria-selected={side === 'buy'} className={side === 'buy' ? 'is-active' : ''} onClick={() => { setSide('buy'); setError(''); setNote(''); }}>BUY</button>
         <button type="button" role="tab" aria-selected={side === 'sell'} className={side === 'sell' ? 'is-active' : ''} onClick={() => { setSide('sell'); setError(''); setNote(''); }}>SELL</button>
       </div>
 
       {closed ? (
-        <div className="milli-closed">
-                      <span className="milli-chip milli-chip--orange">CURVE CLOSED</span>
+        <div className="labs-closed">
+                      <span className="labs-chip labs-chip--orange">CURVE CLOSED</span>
           <h3>{formatMilliTokens(launch.lpReserve, 0)} tokens are reserved for the next step.</h3>
-          <p className="milli-muted">Trading is closed. Cetus migration is the next milestone and is not part of this testnet build.</p>
+          <p className="labs-muted">Trading is closed. Cetus migration is the next milestone and is not part of this testnet build.</p>
         </div>
       ) : side === 'buy' ? (
         <>
-          <label className="milli-field milli-amount-field">
+          <label className="labs-field labs-amount-field">
             <span>PAY WITH SUI</span>
             <div>
               <input
@@ -547,29 +548,29 @@ function TradePanel({
               <b>SUI</b>
             </div>
           </label>
-          <div className="milli-quote-row">
+          <div className="labs-quote-row">
             <span>You receive</span>
             <strong>{buyQuoteResult.quote ? `${formatMilliTokens(buyQuoteResult.quote.baseOut)} $${launch.ticker}` : '—'}</strong>
           </div>
-          <div className="milli-quote-row milli-quote-row--small">
+          <div className="labs-quote-row labs-quote-row--small">
             <span>Min. received · 3% guard</span>
             <span>{buyQuoteResult.quote ? formatMilliTokens((buyQuoteResult.quote.baseOut * (10_000n - SLIPPAGE_BPS)) / 10_000n) : '—'}</span>
           </div>
           {buyQuoteResult.quote?.finishesCurve && (
-            <p className="milli-success">This buy completes the curve. Only {formatMist(buyQuoteResult.quote.quoteGross, 4)} SUI is charged; the excess is refunded.</p>
+            <p className="labs-success">This buy completes the curve. Only {formatMist(buyQuoteResult.quote.quoteGross, 4)} SUI is charged; the excess is refunded.</p>
           )}
-          {buyQuoteResult.error && <p className="milli-error" role="alert">{buyQuoteResult.error}</p>}
-          <button type="button" className="milli-btn milli-btn--acid milli-btn--big" onClick={() => void trade()} disabled={busy || !buyQuoteResult.quote}>
+          {buyQuoteResult.error && <p className="labs-error" role="alert">{buyQuoteResult.error}</p>}
+          <button type="button" className="labs-btn labs-btn--acid labs-btn--big" onClick={() => void trade()} disabled={busy || !buyQuoteResult.quote}>
             {busy ? 'SENDING…' : `BUY $${launch.ticker}`}
           </button>
         </>
       ) : (
         <>
-          <div className="milli-balance-line">
+          <div className="labs-balance-line">
             <span>YOUR {launch.ticker}</span>
             <strong>{coinsLoading ? '…' : formatMilliTokens(balance)}</strong>
           </div>
-          <label className="milli-field milli-amount-field">
+          <label className="labs-field labs-amount-field">
             <span>SELL TOKENS</span>
             <div>
               <input
@@ -579,31 +580,31 @@ function TradePanel({
                 placeholder="0.00"
                 aria-label={`${launch.ticker} to sell`}
               />
-              <button type="button" className="milli-max" onClick={() => setSellInput(rawToDecimal(balance, 9, 9))} disabled={balance <= 0n}>MAX</button>
+              <button type="button" className="labs-max" onClick={() => setSellInput(rawToDecimal(balance, 9, 9))} disabled={balance <= 0n}>MAX</button>
             </div>
           </label>
-          <div className="milli-quote-row">
+          <div className="labs-quote-row">
             <span>You receive</span>
             <strong>{sellQuoteResult.quote ? `${formatMist(sellQuoteResult.quote.netQuote, 4)} SUI` : '—'}</strong>
           </div>
-          <div className="milli-quote-row milli-quote-row--small">
+          <div className="labs-quote-row labs-quote-row--small">
             <span>Min. received · 3% guard</span>
             <span>{sellQuoteResult.quote ? formatMist((sellQuoteResult.quote.netQuote * (10_000n - SLIPPAGE_BPS)) / 10_000n, 4) : '—'}</span>
           </div>
-          {sellQuoteResult.error && <p className="milli-error" role="alert">{sellQuoteResult.error}</p>}
-          <button type="button" className="milli-btn milli-btn--acid milli-btn--big" onClick={() => void trade()} disabled={busy || !sellQuoteResult.quote || coinsLoading}>
+          {sellQuoteResult.error && <p className="labs-error" role="alert">{sellQuoteResult.error}</p>}
+          <button type="button" className="labs-btn labs-btn--acid labs-btn--big" onClick={() => void trade()} disabled={busy || !sellQuoteResult.quote || coinsLoading}>
             {busy ? 'SENDING…' : `SELL $${launch.ticker}`}
           </button>
         </>
       )}
 
-      {error && <p className="milli-error milli-error--box" role="alert">{error}</p>}
+      {error && <p className="labs-error labs-error--box" role="alert">{error}</p>}
       {note && (
-        <p className="milli-note" aria-live="polite">
+        <p className="labs-note" aria-live="polite">
           {note}{lastDigest && <> <a href={EXPLORER_TX(lastDigest)} target="_blank" rel="noreferrer">tx ↗</a></>}
         </p>
       )}
-      <div className="milli-trade-foot">
+      <div className="labs-trade-foot">
         <span>1% curve fee</span>
         <span>50% to creator</span>
         <span>3% max slippage</span>
@@ -612,8 +613,8 @@ function TradePanel({
   );
 }
 
-export default function MilliPage() {
-  const { wallets, account, wallet, disconnect } = useWallet();
+export default function LabsPage() {
+  const { account } = useWallet();
   const [feed, setFeed] = useState<MilliLaunch[]>([]);
   const [trades, setTrades] = useState<MilliTrade[]>([]);
   const [feedLoading, setFeedLoading] = useState(true);
@@ -634,7 +635,7 @@ export default function MilliPage() {
       setTrades(next.trades);
       setFeedError('');
     } catch (err) {
-      console.error('MILLI feed failed', err);
+      console.error('FTW Labs feed failed', err);
       setFeedError(err instanceof Error ? err.message : String(err));
     } finally {
       if (!quiet) setFeedLoading(false);
@@ -651,7 +652,7 @@ export default function MilliPage() {
 
   useEffect(() => {
     const previous = document.title;
-    document.title = 'MILLI — One NFT. One million tokens.';
+    document.title = 'FTW Labs — One NFT. One million tokens.';
     const onPop = () => setSelectedId(launchIdFromPath());
     window.addEventListener('popstate', onPop);
     return () => {
@@ -689,13 +690,13 @@ export default function MilliPage() {
   }
 
   function openLaunch(id: string) {
-    window.history.pushState({}, '', `/milli/launch/${id}`);
+    window.history.pushState({}, '', `/labs/launch/${id}`);
     setSelectedId(id);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   function goHome() {
-    window.history.pushState({}, '', '/milli');
+    window.history.pushState({}, '', '/labs');
     setSelectedId(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -741,72 +742,52 @@ export default function MilliPage() {
     await loadFeed(true);
   }
 
-  const connectedLabel = wallet?.name === 'FTW.AG Test Wallet' ? 'TEST WALLET' : 'WALLET';
-  const networkLabel = SUI_NETWORK_LABEL.toUpperCase();
-
   return (
-    <div className="milli-root">
-      <div className="milli-ribbon" role="region" aria-label="MILLI ticker">
-        <span>ONE NFT</span><i />
-        <span>1,000,000 TOKENS</span><i />
+    <div className="labs-root">
+      <div className="labs-ribbon" role="region" aria-label="FTW Labs">
+        <span className="labs-ribbon-brand"><BeakerIcon size={13} /> FTW LABS</span><i />
+        <span>ONE NFT → 1,000,000 TOKENS</span><i />
         <span>LOCKED FOREVER</span><i />
-        <span>SUI · TESTNET PREVIEW</span>
+        <span>SUI TESTNET PREVIEW</span>
       </div>
-      <header className="milli-header">
-        <button type="button" className="milli-wordmark" onClick={goHome} aria-label="MILLI home">
-          MILLI<span>·</span>
-        </button>
-        <div className="milli-header-actions">
-          <span className="milli-network-pill"><i />{networkLabel}</span>
-          {account ? (
-            <div className="milli-account">
-              <span className="milli-account-tag">{connectedLabel}</span>
-              <code title={account.address}>{shortAddress(account.address)}</code>
-              <button type="button" className="milli-logout" onClick={() => void disconnect()} aria-label="Disconnect wallet">×</button>
-            </div>
-          ) : (
-            <button type="button" className="milli-btn milli-btn--outline milli-btn--small" onClick={openConnect}>CONNECT</button>
-          )}
-        </div>
-      </header>
       <main>
         {selectedId ? (
-          <section className="milli-launch-view">
-            <button type="button" className="milli-back" onClick={goHome}>← THE FEED</button>
+          <section className="labs-launch-view">
+            <button type="button" className="labs-back" onClick={goHome}>← THE FEED</button>
             {!selected && feedLoading ? (
-              <div className="milli-loading">READING THE CHAIN…</div>
+              <div className="labs-loading">READING THE CHAIN…</div>
             ) : !selected ? (
-              <div className="milli-not-found">
-                <p className="milli-eyebrow">NOT FOUND</p>
+              <div className="labs-not-found">
+                <p className="labs-eyebrow">NOT FOUND</p>
                 <h1>That sacrifice isn&apos;t here.</h1>
-                <p className="milli-muted">It may still be indexing. Give it a second, or go back to the feed.</p>
-                {feedError && <p className="milli-error milli-error--box" role="alert">{feedError}</p>}
-                <button type="button" className="milli-btn milli-btn--acid" onClick={goHome}>BACK TO THE FEED</button>
+                <p className="labs-muted">It may still be indexing. Give it a second, or go back to the feed.</p>
+                {feedError && <p className="labs-error labs-error--box" role="alert">{feedError}</p>}
+                <button type="button" className="labs-btn labs-btn--acid" onClick={goHome}>BACK TO THE FEED</button>
               </div>
             ) : (
               <>
-                <div className="milli-launch-grid">
-                  <article className="milli-launch-art-card">
-                    <div className="milli-launch-art-wrap">
+                <div className="labs-launch-grid">
+                  <article className="labs-launch-art-card">
+                    <div className="labs-launch-art-wrap">
                       <Art image={selected.image} name={selected.name} />
-                      <div className="milli-launch-badge">
-                        <span className={selected.phase === 0 ? 'milli-live-dot' : 'milli-live-dot is-done'} />
+                      <div className="labs-launch-badge">
+                        <span className={selected.phase === 0 ? 'labs-live-dot' : 'labs-live-dot is-done'} />
                         {selected.phase === 0 ? 'ON THE CURVE' : 'CURVE CLOSED'}
                       </div>
-                      <span className="milli-launch-seq">#{selected.sequence}</span>
+                      <span className="labs-launch-seq">#{selected.sequence}</span>
                     </div>
-                    <div className="milli-launch-art-meta">
+                    <div className="labs-launch-art-meta">
                       <div>
-                        <p className="milli-eyebrow">SACRIFICED / {timeAgo(selected.createdAtMs).toUpperCase()}</p>
+                        <p className="labs-eyebrow">SACRIFICED / {timeAgo(selected.createdAtMs).toUpperCase()}</p>
                         <h1>{selected.name}</h1>
-                        <p className="milli-launch-ticker">${selected.ticker}</p>
+                        <p className="labs-launch-ticker">${selected.ticker}</p>
                       </div>
-                      <div className="milli-locked-stamp">LOCKED<br />FOREVER</div>
+                      <div className="labs-locked-stamp">LOCKED<br />FOREVER</div>
                     </div>
-                    <div className="milli-launch-creator">
+                    <div className="labs-launch-creator">
                       <span>CREATOR</span>
                       <code>{shortAddress(selected.creator)}</code>
-                      <span className="milli-dot-sep">·</span>
+                      <span className="labs-dot-sep">·</span>
                       <a href={`${EXPLORER_OBJECT(selected.id)}`} target="_blank" rel="noreferrer">OBJECT ↗</a>
                     </div>
                   </article>
@@ -820,27 +801,27 @@ export default function MilliPage() {
                   />
                 </div>
 
-                <div className="milli-stat-grid">
+                <div className="labs-stat-grid">
                   <Stat label="FDV" value={`${formatMist(milliFdvMist(selected), 2)} SUI`} hint="price × 1,000,000 supply" />
                   <Stat label="CURVE RAISED" value={`${formatMist(selected.curveQuote, 4)} SUI`} hint={`${milliPriceSui(selected).toFixed(7)} SUI / token`} />
                   <Stat label="TOKENS SOLD" value={formatMilliTokens(800_000_000_000_000n - selected.curveBase, 0)} hint={`${(milliProgressBps(selected) / 100).toFixed(2)}% of the 800,000 curve`} />
                   <Stat label="LP RESERVE" value={formatMilliTokens(selected.lpReserve, 0)} hint="held for Cetus migration" />
                 </div>
 
-                <section className="milli-lower-grid">
-                  <div className="milli-panel milli-history">
-                    <div className="milli-panel-head">
+                <section className="labs-lower-grid">
+                  <div className="labs-panel labs-history">
+                    <div className="labs-panel-head">
                       <div>
-                        <p className="milli-eyebrow">ON-CHAIN TAPE</p>
+                        <p className="labs-eyebrow">ON-CHAIN TAPE</p>
                         <h2>RECENT TRADES</h2>
                       </div>
-                      <span className="milli-live-label"><i /> LIVE</span>
+                      <span className="labs-live-label"><i /> LIVE</span>
                     </div>
                     {recentTrades.length === 0 ? (
-                      <p className="milli-muted milli-empty-history">No trades yet. The first buyer sets the tape.</p>
+                      <p className="labs-muted labs-empty-history">No trades yet. The first buyer sets the tape.</p>
                     ) : (
-                      <div className="milli-trade-table-wrap">
-                        <table className="milli-trade-table">
+                      <div className="labs-trade-table-wrap">
+                        <table className="labs-trade-table">
                           <thead><tr><th>AGE</th><th>SIDE</th><th>TOKENS</th><th>SUI</th><th>WALLET</th></tr></thead>
                           <tbody>
                             {recentTrades.map((trade, index) => (
@@ -857,8 +838,8 @@ export default function MilliPage() {
                       </div>
                     )}
                   </div>
-                  <div className="milli-panel milli-mechanism">
-                    <p className="milli-eyebrow">THE MECHANISM</p>
+                  <div className="labs-panel labs-mechanism">
+                    <p className="labs-eyebrow">THE MECHANISM</p>
                     <h2>ONE WAY IN.</h2>
                     <ul>
                       <li><b>0</b><span>NFT redemption paths. It stays inside the launch forever.</span></li>
@@ -866,7 +847,7 @@ export default function MilliPage() {
                       <li><b>40 SUI</b><span>net raised triggers graduation and closes the curve.</span></li>
                       <li><b>50%</b><span>of the 1% curve fee goes to the creator.</span></li>
                     </ul>
-                    <p className="milli-fineprint">Cetus migration is the next testnet milestone. Until then, completed curves hold their assets in the launch object.</p>
+                    <p className="labs-fineprint">Cetus migration is the next testnet milestone. Until then, completed curves hold their assets in the launch object.</p>
                   </div>
                 </section>
               </>
@@ -874,91 +855,91 @@ export default function MilliPage() {
           </section>
         ) : (
           <>
-            <section className="milli-hero">
-              <div className="milli-hero-glow" aria-hidden="true" />
-              <div className="milli-hero-copy">
-                <p className="milli-eyebrow">THE DEGEN LAUNCHPAD FOR THINGS YOU OWN</p>
+            <section className="labs-hero">
+              <div className="labs-hero-glow" aria-hidden="true" />
+              <div className="labs-hero-copy">
+                <p className="labs-eyebrow">THE FTW LAUNCH BENCH FOR THINGS YOU OWN</p>
                 <h1>ONE NFT.<br /><em>ONE MILLION</em><br />TOKENS.</h1>
-                <p className="milli-lede">Lock the NFT forever. Launch a fixed-supply coin on a live curve. No presale. No team bag. No way back.</p>
-                <div className="milli-hero-actions">
-                  <button type="button" className="milli-btn milli-btn--acid milli-btn--hero" onClick={startLaunch}>SACRIFICE AN NFT <span>↗</span></button>
-                  <a className="milli-hero-link" href="#feed">SEE THE FEED <span>↓</span></a>
+                <p className="labs-lede">Lock the NFT forever. Launch a fixed-supply coin on a live curve. No presale. No team bag. No way back.</p>
+                <div className="labs-hero-actions">
+                  <button type="button" className="labs-btn labs-btn--acid labs-btn--hero" onClick={startLaunch}>SACRIFICE AN NFT <span>↗</span></button>
+                  <a className="labs-hero-link" href="#feed">SEE THE FEED <span>↓</span></a>
                 </div>
-                {lastTradeNote && <p className="milli-note">{lastTradeNote}</p>}
-                {lastLaunchDigest && !lastTradeNote && <p className="milli-note">Latest launch: <a href={EXPLORER_TX(lastLaunchDigest)} target="_blank" rel="noreferrer">tx {shortAddress(lastLaunchDigest)} ↗</a></p>}
+                {lastTradeNote && <p className="labs-note">{lastTradeNote}</p>}
+                {lastLaunchDigest && !lastTradeNote && <p className="labs-note">Latest launch: <a href={EXPLORER_TX(lastLaunchDigest)} target="_blank" rel="noreferrer">tx {shortAddress(lastLaunchDigest)} ↗</a></p>}
               </div>
-              <div className="milli-ticket" aria-label="The MILLI rule">
-                <div className="milli-ticket-top"><span>THE ONLY RULE</span><span>01 / 01</span></div>
-                <div className="milli-ticket-main">
-                  <span className="milli-ticket-small">1 NFT</span>
-                  <span className="milli-ticket-arrow">→</span>
+              <div className="labs-ticket" aria-label="The FTW Labs rule">
+                <div className="labs-ticket-top"><span>THE LAB RULE</span><span>01 / 01</span></div>
+                <div className="labs-ticket-main">
+                  <span className="labs-ticket-small">1 NFT</span>
+                  <span className="labs-ticket-arrow">→</span>
                   <strong>1,000,000</strong>
-                  <span className="milli-ticket-unit">TOKENS</span>
+                  <span className="labs-ticket-unit">TOKENS</span>
                 </div>
-                <div className="milli-ticket-foot"><span>LOCKED FOREVER</span><span>SUI / TESTNET</span></div>
+                <div className="labs-ticket-foot"><span>LOCKED FOREVER</span><span>FTW.AG / LABS</span></div>
               </div>
             </section>
 
-            <div className="milli-proof-strip">
+            <div className="labs-proof-strip">
               <span><b>1,000,000</b> FIXED SUPPLY</span>
               <span><b>80%</b> CURVE INVENTORY</span>
               <span><b>1%</b> CURVE FEE</span>
               <span><b>0</b> UNLOCK FUNCTIONS</span>
             </div>
 
-            <section id="feed" className="milli-feed-section">
-              <div className="milli-section-head">
+            <section id="feed" className="labs-feed-section">
+              <div className="labs-section-head">
                 <div>
-                  <p className="milli-eyebrow">LIVE FROM THE CURVE</p>
+                  <p className="labs-eyebrow">LIVE FROM THE CURVE</p>
                   <h2>WHAT JUST GOT<br /><em>SACRIFICED.</em></h2>
                 </div>
-                <div className="milli-feed-controls">
-                  <div className="milli-filters" role="tablist" aria-label="Filter launches">
+                <div className="labs-feed-controls">
+                  <div className="labs-filters" role="tablist" aria-label="Filter launches">
                     {(['all', 'live', 'graduated'] as FeedFilter[]).map((value) => (
                       <button key={value} type="button" role="tab" aria-selected={filter === value} className={filter === value ? 'is-active' : ''} onClick={() => setFilter(value)}>
                         {value === 'all' ? 'ALL' : value === 'live' ? 'ON THE CURVE' : 'CURVE CLOSED'}
                       </button>
                     ))}
                   </div>
-                  <button type="button" className="milli-text-btn" onClick={() => void loadFeed()} disabled={feedLoading}>{feedLoading ? 'SYNCING…' : 'SYNC'}</button>
+                  <button type="button" className="labs-text-btn" onClick={() => void loadFeed()} disabled={feedLoading}>{feedLoading ? 'SYNCING…' : 'SYNC'}</button>
                 </div>
               </div>
 
-              {feedError && <div className="milli-error milli-error--box" role="alert">{feedError}</div>}
+              {feedError && <div className="labs-error labs-error--box" role="alert">{feedError}</div>}
               {feedLoading && feed.length === 0 ? (
-                <div className="milli-loading">READING THE CHAIN…</div>
+                <div className="labs-loading">READING THE CHAIN…</div>
               ) : filtered.length === 0 ? (
-                <div className="milli-empty-feed">
-                  <div className="milli-empty-glyph" aria-hidden="true">Ø</div>
+                <div className="labs-empty-feed">
+                  <div className="labs-empty-glyph" aria-hidden="true">Ø</div>
                   <div>
                     <h3>{feed.length === 0 ? 'NOTHING SACRIFICED YET.' : 'NOTHING IN THIS LANE YET.'}</h3>
-                    <p className="milli-muted">{feed.length === 0 ? 'The first launch is the hardest. Put an NFT on the pyre.' : 'Try another filter, or be the next launch.'}</p>
-                    <button type="button" className="milli-btn milli-btn--acid" onClick={startLaunch}>SACRIFICE AN NFT</button>
+                    <p className="labs-muted">{feed.length === 0 ? 'The first launch is the hardest. Put an NFT on the pyre.' : 'Try another filter, or be the next launch.'}</p>
+                    <button type="button" className="labs-btn labs-btn--acid" onClick={startLaunch}>SACRIFICE AN NFT</button>
                   </div>
                 </div>
               ) : (
-                <div className="milli-grid">
+                <div className="labs-grid">
                   {filtered.map((launch) => {
                     const progress = Math.min(100, milliProgressBps(launch) / 100);
                     const symbol = `$${launch.ticker}`;
                     return (
-                      <button type="button" className="milli-card" key={launch.id} onClick={() => openLaunch(launch.id)}>
-                        <div className="milli-card-art">
+                      <button type="button" className="labs-card" key={launch.id} onClick={() => openLaunch(launch.id)}>
+                        <div className="labs-card-art">
                           <Art image={launch.image} name={launch.name} />
-                          <span className={`milli-status ${launch.phase === 0 ? 'is-live' : 'is-graduated'}`}>
+                          <span className={`labs-status ${launch.phase === 0 ? 'is-live' : 'is-graduated'}`}>
                             <i />{launch.phase === 0 ? 'ON THE CURVE' : 'CURVE CLOSED'}
                           </span>
-                          <span className="milli-card-seq">#{launch.sequence}</span>
-                          <span className="milli-card-age">{timeAgo(launch.createdAtMs)}</span>
+                          <span className="labs-card-seq">#{launch.sequence}</span>
+                          <span className="labs-card-age">{timeAgo(launch.createdAtMs)}</span>
                         </div>
-                        <div className="milli-card-body">
-                          <div className="milli-card-title"><h3>{launch.name}</h3><span>{symbol}</span></div>
-                          <div className="milli-card-stats">
+                        <div className="labs-card-body">
+                          <div className="labs-card-title"><h3>{launch.name}</h3><span>{symbol}</span></div>
+                          <div className="labs-card-stats">
                             <div><span>FDV</span><strong>{formatMist(milliFdvMist(launch), 2)} SUI</strong></div>
                             <div><span>RAISED</span><strong>{formatMist(launch.curveQuote, 3)} SUI</strong></div>
                           </div>
-                          <div className="milli-progress"><i style={{ width: `${progress}%` }} /></div>
-                          <div className="milli-card-foot"><span>{progress.toFixed(1)}% of curve</span><span>VIEW ↗</span></div>
+                          <div className="labs-progress"><i style={{ width: `${progress}%` }} /></div>
+                          <div className="labs-card-foot"><span>{progress.toFixed(1)}% of curve</span><span>VIEW ↗</span></div>
                         </div>
                       </button>
                     );
@@ -967,12 +948,12 @@ export default function MilliPage() {
               )}
             </section>
 
-            <section className="milli-explainer">
+            <section className="labs-explainer">
               <div>
-                <p className="milli-eyebrow">NO ROADMAP. JUST A CURVE.</p>
+                <p className="labs-eyebrow">NO ROADMAP. JUST A CURVE.</p>
                 <h2>THE NFT IS THE<br /><em>ORIGIN STORY.</em></h2>
               </div>
-              <div className="milli-explainer-cols">
+              <div className="labs-explainer-cols">
                 <p><strong>01 / Pick the object.</strong> A testnet PFP, a game item, a digital mistake. If your wallet holds it and the type can be stored, it can be sacrificed.</p>
                 <p><strong>02 / The curve opens.</strong> 1,000,000 tokens exist at launch. 800,000 sit in the curve. Buyers push the price up; sellers push it back down.</p>
                 <p><strong>03 / 40 SUI and it&apos;s over.</strong> At 40 SUI of net proceeds the curve closes with 200,000 tokens reserved for graduation. Cetus migration is the next milestone.</p>
@@ -980,11 +961,8 @@ export default function MilliPage() {
             </section>
           </>
         )}
+        <p className="labs-beta-note"><BeakerIcon size={13} /> FTW LABS · TESTNET EXPERIMENT · UNAUDITED · CETUS MIGRATION NEXT</p>
       </main>
-      <footer className="milli-footer">
-        <div><span className="milli-wordmark milli-wordmark--footer">MILLI<span>·</span></span><p>One NFT. One million tokens. Locked forever.</p></div>
-        <div className="milli-footer-meta"><span>SUI TESTNET PREVIEW · UNAUDITED</span><a href="/">built by FTW.AG ↗</a></div>
-      </footer>
       {connectOpen && <ConnectModal onClose={() => setConnectOpen(false)} />}
       {launchOpen && account && (
         <LaunchModal

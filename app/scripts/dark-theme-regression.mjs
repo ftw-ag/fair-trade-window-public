@@ -123,15 +123,10 @@ try {
   await scan(page, 'dark account menu');
   await page.locator('.account-trigger').click();
 
-  for (const name of ['Trade', 'Inventory', 'Offers', 'Messages']) {
+  for (const name of ['Trade', 'Inventory', 'Labs', 'Messages']) {
     await page.locator('.mobile-tabbar button').filter({ hasText: name }).first().click();
     await page.waitForTimeout(650);
     await scan(page, `dark ${name} tab`);
-    if (name === 'Offers') {
-      await page.getByRole('button', { name: 'New offer', exact: true }).click();
-      await page.waitForTimeout(350);
-      await scan(page, 'dark Offers → New offer');
-    }
   }
 
   await page.reload({ waitUntil: 'load', timeout: 60_000 });

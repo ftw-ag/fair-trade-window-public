@@ -33,7 +33,9 @@ import DesktopDock from './components/DesktopDock';
 import CopyToast from './components/CopyToast';
 import ConnectionDebug from './components/ConnectionDebug';
 import SiteFooter from './components/SiteFooter';
-import MilliPage from './pages/MilliPage';
+import LabsPage from './pages/LabsPage';
+
+const isLabsPath = (pathname: string) => pathname === '/labs' || pathname.startsWith('/labs/');
 
 export default function App() {
   resetLegacyLocalState();
@@ -55,7 +57,13 @@ export default function App() {
   const [agentsPath, setAgentsPath] = useState(() => window.location.pathname === '/agents');
   const [windowPath, setWindowPath] = useState(() => window.location.pathname === '/window');
   const [approvePath, setApprovePath] = useState(() => window.location.pathname === '/approve');
-  const [page, setPage] = useState<'trade' | 'book' | 'messages' | 'collection' | 'market'>(() => new URLSearchParams(window.location.search).has('offer') ? 'book' : 'trade');
+  const [page, setPage] = useState<'trade' | 'book' | 'messages' | 'collection' | 'market' | 'labs'>(() => (
+    isLabsPath(window.location.pathname)
+      ? 'labs'
+      : new URLSearchParams(window.location.search).has('offer')
+        ? 'book'
+        : 'trade'
+  ));
   // Keep the trade room mounted across tab switches: the room socket carries a
   // wallet-signed auth, and remounting would ask for that signature again.
   const [collectionMounted, setCollectionMounted] = useState(false);
@@ -89,6 +97,11 @@ export default function App() {
       setAgentsPath(window.location.pathname === '/agents');
       setWindowPath(window.location.pathname === '/window');
       setApprovePath(window.location.pathname === '/approve');
+      if (isLabsPath(window.location.pathname)) {
+        setPage('labs');
+      } else if (window.location.pathname === '/') {
+        setPage((current) => current === 'labs' ? 'trade' : current);
+      }
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
@@ -136,8 +149,9 @@ export default function App() {
     setPage('market');
   }
 
-  function goTab(next: 'trade' | 'book' | 'messages' | 'collection' | 'market') {
-    if (window.location.pathname !== '/') window.history.pushState({}, '', '/');
+  function goTab(next: 'trade' | 'book' | 'messages' | 'collection' | 'market' | 'labs') {
+    const nextPath = next === 'labs' ? '/labs' : '/';
+    if (window.location.pathname !== nextPath) window.history.pushState({}, '', nextPath);
     setItemId(null);
     setCategoryId(null);
     if (next === 'collection') {
@@ -146,7 +160,7 @@ export default function App() {
     }
     if (next === 'market') setMarketMounted(true);
     setPage(next);
-    if (window.matchMedia('(max-width: 700px)').matches) {
+    if (next === 'labs' || window.matchMedia('(max-width: 700px)').matches) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }
@@ -168,7 +182,10 @@ export default function App() {
   if (window.location.pathname === '/recover') return <RecoveryPage />;
   if (/^\/passport\/[0-9a-f]{64}$/.test(window.location.pathname)) return <ItemPassportPage />;
   if (window.location.pathname === '/docs') return <DocsPage />;
-  if (window.location.pathname === '/milli' || window.location.pathname.startsWith('/milli/')) return <MilliPage />;
+  if (window.location.pathname === '/milli' || window.location.pathname.startsWith('/milli/')) {
+    window.location.replace(`/labs${window.location.pathname.slice('/milli'.length)}${window.location.search}${window.location.hash}`);
+    return null;
+  }
   {
     const offerPath = window.location.pathname.match(/^\/offer\/([0-9a-f]{64})$/i);
     if (offerPath) {
@@ -196,8 +213,8 @@ export default function App() {
       <CopyToast />
       <AnalyticsConsent />
       <ConnectionDebug />
-      <a className="skip-link" href="#main-content">{t('nav.skip')}</a>
       <nav className="nav" aria-label="Primary">
+        <a className="skip-link" href="#main-content">{t('nav.skip')}</a>
         <button
           type="button"
           className="brand"
@@ -239,6 +256,7 @@ export default function App() {
           >
             <TradePage address={account.address} onViewInventory={() => goTab('collection')} onRoomActiveChange={setTradeRoomActive} />
           </div>
+          {page === 'labs' && <LabsPage />}
           {page === 'messages' && !itemId && !categoryId && (
             <ChatPage address={account.address} onOpenTrade={() => goTab('trade')} />
           )}

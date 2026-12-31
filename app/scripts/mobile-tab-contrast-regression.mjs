@@ -58,10 +58,10 @@ try {
   if (await consent.count()) await consent.click();
 
   const tabNames = (await page.locator('.mobile-tabbar button').allTextContents()).map((text) => text.trim());
-  check(['Trade', 'Inventory', 'Offers', 'Messages'].every((name) => tabNames.includes(name)), `mobile bottom tabs: ${tabNames.join(', ')}`);
+  check(['Trade', 'Inventory', 'Labs', 'Messages'].every((name) => tabNames.includes(name)), `mobile bottom tabs: ${tabNames.join(', ')}`);
   check(await page.locator('.mobile-tabbar').evaluate((nav) => nav.parentElement === document.body), 'mobile tab bar is a body portal (outside #root)');
 
-  for (const name of ['Trade', 'Inventory', 'Offers', 'Messages']) {
+  for (const name of ['Trade', 'Inventory', 'Labs', 'Messages']) {
     await page.locator('.mobile-tabbar button').filter({ hasText: name }).first().click();
     await page.waitForTimeout(900);
     const colors = await page.locator('.mobile-tabbar button').evaluateAll((buttons) => buttons.map((button) => {
@@ -74,11 +74,6 @@ try {
     check(inactive.every((row) => row.color !== active[0]?.color), `${name}: active and inactive tab labels are visually distinct`);
     check(colors.every((row) => row.color === row.fill), `${name}: tab label color and text-fill are consistent`);
     await scan(page, `${name} tab`);
-    if (name === 'Offers') {
-      await page.getByRole('button', { name: 'New offer', exact: true }).click();
-      await page.waitForTimeout(400);
-      await scan(page, 'Offers → New offer');
-    }
   }
 
   if (/^https:\/\/(?:www\.)?ftw\.ag$/.test(new URL(BASE).origin)) {

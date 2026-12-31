@@ -10,6 +10,18 @@
   "buildCommand": "npm run build",
   "installCommand": "npm ci",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/milli",
+      "destination": "/labs",
+      "permanent": true
+    },
+    {
+      "source": "/milli/launch/:id",
+      "destination": "/labs/launch/:id",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/authority",
@@ -188,11 +200,11 @@
       "destination": "/index.html"
     },
     {
-      "source": "/milli",
+      "source": "/labs",
       "destination": "/index.html"
     },
     {
-      "source": "/milli/launch/:id",
+      "source": "/labs/launch/:id",
       "destination": "/index.html"
     }
   ],
