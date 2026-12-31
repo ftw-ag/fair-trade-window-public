@@ -163,8 +163,8 @@ export default function DocsPage() {
 
           <section id="trade-window">
             <h2>Trade Window</h2>
-            <p>The Trade Window is the two-sided basket both parties agree to settle. Each side can commit to as many as five assets in total, with at most one token type per side. For example, one side can contain four items plus one token.</p>
-            <div className="docs-code">Assets per side: maximum 5<br />Token legs per side: maximum 1<br />Token types per side: maximum 1</div>
+            <p>The Trade Window is the two-sided basket both parties agree to settle. Each side shows four item windows plus an optional token leg — five assets in total, with at most one token type per side.</p>
+            <div className="docs-code">Item windows per side: 4<br />Token legs per side: maximum 1<br />Assets per side: maximum 5</div>
             <p>The wallet shows the exact assets, amounts and settlement details before signature. Assets remain in the user&apos;s wallet until an explicit deposit into the Sui settlement session.</p>
             <p>A Trade Window can finish only when both sides complete the required actions for the same confirmed basket. If the session is cancelled or expires, escrowed assets can be returned through the published recovery path.</p>
           </section>

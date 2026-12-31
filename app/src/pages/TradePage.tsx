@@ -100,9 +100,16 @@ import PriceSheet from '../components/PriceSheet';
 import TradePriceCheck from '../components/TradePriceCheck';
 import TradeSnapshot from '../components/TradeSnapshot';
 import LocalPairing from '../components/LocalPairing';
+import {
+  MAX_ASSETS_PER_SIDE,
+  MAX_ITEM_SLOTS,
+  canAddToken,
+  itemCount,
+  tokenCount,
+} from '../lib/tradeWindowLimits';
 
-// Each side can list up to five assets total: items plus the optional token leg.
-const MAX_ITEMS = 5;
+// Four item windows per side. The optional token leg is the separate fifth asset.
+const MAX_ITEMS = MAX_ITEM_SLOTS;
 
 function formatTokenBalance(balance: bigint, decimals: number): string {
   const value = Number(balance) / 10 ** decimals;
@@ -1170,8 +1177,8 @@ export default function TradePage({ address, onViewInventory, onRoomActiveChange
         return;
       }
     }
-    if (!existing && localItems.length >= MAX_ITEMS) {
-      setLocalError(`The trade window holds ${MAX_ITEMS} assets.`);
+    if (!existing && !canAddToken(localItems)) {
+      setLocalError('Each side holds up to four items plus one token.');
       return;
     }
     if (!Number.isFinite(amount) || amount <= 0) {
@@ -1244,8 +1251,8 @@ export default function TradePage({ address, onViewInventory, onRoomActiveChange
             bundle: item.bundle,
           },
         ];
-    if (next.length > MAX_ITEMS) {
-      setLocalError(`The trade window holds ${MAX_ITEMS} items.`);
+    if (itemCount(next) > MAX_ITEMS || next.length > MAX_ASSETS_PER_SIDE) {
+      setLocalError('Each side holds up to four items plus one token.');
       return;
     }
     pendingItems.current = { roomId: room.id, items: next };
@@ -2144,7 +2151,7 @@ export default function TradePage({ address, onViewInventory, onRoomActiveChange
             {showUnverified ? t('room.showingUnverified') : t('room.verifiedOnly')}
           </button>
           <span className="hint">
-            {localItems.length}/{MAX_ITEMS} in the offer
+            {itemCount(localItems)}/{MAX_ITEMS} items + {tokenCount(localItems) ? '1 token' : 'no token'}
           </span>
         </div>
       </div>
@@ -2539,7 +2546,7 @@ export default function TradePage({ address, onViewInventory, onRoomActiveChange
               </div>
               <button className="btn ghost small" onClick={() => setItemSheetOpen(false)}> {t('room.done')}</button>
             </header>
-            <p className="hint">{localItems.length}/{MAX_ITEMS} in the offer · tap to add or remove</p>
+            <p className="hint">{itemCount(localItems)}/{MAX_ITEMS} items + {tokenCount(localItems) ? '1 token' : 'no token'} · tap to add or remove</p>
             <button
               type="button"
               className={`btn ghost small open-market-toggle${showUnverified ? ' on' : ''}`}

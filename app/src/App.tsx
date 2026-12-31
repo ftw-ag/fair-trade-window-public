@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { useI18n } from './lib/i18n';
 import { resetLegacyLocalState } from './lib/localReset';
 import { useWallet } from './lib/wallet';
@@ -34,6 +34,7 @@ import CopyToast from './components/CopyToast';
 import ConnectionDebug from './components/ConnectionDebug';
 import SiteFooter from './components/SiteFooter';
 import LabsPage from './pages/LabsPage';
+const VaultCurvePage = lazy(() => import('./pages/VaultCurvePage'));
 
 const isLabsPath = (pathname: string) => pathname === '/labs' || pathname.startsWith('/labs/');
 
@@ -182,6 +183,13 @@ export default function App() {
   if (window.location.pathname === '/recover') return <RecoveryPage />;
   if (/^\/passport\/[0-9a-f]{64}$/.test(window.location.pathname)) return <ItemPassportPage />;
   if (window.location.pathname === '/docs') return <DocsPage />;
+  if (window.location.pathname === '/vaultcurve' || window.location.pathname.startsWith('/vaultcurve/')) {
+    return (
+      <Suspense fallback={<div style={{ padding: 48, color: 'var(--color-text-secondary)' }}>Loading VaultCurve…</div>}>
+        <VaultCurvePage />
+      </Suspense>
+    );
+  }
   if (window.location.pathname === '/milli' || window.location.pathname.startsWith('/milli/')) {
     window.location.replace(`/labs${window.location.pathname.slice('/milli'.length)}${window.location.search}${window.location.hash}`);
     return null;

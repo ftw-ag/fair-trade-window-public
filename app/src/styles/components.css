@@ -537,6 +537,10 @@
   .trust-section-head { display: block; }
   .trust-section-head .eyebrow { margin-bottom: 4px; }
   .site-footer { grid-template-columns: 1fr; gap: 22px; }
+  /* The fixed mobile tab bar sits over the page's bottom edge. Pages such as
+     the trade lobby remove .app's bottom padding, so the footer itself has to
+     reserve that clearance; otherwise its meta row is clipped behind the bar. */
+  .site-footer { padding-bottom: calc(98px + env(safe-area-inset-bottom)); }
   .footer-nav { gap: 28px; }
   .footer-meta { justify-items: start; text-align: left; }
 }

@@ -34,7 +34,9 @@
     "test:mobile-tabs": "node scripts/mobile-tab-contrast-regression.mjs",
     "test:dark-theme": "node scripts/dark-theme-regression.mjs",
     "test:room-http": "node --experimental-strip-types --test scripts/room-http.test.mjs",
-    "test:milli": "node --experimental-strip-types --test scripts/milli-math.test.mjs"
+    "test:milli": "node --experimental-strip-types --test scripts/milli-math.test.mjs",
+    "test:vaultcurve": "node --experimental-strip-types --test scripts/vaultcurve-math.test.mjs",
+    "test:trade-window": "node --experimental-strip-types --test scripts/trade-window-limits.test.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
