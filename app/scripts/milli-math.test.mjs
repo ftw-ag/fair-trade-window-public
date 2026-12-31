@@ -59,8 +59,8 @@ test('human decimal parsing is exact and does not use floats', () => {
 });
 
 test('tickers stay printable, uppercase, and bounded', () => {
-  assert.equal(milliTicker('MILLI TEST 7559'), 'MILLITES');
+  assert.equal(milliTicker('FTW LAB 7559'), 'FTWLAB75');
   assert.equal(milliTicker('Capy #1234'), 'CAPY1234');
   assert.equal(milliTicker('1234'), 'M1234');
-  assert.equal(milliTicker('🐍🐍🐍'), 'MILLI');
+  assert.equal(milliTicker('🐍🐍🐍'), 'LABS');
 });

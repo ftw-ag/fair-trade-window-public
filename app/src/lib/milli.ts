@@ -28,6 +28,13 @@ export const MILLI_TESTNET_PREVIEW = true;
 const LAUNCHED_EVENT = `${MILLI_PACKAGE_ID}::launch::Launched`;
 const TRADED_EVENT = `${MILLI_PACKAGE_ID}::launch::Traded`;
 
+// Earlier MILLI-branded dev sacrifices are kept on-chain for provenance but
+// are not product content in the FTW Labs feed.
+const LEGACY_DEV_LAUNCHES = new Set([
+  '0x1c7a193b26aa867d275f71c34d62000a210f059e7517589048ef90be89b1dbdd',
+  '0x4c8f0c2e881aed1bbb4fcb2ecdbf4a940447dfefc97f8e5d3659d036573915e6',
+]);
+
 export type MilliLaunch = MilliMarketState & {
   id: string;
   nftId: string;
@@ -108,9 +115,9 @@ function fullType(value: string): string {
 }
 
 export function milliTickerFromCoinType(coinType?: string): string {
-  if (!coinType) return 'MILLI';
+  if (!coinType) return 'LABS';
   const parts = coinType.split('::');
-  return parts[parts.length - 1]?.slice(0, 10) || 'MILLI';
+  return parts[parts.length - 1]?.slice(0, 10) || 'LABS';
 }
 
 async function listAllOwnedObjects(address: string): Promise<OwnedObject[]> {
@@ -311,7 +318,7 @@ export async function fetchMilliFeed(): Promise<{ launches: MilliLaunch[]; trade
   const metaById = new Map<string, LaunchMeta>();
   for (const row of launchRows) {
     const id = String(row.launch_id ?? '');
-    if (!id) continue;
+    if (!id || LEGACY_DEV_LAUNCHES.has(id)) continue;
     const meta: LaunchMeta = {
       id,
       nftId: String(row.nft_id ?? ''),
@@ -397,7 +404,7 @@ export async function buildMilliPublishTx(meta: { name: string; symbol: string; 
   bytes = replaceBytecodeConstant(
     bytes,
     'One NFT. One million tokens. Locked forever.',
-    'One NFT, locked forever. One million tokens, live on MILLI.',
+    'One NFT, locked forever. One million tokens, live in FTW Labs.',
   );
   const icon = /^https:\/\//.test(meta.image) ? meta.image.slice(0, 256) : '';
   bytes = replaceBytecodeConstant(bytes, '', icon);
@@ -465,7 +472,7 @@ export function buildMilliSellTx(input: {
   baseInRaw: bigint;
   minQuoteOut: bigint;
 }): Transaction {
-  if (!input.coinObjectIds.length) throw new Error('No MILLI tokens in this wallet.');
+  if (!input.coinObjectIds.length) throw new Error('No FTW Labs tokens in this wallet.');
   const tx = new Transaction();
   const source = input.coinObjectIds[0];
   if (input.coinObjectIds.length > 1) {
@@ -493,7 +500,7 @@ export function buildMilliTestNftTx(name: string): Transaction {
     target: `${TRADE_PACKAGE_ID}::test_nft::mint`,
     arguments: [
       tx.pure.string(name.slice(0, 64)),
-      tx.pure.string('https://placehold.co/900x900/0b0b0c/ddff38/png?text=MILLI%0ATEST'),
+      tx.pure.string('https://placehold.co/900x900/15110c/e8c06a/png?text=FTW%0ALAB'),
     ],
   });
   tx.setGasBudget(100_000_000);
