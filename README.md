@@ -1,5 +1,7 @@
 # FTW.AG — peer-to-peer settlement on Sui testnet
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-ftw-ag-fair-trade-window-public-a8e03dea/badge.svg)](https://www.tensorblock.co/mcp/servers/github-ftw-ag-fair-trade-window-public-a8e03dea)
+
 FTW is a non-custodial venue for atomic, wallet-owned settlement of unique
 assets on Sui testnet.
 
