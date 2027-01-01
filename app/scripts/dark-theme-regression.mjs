@@ -55,7 +55,7 @@ async function useTestWallet(page) {
 
 async function openMenu(page) {
   await page.locator('.account-trigger').click();
-  await page.locator('.account-appearance-row--dark').waitFor({ timeout: 5_000 });
+  await page.locator('.account-appearance-row').waitFor({ timeout: 5_000 });
 }
 
 try {
@@ -92,34 +92,24 @@ try {
 
   await openMenu(page);
   const menuFacts = await page.evaluate(() => {
-    const row = document.querySelector('.account-appearance-row--dark');
+    const row = document.querySelector('.account-appearance-row');
     const toggle = row?.querySelector('.appearance-switch');
-    const sleepyRow = document.querySelector('.account-appearance-row--sleepy');
-    const sleepyToggle = sleepyRow?.querySelector('.appearance-switch');
-    const language = sleepyRow?.nextElementSibling;
+    const language = row?.nextElementSibling;
     return {
       label: toggle?.getAttribute('aria-label'),
       role: toggle?.getAttribute('role'),
       checked: toggle?.getAttribute('aria-checked'),
-      controls: document.querySelectorAll('.account-appearance-row .appearance-switch').length,
+      controls: row ? row.querySelectorAll('button, [role="switch"]').length : null,
       text: row?.textContent?.replace(/\s+/g, ' ').trim(),
-      sleepyLabel: sleepyToggle?.getAttribute('aria-label'),
-      sleepyRole: sleepyToggle?.getAttribute('role'),
-      sleepyChecked: sleepyToggle?.getAttribute('aria-checked'),
-      sleepyText: sleepyRow?.textContent?.replace(/\s+/g, ' ').trim(),
-      darkNextIsSleepy: row?.nextElementSibling?.classList.contains('account-appearance-row--sleepy') ?? false,
       nextIsLanguage: language?.classList.contains('account-language-row') ?? false,
     };
   });
-  check(menuFacts.label === 'Dark mode' && menuFacts.role === 'switch', 'appearance has an accessible Dark mode switch');
-  check(menuFacts.sleepyLabel === 'Sleepy mode' && menuFacts.sleepyRole === 'switch', 'appearance has an accessible Sleepy mode switch');
-  check(menuFacts.controls === 2 && menuFacts.text === 'Dark mode' && menuFacts.sleepyText?.includes('Sleepy mode'), 'appearance exposes Light/Dark and Sleepy independently');
+  check(menuFacts.label === 'Dark mode' && menuFacts.role === 'switch', 'appearance is one accessible Dark mode switch');
+  check(menuFacts.controls === 1 && menuFacts.text === 'Dark mode', 'appearance has no Light/Auto choices');
   check(menuFacts.checked === 'false', 'Dark mode switch is off in a fresh light session');
-  check(menuFacts.sleepyChecked === 'false', 'Sleepy mode is off in a fresh session');
-  check(menuFacts.darkNextIsSleepy, 'Sleepy mode sits below Dark mode');
-  check(menuFacts.nextIsLanguage, 'Sleepy mode sits directly above the language picker');
+  check(menuFacts.nextIsLanguage, 'appearance control sits directly above the language picker');
   await scan(page, 'light account menu');
-  await page.locator('.appearance-switch.is-dark').click();
+  await page.locator('.appearance-switch').click();
   check(await page.evaluate(() => document.documentElement.dataset.theme) === 'dark', 'turning on Dark mode switches documentElement to dark');
   check(await page.evaluate(() => localStorage.getItem('ftw-ag:theme')) === 'dark', 'Dark preference is saved to localStorage');
   check(await page.evaluate(() => getComputedStyle(document.body).backgroundColor) === 'rgb(16, 18, 20)', 'dark page background uses the neutral charcoal palette');
@@ -129,7 +119,7 @@ try {
   });
   check(['rgb(32, 37, 42)', 'rgb(43, 50, 57)'].includes(triggerColors.background), 'dark account trigger uses a charcoal surface, not gold');
   check(triggerColors.color === 'rgb(244, 241, 232)', 'dark account trigger uses warm-white ink');
-  check(await page.locator('.appearance-switch.is-dark').getAttribute('aria-checked') === 'true', 'Dark mode switch reads on when selected');
+  check(await page.locator('.appearance-switch').getAttribute('aria-checked') === 'true', 'Dark mode switch reads on when selected');
   await scan(page, 'dark account menu');
   await page.locator('.account-trigger').click();
 
@@ -148,29 +138,11 @@ try {
   check(await page.evaluate(() => document.documentElement.dataset.theme) === 'dark', 'saved Dark preference survives reload');
   await page.locator('.mobile-tabbar button').first().waitFor({ timeout: 30_000 });
   await openMenu(page);
-  check(await page.locator('.appearance-switch.is-dark').getAttribute('aria-checked') === 'true', 'Dark mode switch stays on after reload');
-
-  // Sleepy is a separate axis: it layers over whichever theme is active.
-  await page.locator('.appearance-switch.is-sleepy').click();
-  check(await page.evaluate(() => document.documentElement.dataset.sleepy) === 'true', 'turning on Sleepy mode sets the document axis');
-  check(await page.evaluate(() => localStorage.getItem('ftw-ag:sleepy')) === 'true', 'Sleepy preference is saved to localStorage');
-  check(await page.evaluate(() => getComputedStyle(document.body).backgroundColor) === 'rgb(13, 10, 7)', 'dark Sleepy uses the deep warm night palette');
-  check(await page.locator('.appearance-switch.is-sleepy').getAttribute('aria-checked') === 'true', 'Sleepy mode switch reads on when selected');
-  check(await page.locator('.appearance-switch.is-dark').getAttribute('aria-checked') === 'true', 'Sleepy mode leaves Dark mode on');
-  await page.reload({ waitUntil: 'load', timeout: 60_000 });
-  await page.locator('.mobile-tabbar button').first().waitFor({ timeout: 30_000 });
-  check(await page.evaluate(() => document.documentElement.dataset.theme) === 'dark' && await page.evaluate(() => document.documentElement.dataset.sleepy) === 'true', 'Dark and Sleepy preferences both survive reload');
-  await openMenu(page);
-  await page.locator('.appearance-switch.is-dark').click();
+  check(await page.locator('.appearance-switch').getAttribute('aria-checked') === 'true', 'Dark mode switch stays on after reload');
+  await page.locator('.appearance-switch').click();
   check(await page.evaluate(() => document.documentElement.dataset.theme) === 'light', 'turning off Dark mode switches back to light');
-  check(await page.evaluate(() => document.documentElement.dataset.sleepy) === 'true', 'Sleepy mode stays on when Dark mode is turned off');
-  check(await page.evaluate(() => getComputedStyle(document.body).backgroundColor) === 'rgb(242, 234, 220)', 'light Sleepy uses the warm parchment palette');
-  await page.locator('.appearance-switch.is-sleepy').click();
-  check(await page.evaluate(() => document.documentElement.dataset.sleepy) === 'false', 'turning off Sleepy mode clears the document axis');
-  check(await page.evaluate(() => getComputedStyle(document.body).backgroundColor) === 'rgb(255, 255, 255)', 'turning off Sleepy returns to the standard light palette');
   await page.reload({ waitUntil: 'load', timeout: 60_000 });
   check(await page.evaluate(() => document.documentElement.dataset.theme) === 'light', 'saved Light preference survives reload');
-  check(await page.evaluate(() => document.documentElement.dataset.sleepy) === 'false', 'saved Sleepy preference survives reload');
   await context.close();
 
   if (fundedSecret) {
