@@ -47,6 +47,8 @@ e7eb4ae303a0d6f2f2ee57f4200f95fd106f09db4590a9ec7d77c0c8da530750  ./app/public/4
 6bff121160ea54ad6dff4374ce984db3be5257baaaea3931ce56a44df36253d1  ./app/public/app-icon-1024.png
 1a0c384255f8207744f017df3faadfa00b6bcf02e382dd3d39c0137056386991  ./app/public/app-icon-512.png
 6a63c25e58fdf286790ee9b3fc12bc2b0636faff9d7b50abffce15a7215f48e4  ./app/public/apple-touch-icon.png
+a7fbe8b664cc196aa1628459af3198f2d60ea86f561be955a6ae69cbd77d2f1c  ./app/public/brand/ftw-asset-shares-seal.png
+7e4fbb8903dbd5fb0926c647aa1eb1ac0fd43b99f5cd6cb43d21b235e5458d1b  ./app/public/brand/ftw-asset-shares-seal.svg
 d10dfeb1177cce68afb95e20b5e7268337cfb79afd059fa6c9a6047a822daa5e  ./app/public/brand/ftw-logo.png
 1d5b20bc172c2197fde329385f38c6f27704aae317c9b20cfef80c043357c893  ./app/public/brand/ftw-mark-nav-light.png
 1d5b20bc172c2197fde329385f38c6f27704aae317c9b20cfef80c043357c893  ./app/public/brand/ftw-mark-nav.png
@@ -352,14 +354,14 @@ cecf8bff9233dc8199f867240e80cb7a26c440fef3fdfeed36534dfcd3d5ad39  ./app/src/page
 809bbc090ad27b3715983863929733813f03d5ea95de6ef4fad69cb2e231d3a8  ./app/src/pages/TermsPage.tsx
 5371dce9fa49557f15d8e0077f1a793647f38fdf67abfaa89a855615d0b1cfb8  ./app/src/pages/TradePage.tsx
 947400afbef867961c3710f20313f53a3fe6547f997f02dc3fae4fcf59f8d80a  ./app/src/pages/TrustPage.tsx
-6cfd69f5659149dbbd28af00d6e7d365091edf118de471a7d2a03de5b9ce86ae  ./app/src/pages/VaultCurvePage.tsx
+0bf6e2b9e365a3389426fc34282e60f4aa189cd7fafc67517d11118cfaab097d  ./app/src/pages/VaultCurvePage.tsx
 c56c1c8597f46d569cb0eeab0f2d64dfcb1df078062a43060c60d1606af92182  ./app/src/pages/WindowPage.tsx
 95e10b117c31874f06ebb00612ecd51222b6c1a54849695c78e68def3c7ce41a  ./app/src/pages/authority.css
 a2cc48566b118929b2f21d9b5e68d7e1c1776a062335dbfcdfe9eb4883b414fc  ./app/src/pages/collection.css
 ed146eb13b2413734fc60c8ed2bc93482af2aa5f30dfed5102d63067d0ed168e  ./app/src/pages/demo.css
 26a84946400a7b3ccf4af245eae975f48334c06056fabba41a75d44859aca9fe  ./app/src/pages/docs.css
 474976377aa3a84f22b31f8081c44415b72f1841821c36ccb93eb40cc72ddf6a  ./app/src/pages/passport.css
-2675457b9250279c534841842560e85e8c3573a179abece376d1b405cac21956  ./app/src/pages/vaultcurve.css
+5526697e27446dc75b66b6b91e918730fb2c7399b0c105db5f99fd123265733d  ./app/src/pages/vaultcurve.css
 770bbe7100fcdec63526419621fc1b2874427492301fb35bcc0e8b9e369936e6  ./app/src/pages/window.css
 8b70b4216ac4e260df27db17bef41c65778e5e66f8522c66884e96c763852803  ./app/src/styles.css
 8937b346cf87e170d7ca5d6ac2a775078f7dffff43b8338bf179a99513400660  ./app/src/styles/chat.css

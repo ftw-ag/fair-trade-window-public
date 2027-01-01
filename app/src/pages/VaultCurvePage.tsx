@@ -970,6 +970,14 @@ function VaultDetail({ vault, account, onBack, onRefresh }: {
 
       {(vault.assetDescription || provenanceLink) && (
         <section className="vc-card vc-asset-story">
+          <img
+            className="vc-asset-seal"
+            src="/brand/ftw-asset-shares-seal.svg"
+            alt=""
+            width={88}
+            height={88}
+            aria-hidden="true"
+          />
           <div>
             <p className="vc-eyebrow">WHAT THE SHARES REPRESENT</p>
             <p>{vault.assetDescription || 'The asset record is linked below.'}</p>
