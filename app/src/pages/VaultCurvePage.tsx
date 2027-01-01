@@ -6,6 +6,7 @@ import EnokiLogin from '../components/EnokiLogin';
 import SiteFooter from '../components/SiteFooter';
 import AccountMenu from '../components/AccountMenu';
 import VaultCurveChart from '../components/VaultCurveChart';
+import GoldEngraving from '../components/GoldEngraving';
 import { EXPLORER_OBJECT, EXPLORER_TX, IS_MAINNET, SUI_NETWORK_LABEL } from '../config';
 import { safeImageUrl } from '../lib/safeUrl';
 import { shortAddress } from '../lib/sui';
@@ -1860,6 +1861,7 @@ export default function VaultCurvePage() {
         ) : (
           <>
             <section className="vc-hero">
+              <GoldEngraving className="vc-hero-engraving" />
               <div className="vc-hero-copy">
                 <p className="vc-eyebrow">VAULTCURVE · ASSET SHARES · SUI TESTNET</p>
                 <h1>Share one asset.<br />Offer ownership shares.<br /><span>Every holder can exit.</span></h1>

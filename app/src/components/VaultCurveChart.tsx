@@ -37,8 +37,8 @@ export default function VaultCurveChart({
     >
       <defs>
         <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" style={{ stopColor: 'var(--color-accent)', stopOpacity: 0.35 }} />
-          <stop offset="100%" style={{ stopColor: 'var(--color-accent)', stopOpacity: 0.02 }} />
+          <stop offset="0%" style={{ stopColor: 'var(--engrave-light)', stopOpacity: 0.42 }} />
+          <stop offset="100%" style={{ stopColor: 'var(--engrave-gold)', stopOpacity: 0.03 }} />
         </linearGradient>
       </defs>
       {[0, 25, 50, 75, 100].map((value) => (
