@@ -6,6 +6,7 @@ import EnokiLogin from '../components/EnokiLogin';
 import SiteFooter from '../components/SiteFooter';
 import AccountMenu from '../components/AccountMenu';
 import VaultCurveChart from '../components/VaultCurveChart';
+import VaultCurveFills from '../components/VaultCurveFills';
 import GoldEngraving from '../components/GoldEngraving';
 import AssetShareLoop from '../components/AssetShareLoop';
 import AssetSharesMark from '../components/AssetSharesMark';
@@ -1016,6 +1017,12 @@ function VaultDetail({ vault, account, onBack, onRefresh }: {
           />
         </div>
       )}
+
+      <VaultCurveFills
+        vaultId={vault.id}
+        packageId={vault.packageId}
+        refreshToken={`${vault.curveBase}:${vault.curveQuote}:${vault.phase}`}
+      />
 
       <div className="vc-detail-grid">
         <div className="vc-detail-main">

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { copyText } from '../lib/clipboard';
 import { useI18n } from '../lib/i18n';
-import { useThemePreference } from '../lib/theme';
+import { useSleepyPreference, useThemePreference } from '../lib/theme';
 import { shortAddress } from '../lib/sui';
 import BalanceChip from './BalanceChip';
 import { readTradeHistory, type RecentRoom } from '../lib/tradeHistory';
@@ -30,9 +30,22 @@ function Icon({ name }: { name: 'docs' | 'fees' | 'privacy' | 'terms' | 'recover
   return <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{paths[name]}</svg>;
 }
 
+function SleepyPillIcon() {
+  return (
+    <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <rect x="2.2" y="6.4" width="19.6" height="11.2" rx="5.6" fill="#5c9cf2" />
+      <path d="M3 14.7c1.1 1.8 3.2 2.9 5.6 2.9h6.8c2.4 0 4.5-1.1 5.6-2.9v-2.8c0-.4-.3-.7-.7-.7H3.7c-.4 0-.7.3-.7.7v2.8Z" fill="#2d67c8" opacity=".6" />
+      <rect x="3.4" y="7.4" width="8.8" height="4.4" rx="2.2" fill="#d8ebff" opacity=".3" />
+      <path d="M7.2 11.7c.7.8 1.5.8 2.2 0M14.6 11.7c.7.8 1.5.8 2.2 0" fill="none" stroke="#102a55" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M9.9 14.3c1.4.8 2.8.8 4.2 0" fill="none" stroke="#102a55" strokeOpacity=".55" strokeWidth="1.2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export default function AccountMenu({ address, zkLogin, onLogout, onFees }: Props) {
   const { t, locale, setLocale } = useI18n();
   const { theme, setTheme } = useThemePreference();
+  const { sleepy, setSleepy } = useSleepyPreference();
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const [historyOpen, setHistoryOpen] = useState(false);
@@ -105,16 +118,36 @@ export default function AccountMenu({ address, zkLogin, onLogout, onFees }: Prop
             {onFees && <button type="button" onClick={() => { setOpen(false); onFees(); }}><Icon name="fees" /><span>{t('fees.tab')}</span><span className="account-row-arrow"><Icon name="chevron" /></span></button>}
             <a href="/privacy"><Icon name="privacy" /><span>{t('common.privacy')}</span><span className="account-row-arrow"><Icon name="chevron" /></span></a>
             <a href="/terms"><Icon name="terms" /><span>{t('common.terms')}</span><span className="account-row-arrow"><Icon name="chevron" /></span></a>
-            <div className="account-language-row account-appearance-row">
+            <div className="account-language-row account-appearance-row account-appearance-row--dark">
               <Icon name="appearance" />
               <span>{t('appearance.darkMode')}</span>
               <button
                 type="button"
-                className="appearance-switch"
+                className="appearance-switch is-dark"
+                data-appearance="dark"
                 role="switch"
                 aria-checked={theme === 'dark'}
                 aria-label={t('appearance.darkMode')}
                 onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+              >
+                <span className="appearance-switch-thumb" aria-hidden="true" />
+              </button>
+            </div>
+            <div className="account-language-row account-appearance-row account-appearance-row--sleepy">
+              <SleepyPillIcon />
+              <span className="account-appearance-copy">
+                <span>{t('appearance.sleepyMode')}</span>
+                <small>{t('appearance.sleepyHint')}</small>
+              </span>
+              <button
+                type="button"
+                className="appearance-switch is-sleepy"
+                data-appearance="sleepy"
+                role="switch"
+                aria-checked={sleepy}
+                aria-label={t('appearance.sleepyMode')}
+                title={t('appearance.sleepyHint')}
+                onClick={() => setSleepy(!sleepy)}
               >
                 <span className="appearance-switch-thumb" aria-hidden="true" />
               </button>
