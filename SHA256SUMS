@@ -193,7 +193,7 @@ b8d7e5f2dbbc25d59310c75be2df62ba6fc3555a3606f2dbe6b3523763722953  ./app/scripts/
 fac74b88b78f25ecf31f0dbc35fe6842435547230e7a91b78117b898511a1155  ./app/scripts/setup-display.mjs
 4ce0841dc359252fe1d11c03690c61d1579fa4d47f77dbb17317482cc7e354a6  ./app/scripts/trade-window-limits.test.mjs
 f4ef64272b73d84ce35a7cd72d0393945634c43705077fe7a46420021ade7b37  ./app/scripts/v2-smoke.mjs
-1cf639d3d6cb065460b5c345d20373ef768ee915b0fda60d6ee03f50890e9c34  ./app/scripts/vaultcurve-math.test.mjs
+7cc5eb72e1f4194b6ecfa7f91d7bd2de82b021d1e90a093be2458fed62b341d5  ./app/scripts/vaultcurve-math.test.mjs
 54581f869fb143c834d5df49d0ac7738276f6e5f38da062c194f0f257ae97717  ./app/scripts/verify-fee-policy.mjs
 7682342f4ef845367a7944ad0e7f64681bce1618fb40f9a15a806a3d40ffc1bb  ./app/scripts/vitals-smoke.mjs
 12abd9fd732ad98f396b5bba842d71b75d13717be607ae3ce35ea219e9999e28  ./app/scripts/wallet-bridge.mjs
@@ -275,7 +275,7 @@ adb82da31eaff5661ff55d5723b02538fb0ecb156cac142ca562c546ce9b70dd  ./app/src/comp
 16c2768c473e4aa3981742fce0f2db6dd2a4b85f134e4c911a94c9816a4fe469  ./app/src/components/TradePriceCheck.tsx
 2b0b9ce37bc9fc5abc5218d2ff92038eae621616c7fdb6ce689c70bed8efbd91  ./app/src/components/TradeSnapshot.tsx
 e0ae5773e230705dd8a4b067945a756294de6f2185fa465e2fc4f625163d3242  ./app/src/components/TradeTermsCard.tsx
-fffaebd53362db4ada93ead5a7c8168cb21b070acc508a70ccb46f09b2108417  ./app/src/components/VaultCurveChart.tsx
+405ce477369308ad698828e6eb72d36e68c4b7562643bd44e9ba0df8d437e863  ./app/src/components/VaultCurveChart.tsx
 67b8c85a535e115967b32a88f9c42c50ed871183b8ed3e88afa2e228868f9a1f  ./app/src/config.ts
 ed2257956dc15f26265c6890fc56b19c73d3089e13b9c410dd568a3b5aac8c05  ./app/src/lib/agentCanonical.ts
 59c3333bdcd96f903a2caff362f7308239e210ed3e43392028fc816a9c8edf78  ./app/src/lib/agents.ts
@@ -309,7 +309,7 @@ fc64239c8c37b14beeda03e2801b4acc3b0b1cbeac25df1dd08337bda5050f9c  ./app/src/lib/
 0b63caa49c52b2c04ca738731abb5926ba3f1a8853d6e93265e52d5963d311d8  ./app/src/lib/room.ts
 d1119c3a89155b37db925b92feb4e7ebc21f92a8745362c325202e6edfbf94f0  ./app/src/lib/roomHttp.ts
 c3b0351645e2ffe71ff89e0300d04478a99eb30926e340fe705a12e6d1c6933f  ./app/src/lib/roomItems.ts
-a97bddabeb19f93e18f1a23f74652be25042ded833cea530f42f69434a769b8d  ./app/src/lib/safeUrl.ts
+15086de8e04373008c5904c74a96c862bf2ff987fb34162656c0d328f64a7f1e  ./app/src/lib/safeUrl.ts
 cdc27e2ee77e0f19b44ebbe121f2e1845a4aff79764d881dc27aecb5daca8aff  ./app/src/lib/sessionHistory.ts
 678ff0f08b491375e668bdf871ef8c5afe5b14cd67e068dec552d70292e51754  ./app/src/lib/settlementProof.ts
 90f403aeaf1f7e94aabd13c6e749305883b8305b3ea4ae4c2dd1d3c7de18c56a  ./app/src/lib/settlementSdk.ts
@@ -325,8 +325,8 @@ f4a07d2badc807028e6ebe06b74822dd8d6fdd2235b504b4498825e00075d1a7  ./app/src/lib/
 3e4f76b8272533a0e76faf657fa440e097cf2336a75169c8ef927166293a13b7  ./app/src/lib/useOwnedItems.ts
 5e5c66a287baff9139896a7e268a1c6a687f4edd82f38d89f14fbdfda675bac3  ./app/src/lib/utility.ts
 1e11236bcf30441aca614d5708c87ac4ac6257d69faf6263bedef476587d1fa8  ./app/src/lib/valuation.ts
-9f8e709e235d07a4470c962ee7a46b07924f44a5c279c52670ece9d7ca2d4ca7  ./app/src/lib/vaultcurve.ts
-9d62573d43c9d2053d2f9313f8477117cfee2734dc486b5cf25599ac4aa87cc9  ./app/src/lib/vaultcurveMath.ts
+615ac870f246ed2bd9156a9ae204edec01a08ce4d9f5d8e1a524889b6232c327  ./app/src/lib/vaultcurve.ts
+e72b084c99d2243d5bd1452d8a7b3a566ec3a1fb3fe3195100de6c9124d88756  ./app/src/lib/vaultcurveMath.ts
 44cbca919c0bc6b094b659f8821b7d29ff3f5c3f55fbc24cde695f5d999a3f68  ./app/src/lib/vaultcurveShareTemplate.json
 d832aeed6348f7573fc21bd6ef7a156ce25839a374184cc49f0a2f802336b39c  ./app/src/lib/verifiedTokens.ts
 65e43add5fd7830ebdbed5770db8390211deab7c183cc1af80dbd10aaf6bf366  ./app/src/lib/wallet.tsx
@@ -352,14 +352,14 @@ cecf8bff9233dc8199f867240e80cb7a26c440fef3fdfeed36534dfcd3d5ad39  ./app/src/page
 809bbc090ad27b3715983863929733813f03d5ea95de6ef4fad69cb2e231d3a8  ./app/src/pages/TermsPage.tsx
 5371dce9fa49557f15d8e0077f1a793647f38fdf67abfaa89a855615d0b1cfb8  ./app/src/pages/TradePage.tsx
 947400afbef867961c3710f20313f53a3fe6547f997f02dc3fae4fcf59f8d80a  ./app/src/pages/TrustPage.tsx
-b31aa82376c823b08959b84df4f778e7d5af1f600b00409af5e57d64ddd6a18f  ./app/src/pages/VaultCurvePage.tsx
+6cfd69f5659149dbbd28af00d6e7d365091edf118de471a7d2a03de5b9ce86ae  ./app/src/pages/VaultCurvePage.tsx
 c56c1c8597f46d569cb0eeab0f2d64dfcb1df078062a43060c60d1606af92182  ./app/src/pages/WindowPage.tsx
 95e10b117c31874f06ebb00612ecd51222b6c1a54849695c78e68def3c7ce41a  ./app/src/pages/authority.css
 a2cc48566b118929b2f21d9b5e68d7e1c1776a062335dbfcdfe9eb4883b414fc  ./app/src/pages/collection.css
 ed146eb13b2413734fc60c8ed2bc93482af2aa5f30dfed5102d63067d0ed168e  ./app/src/pages/demo.css
 26a84946400a7b3ccf4af245eae975f48334c06056fabba41a75d44859aca9fe  ./app/src/pages/docs.css
 474976377aa3a84f22b31f8081c44415b72f1841821c36ccb93eb40cc72ddf6a  ./app/src/pages/passport.css
-2b23249ef384d3d7fcf5cb6cc002643e6df088c288544c00a595c7f237cef105  ./app/src/pages/vaultcurve.css
+2675457b9250279c534841842560e85e8c3573a179abece376d1b405cac21956  ./app/src/pages/vaultcurve.css
 770bbe7100fcdec63526419621fc1b2874427492301fb35bcc0e8b9e369936e6  ./app/src/pages/window.css
 8b70b4216ac4e260df27db17bef41c65778e5e66f8522c66884e96c763852803  ./app/src/styles.css
 8937b346cf87e170d7ca5d6ac2a775078f7dffff43b8338bf179a99513400660  ./app/src/styles/chat.css

@@ -339,7 +339,7 @@
 .vc-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .vc-field > span { color: var(--color-text-secondary); font-size: 11px; font-weight: 700; letter-spacing: 0.02em; }
 .vc-field > span em { margin-left: 4px; color: var(--color-text-muted); font-style: normal; font-weight: 500; }
-.vc-field input, .vc-field select {
+.vc-field input, .vc-field select, .vc-field textarea {
   width: 100%;
   min-height: 42px;
   padding: 9px 11px;
@@ -350,8 +350,9 @@
   font-size: 13px;
   outline: none;
 }
-.vc-field input:focus, .vc-field select:focus { border-color: var(--color-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 18%, transparent); }
-.vc-field input:disabled, .vc-field select:disabled { opacity: 0.55; }
+.vc-field textarea { box-sizing: border-box; min-height: 72px; resize: vertical; font-family: inherit; line-height: 1.45; }
+.vc-field input:focus, .vc-field select:focus, .vc-field textarea:focus { border-color: var(--color-accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 18%, transparent); }
+.vc-field input:disabled, .vc-field select:disabled, .vc-field textarea:disabled { opacity: 0.55; }
 .vc-input-wrap { position: relative; display: flex; align-items: center; }
 .vc-input-wrap input { padding-right: 50px; font-family: var(--font-mono); font-weight: 600; }
 .vc-input-wrap > span { position: absolute; right: 12px; color: var(--color-text-muted); font-size: 11px; font-weight: 700; pointer-events: none; }
@@ -444,6 +445,28 @@
 .vc-steps-short { gap: 9px; margin-top: 12px; }
 .vc-steps-short li { font-size: 11px; }
 
+/* Asset provenance + creator payout split */
+.vc-asset-story { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding: 18px 22px; }
+.vc-asset-story > div { min-width: 0; flex: 1; }
+.vc-asset-story p { margin: 0; color: var(--color-text-secondary); font-size: 14px; line-height: 1.5; }
+.vc-asset-story p.vc-eyebrow { margin-bottom: 5px !important; }
+.vc-asset-story a { flex: none; padding: 9px 12px; border: 1px solid var(--color-border); border-radius: 999px; color: var(--color-text); font-size: 12px; font-weight: 800; text-decoration: none; }
+.vc-asset-story a:hover { border-color: var(--color-accent); color: var(--color-accent-deep); }
+.vc-payout-list { display: flex; flex-direction: column; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.vc-payout-list li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-top: 8px; border-top: 1px solid var(--color-border-subtle); font-size: 12px; }
+.vc-payout-list code { color: var(--color-text-secondary); }
+.vc-payout-list b { color: var(--color-text); font: 700 12px/1 var(--font-mono); }
+.vc-creator-payout { display: flex; flex-direction: column; gap: 9px; margin-top: 4px; padding-top: 13px; border-top: 1px solid var(--color-border-subtle); }
+.vc-payout-row { display: grid; grid-template-columns: minmax(0, 1fr) 108px auto; gap: 8px; align-items: end; }
+.vc-payout-remove { min-height: 42px; padding: 8px 10px; border: 1px solid var(--color-border); border-radius: 10px; background: transparent; color: var(--color-text-secondary); font-size: 10px; font-weight: 800; cursor: pointer; }
+.vc-payout-remove:hover:not(:disabled) { border-color: var(--color-danger); color: var(--color-danger); }
+.vc-payout-remove:disabled { cursor: not-allowed; opacity: 0.4; }
+.vc-payout-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.vc-payout-foot > span { font-size: 11px; font-weight: 800; }
+.vc-payout-foot .is-ready { color: var(--color-text); }
+.vc-payout-foot .needs-adjust { color: var(--color-danger); }
+.vc-payout-foot .vc-btn { min-height: 34px; padding: 6px 12px; font-size: 11px; }
+
 /* Chart */
 .vc-chart-title { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
 .vc-chart-title .vc-eyebrow { margin: 0 !important; }
@@ -507,6 +530,9 @@
   .vc-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .vc-action, .vc-side-card, .vc-create-card { padding: 16px; }
   .vc-form-grid { grid-template-columns: 1fr; }
+  .vc-payout-row { grid-template-columns: minmax(0, 1fr) 86px; }
+  .vc-payout-remove { grid-column: 1 / -1; min-height: 34px; justify-self: start; padding: 5px 10px; }
+  .vc-asset-story { flex-direction: column; align-items: flex-start; padding: 16px; }
   .vc-slider-grid, .vc-advanced-panel .vc-slider-grid { grid-template-columns: 1fr; }
   .vc-launch-game-head { flex-direction: column; }
   .vc-level { width: 100%; text-align: left; }

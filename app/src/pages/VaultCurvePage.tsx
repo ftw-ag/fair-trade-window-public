@@ -9,7 +9,7 @@ import VaultCurveChart from '../components/VaultCurveChart';
 import GoldEngraving from '../components/GoldEngraving';
 import AssetShareLoop from '../components/AssetShareLoop';
 import { EXPLORER_OBJECT, EXPLORER_TX, IS_MAINNET, SUI_NETWORK_LABEL } from '../config';
-import { safeImageUrl } from '../lib/safeUrl';
+import { safeExternalUrl, safeImageUrl } from '../lib/safeUrl';
 import { shortAddress } from '../lib/sui';
 import { fetchMilliNfts, type MilliNft } from '../lib/milli';
 import {
@@ -22,7 +22,7 @@ import {
   applySlippage,
   buildVaultBidTx,
   buildVaultBuyTx,
-  buildVaultCreateV2Tx,
+  buildVaultCreateV3Tx,
   buildVaultGraduateTx,
   buildVaultRedeemBuyoutTx,
   buildVaultRedeemSoleTx,
@@ -44,6 +44,8 @@ import {
   quoteVaultBuy,
   quoteVaultSell,
   rawToDecimal,
+  validateVaultPayoutSplit,
+  validateVaultProvenance,
   vaultCurveProgressBps,
   vaultIdFromDigest,
   waitForNewVaultShareCoin,
@@ -58,7 +60,7 @@ const SLIPPAGE_BPS = 300n;
 const MIN_TARGET_RAISE_MIST = 40_000_000_000n;
 const MIN_LAUNCH_DAYS = 8;
 const MAX_LAUNCH_DAYS = 364;
-const PENDING_KEY = 'ftw-ag:vaultcurve-pending-launch:v1';
+const PENDING_KEY = 'ftw-ag:vaultcurve-pending-launch:v2';
 const OFFERING_COUNT_KEY = 'ftw-ag:vaultcurve-offerings:v1';
 const TARGET_MIN_SUI = 40;
 const TARGET_MAX_SUI = 5_000;
@@ -90,6 +92,10 @@ type PendingLaunch = {
   nft: { objectId: string; type: string; name: string; image: string; kioskId?: string; kioskCapId?: string };
   name: string;
   image: string;
+  assetDescription: string;
+  provenanceUrl: string;
+  payoutRecipients: string[];
+  payoutBps: string[];
   symbol: string;
   targetRaiseMist: string;
   bMinMist: string;
@@ -99,6 +105,8 @@ type PendingLaunch = {
   cetusTickSpacing: number;
   publishedDigest: string;
 };
+
+type PayoutRow = { recipient: string; percent: string };
 
 function vaultIdFromPath(): string | null {
   const match = window.location.pathname.match(/^\/vaultcurve\/vault\/(0x[0-9a-f]{64})$/i);
@@ -219,6 +227,10 @@ function readPending(): PendingLaunch | null {
     value.auctionDurationMs ??= '259200000';
     value.creatorRaiseBps ??= '5000';
     value.cetusTickSpacing ??= 200;
+    value.assetDescription ??= '';
+    value.provenanceUrl ??= '';
+    value.payoutRecipients ??= [];
+    value.payoutBps ??= [];
     return value;
   } catch {
     return null;
@@ -906,6 +918,7 @@ function VaultDetail({ vault, account, onBack, onRefresh }: {
   }, [account, onRefresh, signAndExecute]);
 
   const progress = Math.min(100, vaultCurveProgressBps(vault) / 100);
+  const provenanceLink = safeExternalUrl(vault.provenanceUrl);
   const chartSold = progress;
   const chartRaise = vault.targetRaiseMist > 0n
     ? Math.min(100, Number((vault.curveQuote * 10_000n) / vault.targetRaiseMist) / 100)
@@ -936,7 +949,7 @@ function VaultDetail({ vault, account, onBack, onRefresh }: {
           <div className="vc-detail-tags">
             <span className={`vc-badge ${phaseTone(vault.phase)}`}>{phaseLabel(vault.phase)}</span>
             <span className="vc-chip">Creator {shortAddress(vault.creator)}</span>
-            <span className="vc-chip">{vault.packageId === VAULTCURVE_PACKAGE_ID ? 'New offering' : 'V1 vault'}</span>
+            <span className="vc-chip">{vault.packageId === VAULTCURVE_PACKAGE_ID ? 'Current version' : 'Earlier version'}</span>
             {vault.phase === 0 && (
               <span className="vc-chip">{expired ? 'Deadline passed' : `Ends in ${timeLeft(Number(vault.deadlineMs), now)}`}</span>
             )}
@@ -954,6 +967,20 @@ function VaultDetail({ vault, account, onBack, onRefresh }: {
           {vault.poolId && <a href={EXPLORER_OBJECT(vault.poolId)} target="_blank" rel="noreferrer">Cetus pool ↗</a>}
         </div>
       </header>
+
+      {(vault.assetDescription || provenanceLink) && (
+        <section className="vc-card vc-asset-story">
+          <div>
+            <p className="vc-eyebrow">WHAT THE SHARES REPRESENT</p>
+            <p>{vault.assetDescription || 'The asset record is linked below.'}</p>
+          </div>
+          {provenanceLink && (
+            <a href={provenanceLink} target="_blank" rel="noreferrer">
+              Provenance / documents ↗
+            </a>
+          )}
+        </section>
+      )}
 
       <dl className="vc-stats">
         <div><dt>RAISE TARGET</dt><dd>{formatSui(vault.targetRaiseMist, 2)} <small>SUI</small></dd></div>
@@ -1032,6 +1059,20 @@ function VaultDetail({ vault, account, onBack, onRefresh }: {
               {vault.poolId && <div><dt>Cetus pool</dt><dd><code>{shortAddress(vault.poolId)}</code></dd></div>}
             </dl>
           </section>
+          {vault.payouts.length > 0 && (
+            <section className="vc-card vc-side-card">
+              <p className="vc-eyebrow">CREATOR PROCEEDS</p>
+              <p className="vc-hint">Curve fees and the creator&apos;s raise share are paid automatically to these wallets.</p>
+              <ul className="vc-payout-list">
+                {vault.payouts.map((payout) => (
+                  <li key={payout.recipient}>
+                    <code>{shortAddress(payout.recipient)}</code>
+                    <b>{bpsPercentText(payout.bps)}%</b>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </aside>
       </div>
     </section>
@@ -1053,6 +1094,9 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
   const [name, setName] = useState('');
   const [symbol, setSymbol] = useState('');
   const [image, setImage] = useState('');
+  const [assetDescription, setAssetDescription] = useState('');
+  const [provenanceUrl, setProvenanceUrl] = useState('');
+  const [payoutRows, setPayoutRows] = useState<PayoutRow[]>([{ recipient: '', percent: '100' }]);
   const [target, setTarget] = useState('100');
   const [floorPct, setFloorPct] = useState(String(FLOOR_MIN_PCT));
   const [days, setDays] = useState('30');
@@ -1071,6 +1115,15 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
 
   const configured = Boolean(VAULTCURVE_PACKAGE_ID && VAULTCURVE_REGISTRY_ID);
   const selectedNft = nfts.find((item) => item.objectId === nftId) ?? null;
+
+  useEffect(() => {
+    if (!account) return;
+    setPayoutRows((rows) => (
+      rows.length === 1 && !rows[0].recipient.trim()
+        ? [{ recipient: account.address, percent: '100' }]
+        : rows
+    ));
+  }, [account?.address]);
 
   useEffect(() => {
     if (!account) return;
@@ -1118,6 +1171,8 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
     setName((nft.name || '').slice(0, 64));
     setImage((nft.image || '').slice(0, 512));
     setSymbol(defaultSymbol(nft.name || ''));
+    setAssetDescription((nft.name ? `Shares in ${nft.name}.` : 'Shares in this asset.').slice(0, 280));
+    setProvenanceUrl(EXPLORER_OBJECT(nft.objectId).slice(0, 512));
   }
 
   useEffect(() => {
@@ -1134,6 +1189,47 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
     setOfferingCount(bumpOfferingCount());
   }, [stage]);
 
+  function payoutSplitForLaunch(): { recipients: string[]; bps: bigint[] } {
+    if (mode === 'basic') {
+      if (!account) throw new Error('Connect a wallet first.');
+      return validateVaultPayoutSplit([account.address], [10_000n]);
+    }
+    const filled = payoutRows.filter((row) => row.recipient.trim() || row.percent.trim());
+    if (filled.length === 0) throw new Error('Add at least one creator payout recipient.');
+    if (filled.length > 5) throw new Error('A creator payout can have at most five recipients.');
+    const recipients: string[] = [];
+    const bps: bigint[] = [];
+    for (const [index, row] of filled.entries()) {
+      const recipient = row.recipient.trim().toLowerCase();
+      if (!/^0x[0-9a-f]{64}$/.test(recipient)) {
+        throw new Error(`Payout recipient ${index + 1} needs a full 0x-prefixed Sui address.`);
+      }
+      const percent = Number(row.percent);
+      if (!Number.isFinite(percent) || percent <= 0) {
+        throw new Error(`Payout recipient ${index + 1} needs a positive percentage.`);
+      }
+      const value = Math.round(percent * 100);
+      if (Math.abs(percent * 100 - value) > 1e-6) {
+        throw new Error('Use at most two decimal places in payout percentages.');
+      }
+      recipients.push(recipient);
+      bps.push(BigInt(value));
+    }
+    return validateVaultPayoutSplit(recipients, bps);
+  }
+
+  function updatePayoutRow(index: number, patch: Partial<PayoutRow>) {
+    setPayoutRows((rows) => rows.map((row, rowIndex) => (rowIndex === index ? { ...row, ...patch } : row)));
+  }
+
+  function addPayoutRow() {
+    setPayoutRows((rows) => (rows.length >= 5 ? rows : [...rows, { recipient: '', percent: '' }]));
+  }
+
+  function removePayoutRow(index: number) {
+    setPayoutRows((rows) => (rows.length <= 1 ? rows : rows.filter((_, rowIndex) => rowIndex !== index)));
+  }
+
   function collected(): { launch: Omit<PendingLaunch, 'shareCoinObjectId' | 'shareType' | 'publishedDigest'>; targetMist: bigint; bMinMist: bigint; deadlineMs: bigint } {
     if (!account) throw new Error('Connect a wallet first.');
     if (!selectedNft) throw new Error('Choose an asset to put in the vault.');
@@ -1141,6 +1237,8 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
     if (name.trim().length > 64) throw new Error('Names are limited to 64 characters.');
     if (!/^[A-Z0-9]{1,8}$/.test(symbol)) throw new Error('The share symbol must be 1–8 letters or digits.');
     if (image.length > 512) throw new Error('The image URL is too long.');
+    const provenance = validateVaultProvenance(assetDescription, provenanceUrl);
+    const payouts = payoutSplitForLaunch();
     let targetMist: bigint;
     try {
       targetMist = parseDecimalToRaw(target, 9);
@@ -1182,6 +1280,10 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
         nft: nftFromPick(selectedNft),
         name: name.trim().slice(0, 64),
         image: image.slice(0, 512),
+        assetDescription: provenance.description,
+        provenanceUrl: provenance.provenanceUrl,
+        payoutRecipients: payouts.recipients,
+        payoutBps: payouts.bps.map((value) => value.toString()),
         symbol,
         targetRaiseMist: targetMist.toString(),
         bMinMist: bMinMist.toString(),
@@ -1202,7 +1304,7 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
     setError('');
     setNote('');
     try {
-      const tx = buildVaultCreateV2Tx({
+      const tx = buildVaultCreateV3Tx({
         nftType: value.nft.type,
         nftId: value.nft.objectId,
         ...(value.nft.kioskId && value.nft.kioskCapId ? { kioskId: value.nft.kioskId, kioskCapId: value.nft.kioskCapId } : {}),
@@ -1210,6 +1312,10 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
         shareCoinType: value.shareType,
         name: value.name,
         image: value.image,
+        assetDescription: value.assetDescription,
+        provenanceUrl: value.provenanceUrl,
+        payoutRecipients: value.payoutRecipients,
+        payoutBps: value.payoutBps.map((bps) => BigInt(bps)),
         targetRaiseMist: BigInt(value.targetRaiseMist),
         bMinMist: BigInt(value.bMinMist),
         deadlineMs: BigInt(value.deadlineMs),
@@ -1284,6 +1390,8 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
               <div><dt>Share ticker</dt><dd>${pending.symbol}</dd></div>
               <div><dt>Share coin</dt><dd><code>{shortAddress(pending.shareCoinObjectId)}</code></dd></div>
               <div><dt>Share type</dt><dd><code>{shortType(pending.shareType)}</code></dd></div>
+              <div><dt>Asset backing</dt><dd>{pending.assetDescription || '—'}</dd></div>
+              <div><dt>Payout split</dt><dd>{pending.payoutRecipients.length} wallet{pending.payoutRecipients.length === 1 ? '' : 's'}</dd></div>
               <div><dt>Raise target</dt><dd>{formatSui(BigInt(pending.targetRaiseMist), 2)} SUI</dd></div>
               <div><dt>Buyout floor</dt><dd>{formatSui(BigInt(pending.bMinMist), 2)} SUI</dd></div>
               <div><dt>Auction starts after</dt><dd>{durationText(BigInt(pending.auctionDurationMs))}</dd></div>
@@ -1322,6 +1430,9 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
   const previewAuctionHours = mode === 'advanced' ? Number(auctionHours) : 72;
   const previewCreatorPercent = mode === 'advanced' ? Number(creatorShare) : 50;
   const previewTickSpacing = mode === 'advanced' ? Number(tickSpacing) : 200;
+  const payoutTotal = mode === 'advanced'
+    ? payoutRows.reduce((sum, row) => sum + (Number(row.percent) || 0), 0)
+    : 100;
   const previewAuctionText = Number.isFinite(previewAuctionHours) && previewAuctionHours >= 1 && previewAuctionHours <= 720
     ? durationText(BigInt(Math.round(previewAuctionHours * 3_600_000)))
     : 'the chosen duration';
@@ -1329,11 +1440,19 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
     ? `${Number(previewCreatorPercent.toFixed(2))}%`
     : 'the chosen share';
   const previewTier = tiers.find((tier) => tier.tickSpacing === previewTickSpacing);
+  let provenanceReady = false;
+  try {
+    validateVaultProvenance(assetDescription, provenanceUrl);
+    provenanceReady = true;
+  } catch {
+    provenanceReady = false;
+  }
   const detailsReady = Boolean(
     name.trim()
     && name.trim().length <= 64
     && /^[A-Z0-9]{1,8}$/.test(symbol)
-    && image.length <= 512,
+    && image.length <= 512
+    && provenanceReady,
   );
   let formReady = false;
   try {
@@ -1365,7 +1484,7 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
           <p className="vc-lede">Pick the asset, set the terms, and open the offering. Two signatures.</p>
           {!configured && (
             <p className="vc-error vc-error--box" role="alert">
-              VaultCurve v2 contracts are not configured in this build yet. Set VITE_VAULTCURVE_V2_PACKAGE_ID and VITE_VAULTCURVE_V2_REGISTRY_ID after deployment.
+              VaultCurve v3 contracts are not configured in this build yet. Set VITE_VAULTCURVE_V3_PACKAGE_ID and VITE_VAULTCURVE_V3_REGISTRY_ID.
             </p>
           )}
 
@@ -1397,7 +1516,7 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
             <div className="vc-form-label">
               <div>
                 <strong>Offer style</strong>
-                <small>Basic uses standard terms. Advanced opens the sliders.</small>
+                <small>Basic uses standard terms. Advanced opens the sliders and payout split.</small>
               </div>
             </div>
             <div className="vc-mode-toggle" role="group" aria-label="Offer style">
@@ -1422,8 +1541,8 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
             </div>
             <p className="vc-hint">
               {mode === 'basic'
-                ? '72-hour auction · 50% creator share · 1% fee'
-                : 'Set auction length, creator share and fee tier.'}
+                ? '72-hour auction · 50% creator share · 1% fee · you receive all creator proceeds'
+                : 'Set auction length, creator share, fee tier and where creator proceeds go.'}
             </p>
           </div>
 
@@ -1483,7 +1602,29 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
                 <span>Image URL <em>optional</em></span>
                 <input value={image} maxLength={512} placeholder="https://…" onChange={(event) => setImage(event.target.value)} disabled={Boolean(stage !== 'idle')} />
               </label>
+              <label className="vc-field vc-field-wide">
+                <span>What the shares represent</span>
+                <textarea
+                  value={assetDescription}
+                  maxLength={280}
+                  rows={2}
+                  placeholder="What is the asset, and what does one share represent?"
+                  onChange={(event) => setAssetDescription(event.target.value)}
+                  disabled={Boolean(stage !== 'idle')}
+                />
+              </label>
+              <label className="vc-field vc-field-wide">
+                <span>Provenance / documents URL</span>
+                <input
+                  value={provenanceUrl}
+                  maxLength={512}
+                  placeholder="https://…"
+                  onChange={(event) => setProvenanceUrl(event.target.value)}
+                  disabled={Boolean(stage !== 'idle')}
+                />
+              </label>
             </div>
+            <p className="vc-hint">Both are stored on-chain with the vault. The explorer link is prefilled; replace it with your own documents if you have them.</p>
           </div>
 
             <div className="vc-form-section">
@@ -1576,6 +1717,65 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
                 <p className="vc-hint">
                   Auction starts with the first bid. Creator share is paid on completion. {tiersLive ? 'Live fee tiers.' : 'Cached fee tiers.'}
                 </p>
+                <div className="vc-creator-payout">
+                  <div className="vc-form-label">
+                    <div>
+                      <strong>Creator payout split</strong>
+                      <small>Curve fees and the creator raise share go to these wallets automatically.</small>
+                    </div>
+                  </div>
+                  {payoutRows.map((row, index) => (
+                    <div className="vc-payout-row" key={index}>
+                      <label className="vc-field">
+                        <span>Wallet {index + 1}</span>
+                        <input
+                          value={row.recipient}
+                          placeholder="0x…"
+                          spellCheck={false}
+                          autoComplete="off"
+                          onChange={(event) => updatePayoutRow(index, { recipient: event.target.value })}
+                          disabled={Boolean(stage !== 'idle')}
+                        />
+                      </label>
+                      <label className="vc-field">
+                        <span>Share</span>
+                        <div className="vc-input-wrap">
+                          <input
+                            value={row.percent}
+                            inputMode="decimal"
+                            placeholder="0"
+                            onChange={(event) => updatePayoutRow(index, { percent: event.target.value })}
+                            disabled={Boolean(stage !== 'idle')}
+                          />
+                          <span>%</span>
+                        </div>
+                      </label>
+                      <button
+                        type="button"
+                        className="vc-payout-remove"
+                        onClick={() => removePayoutRow(index)}
+                        disabled={Boolean(stage !== 'idle') || payoutRows.length <= 1}
+                        aria-label={`Remove payout wallet ${index + 1}`}
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  ))}
+                  <div className="vc-payout-foot">
+                    <span className={payoutTotal === 100 ? 'is-ready' : 'needs-adjust'}>
+                      Total {Number(payoutTotal.toFixed(2))}%{payoutTotal !== 100 ? ' · adjust to 100%' : ' · ready'}
+                    </span>
+                    <button
+                      type="button"
+                      className="vc-btn ghost"
+                      onClick={addPayoutRow}
+                      disabled={Boolean(stage !== 'idle') || payoutRows.length >= 5}
+                    >
+                      + Add wallet
+                    </button>
+                  </div>
+                  <p className="vc-hint">Up to five unique wallets. Every recipient needs a share above zero.</p>
+                </div>
               </div>
             )}
           </div>
@@ -1888,7 +2088,7 @@ export default function VaultCurvePage() {
 
             {!configured && (
               <p className="vc-error vc-error--box" role="alert">
-                VaultCurve v2 contracts are not configured in this build yet. Offerings will load after VITE_VAULTCURVE_V2_PACKAGE_ID and VITE_VAULTCURVE_V2_REGISTRY_ID are set.
+                VaultCurve v3 contracts are not configured in this build yet. Offerings will load after VITE_VAULTCURVE_V3_PACKAGE_ID and VITE_VAULTCURVE_V3_REGISTRY_ID are set.
               </p>
             )}
             {feedError && <p className="vc-error vc-error--box" role="alert">{feedError}</p>}

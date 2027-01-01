@@ -26,7 +26,7 @@ export default function VaultCurveChart({
   const samples = Array.from({ length: 41 }, (_, index) => index * 2.5);
   const points = samples.map((sample) => `${x(sample)},${y(raisePercentForSold(sample))}`);
   const line = points.join(' ');
-  const area = `${x(0)},${y(0)} ${line} ${x(100)},${y(0)}`;
+  const area = `M ${x(0)},${y(0)} L ${points.join(' L ')} L ${x(100)},${y(0)} Z`;
 
   return (
     <svg
