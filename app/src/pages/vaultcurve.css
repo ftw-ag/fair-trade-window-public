@@ -399,6 +399,13 @@
 .vc-mode-toggle button.is-active { background: var(--color-accent); color: var(--color-accent-ink); }
 .vc-mode-toggle button:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
 .vc-mode-toggle button:disabled { cursor: not-allowed; opacity: 0.55; }
+.vc-customize-row { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 2px; }
+.vc-customize-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 7px 12px; border: 1px solid var(--color-border); border-radius: 999px; background: transparent; color: var(--color-text-secondary); font-size: 11px; font-weight: 800; cursor: pointer; }
+.vc-customize-toggle:hover:not(:disabled) { border-color: var(--color-accent); color: var(--color-text); }
+.vc-customize-toggle:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+.vc-customize-toggle.is-open { border-color: var(--color-accent); background: color-mix(in srgb, var(--color-accent) 10%, transparent); color: var(--color-text); }
+.vc-customize-toggle > span { color: var(--color-accent-deep); font: 800 14px/1 var(--font-mono); }
+.vc-customize-toggle:disabled { cursor: not-allowed; opacity: 0.55; }
 .vc-advanced-panel { display: flex; flex-direction: column; gap: 11px; padding: 14px; border: 1px dashed var(--color-border); border-radius: 12px; background: color-mix(in srgb, var(--color-accent) 5%, transparent); }
 .vc-advanced-panel > .vc-eyebrow { margin: 0 !important; }
 .vc-advanced-panel .vc-hint { margin-top: 0 !important; }
