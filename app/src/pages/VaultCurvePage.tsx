@@ -8,6 +8,7 @@ import AccountMenu from '../components/AccountMenu';
 import VaultCurveChart from '../components/VaultCurveChart';
 import GoldEngraving from '../components/GoldEngraving';
 import AssetShareLoop from '../components/AssetShareLoop';
+import AssetSharesMark from '../components/AssetSharesMark';
 import { EXPLORER_OBJECT, EXPLORER_TX, IS_MAINNET, SUI_NETWORK_LABEL } from '../config';
 import { safeExternalUrl, safeImageUrl } from '../lib/safeUrl';
 import { shortAddress } from '../lib/sui';
@@ -1487,7 +1488,7 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
       <button type="button" className="vc-back" onClick={onBack}>← Offerings</button>
       <div className="vc-create-grid">
         <div className="vc-card vc-create-card">
-          <p className="vc-eyebrow">NEW OFFERING</p>
+          <AssetSharesMark label="Asset Shares" sublabel="New offering" size={40} compact />
           <h1>Offer shares in an asset</h1>
           <p className="vc-lede">Pick the asset, set the terms, and open the offering. Two signatures.</p>
           {!configured && (
@@ -2072,7 +2073,7 @@ export default function VaultCurvePage() {
             <section className="vc-hero">
               <GoldEngraving className="vc-hero-engraving" />
               <div className="vc-hero-copy">
-                <p className="vc-eyebrow">VAULTCURVE · ASSET SHARES · SUI TESTNET</p>
+                <AssetSharesMark sublabel="VaultCurve · Sui testnet" size={48} />
                 <h1>Offer shares in a real asset,<br /><span>with a built-in exit.</span></h1>
                 <AssetShareLoop className="vc-hero-loop" />
                 <div className="vc-hero-actions">

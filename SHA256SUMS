@@ -226,6 +226,7 @@ d1186ab78807974698eb13b64d14268952adfeefc40f8ab8abfcb7931a16bffc  ./app/src/comp
 12ff36dfb549a77514d61c8b2a1a33730b6b629dcd5a5b80ee37e4495c161211  ./app/src/components/AddressChip.tsx
 57e59a3a9819a6af9183b86c246b9869559e2d152727b7c610e7cfce31f835ab  ./app/src/components/AnalyticsConsent.tsx
 ecc7958e040999342d144c938752f9dfb8b17fd8e00211ad134a5324556b5add  ./app/src/components/AssetShareLoop.tsx
+41990457021d0ae5a5bf32fa1bc48f371d2fa4a54aceee762ae892640f539de2  ./app/src/components/AssetSharesMark.tsx
 262f24bcd8eaeb7b3d123e87125c764733a5ae1abd2a1acb1189dd96d376406b  ./app/src/components/BalanceChip.tsx
 b6fabecb1173a6f476a536fbf88423d7a1ca259e541d1b1e63a9bddc5f4a3d89  ./app/src/components/BeakerIcon.tsx
 1ed42be16450774e83aa3dfe925950875042a069573d1c7ecb0afe35d62bae85  ./app/src/components/BeastClaim.tsx
@@ -354,14 +355,14 @@ cecf8bff9233dc8199f867240e80cb7a26c440fef3fdfeed36534dfcd3d5ad39  ./app/src/page
 809bbc090ad27b3715983863929733813f03d5ea95de6ef4fad69cb2e231d3a8  ./app/src/pages/TermsPage.tsx
 5371dce9fa49557f15d8e0077f1a793647f38fdf67abfaa89a855615d0b1cfb8  ./app/src/pages/TradePage.tsx
 947400afbef867961c3710f20313f53a3fe6547f997f02dc3fae4fcf59f8d80a  ./app/src/pages/TrustPage.tsx
-0bf6e2b9e365a3389426fc34282e60f4aa189cd7fafc67517d11118cfaab097d  ./app/src/pages/VaultCurvePage.tsx
+25a5f1fef081b676642f7a1c4697e08a67c18c6cd14bdceef2299e20180a59f4  ./app/src/pages/VaultCurvePage.tsx
 c56c1c8597f46d569cb0eeab0f2d64dfcb1df078062a43060c60d1606af92182  ./app/src/pages/WindowPage.tsx
 95e10b117c31874f06ebb00612ecd51222b6c1a54849695c78e68def3c7ce41a  ./app/src/pages/authority.css
 a2cc48566b118929b2f21d9b5e68d7e1c1776a062335dbfcdfe9eb4883b414fc  ./app/src/pages/collection.css
 ed146eb13b2413734fc60c8ed2bc93482af2aa5f30dfed5102d63067d0ed168e  ./app/src/pages/demo.css
 26a84946400a7b3ccf4af245eae975f48334c06056fabba41a75d44859aca9fe  ./app/src/pages/docs.css
 474976377aa3a84f22b31f8081c44415b72f1841821c36ccb93eb40cc72ddf6a  ./app/src/pages/passport.css
-5526697e27446dc75b66b6b91e918730fb2c7399b0c105db5f99fd123265733d  ./app/src/pages/vaultcurve.css
+2881dd8dcdc393c6da046e1bcd0db9c994d393636b37e557031e8723b9f413af  ./app/src/pages/vaultcurve.css
 770bbe7100fcdec63526419621fc1b2874427492301fb35bcc0e8b9e369936e6  ./app/src/pages/window.css
 8b70b4216ac4e260df27db17bef41c65778e5e66f8522c66884e96c763852803  ./app/src/styles.css
 8937b346cf87e170d7ca5d6ac2a775078f7dffff43b8338bf179a99513400660  ./app/src/styles/chat.css
