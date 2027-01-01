@@ -113,6 +113,7 @@ import {
   MAX_ITEM_SLOTS,
   canAddToken,
   itemCount,
+  itemObjectIds,
   tokenCount,
 } from '../lib/tradeWindowLimits';
 
@@ -2192,7 +2193,12 @@ export default function TradePage({ address, onViewInventory, onRoomActiveChange
       setItemSheetOpen(true);
       return;
     }
-    document.getElementById('trade-inventory')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    const target = document.getElementById('trade-inventory');
+    if (!target) return;
+    const rect = target.getBoundingClientRect();
+    // Do not keep yanking the page while the inventory is already on screen.
+    if (rect.top < window.innerHeight && rect.bottom > 0) return;
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 
   const openCetusAdvanced = () => {
@@ -2272,7 +2278,7 @@ export default function TradePage({ address, onViewInventory, onRoomActiveChange
       <ItemGrid
         key={`desktop-${inventoryVersion}`}
         address={address}
-        selectedIds={localItems.map((item) => item.objectId)}
+        selectedIds={itemObjectIds(localItems)}
         max={MAX_ITEMS}
         disabled={stage !== 'lobby'}
         onToggle={toggleItem}
@@ -2676,7 +2682,7 @@ export default function TradePage({ address, onViewInventory, onRoomActiveChange
             <ItemGrid
               key={`mobile-${inventoryVersion}`}
               address={address}
-              selectedIds={localItems.map((item) => item.objectId)}
+              selectedIds={itemObjectIds(localItems)}
               max={MAX_ITEMS}
               disabled={stage !== 'lobby'}
               onToggle={toggleItem}
