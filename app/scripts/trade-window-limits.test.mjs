@@ -6,6 +6,7 @@ import {
   canAddItem,
   canAddToken,
   itemCount,
+  itemObjectIds,
   tokenCount,
   windowCounts,
 } from '../src/lib/tradeWindowLimits.ts';
@@ -62,4 +63,12 @@ test('removing an item or the token frees only the matching slot', () => {
   const noItem = side.filter((asset) => asset.coin);
   assert.equal(canAddItem(noItem), true);
   assert.equal(tokenCount(noItem), 1);
+});
+
+test('the item picker counts item windows separately from the token leg', () => {
+  const side = [...items(3), token];
+  assert.deepEqual(itemObjectIds(side), ['item-0', 'item-1', 'item-2']);
+  assert.equal(itemObjectIds(side).length, itemCount(side));
+  assert.ok(itemObjectIds(side).length < MAX_ITEM_SLOTS);
+  assert.equal(canAddItem(side), true);
 });

@@ -33,3 +33,11 @@ export function canAddToken(assets: WindowAsset[]): boolean {
 export function windowCounts(assets: WindowAsset[]): { items: number; tokenLegs: number; total: number } {
   return { items: itemCount(assets), tokenLegs: tokenCount(assets), total: assets.length };
 }
+
+/** Item pickers count item windows only; the token leg is not an item slot. */
+export function itemObjectIds(assets: Array<{ objectId?: string; coin?: unknown }>): string[] {
+  return assets
+    .filter((asset) => !isTokenLeg(asset))
+    .map((asset) => asset.objectId)
+    .filter((id): id is string => Boolean(id));
+}

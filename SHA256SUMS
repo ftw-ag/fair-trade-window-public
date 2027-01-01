@@ -191,7 +191,7 @@ c0c03be994ee302be33bdf6d5c5517f4c3ff49f9612399f0fb1d21f209c66249  ./app/scripts/
 b8d7e5f2dbbc25d59310c75be2df62ba6fc3555a3606f2dbe6b3523763722953  ./app/scripts/settlement-settle-smoke.mjs
 67d73c0e4ea9a2dcd7742882b8481479d2364c9a5210ed722bf65df673ce0732  ./app/scripts/settlement-smoke.mjs
 fac74b88b78f25ecf31f0dbc35fe6842435547230e7a91b78117b898511a1155  ./app/scripts/setup-display.mjs
-e1a8ac0f1399e76197751c8fabd4010803e62588bbf3386e0ec309eb6c085028  ./app/scripts/trade-window-limits.test.mjs
+4ce0841dc359252fe1d11c03690c61d1579fa4d47f77dbb17317482cc7e354a6  ./app/scripts/trade-window-limits.test.mjs
 f4ef64272b73d84ce35a7cd72d0393945634c43705077fe7a46420021ade7b37  ./app/scripts/v2-smoke.mjs
 1cf639d3d6cb065460b5c345d20373ef768ee915b0fda60d6ee03f50890e9c34  ./app/scripts/vaultcurve-math.test.mjs
 54581f869fb143c834d5df49d0ac7738276f6e5f38da062c194f0f257ae97717  ./app/scripts/verify-fee-policy.mjs
@@ -319,7 +319,7 @@ d0cfcac433703c515b43eb35b5335f5539b89e507f552bd24765e3fce9c5057d  ./app/src/lib/
 3a4f5f73c0551b7824fea0ca6a165743e493054c645a4e328b8f2b9db2e0f0e2  ./app/src/lib/tape.ts
 203ab6329195286a8cd20a7ac4dbe7eac7cd8f24cb0bf58325f49fe338a37c3b  ./app/src/lib/theme.ts
 f0c0c37c6a9c9983d01a5084c90d56e8ef55ccc98af92d40fb3c8b663bd083a2  ./app/src/lib/tradeHistory.ts
-8a98c3db76a04649f49ba770d9a4ea680b6543f206140bbc989a7adc29491643  ./app/src/lib/tradeWindowLimits.ts
+64e46e1833752c3a4b959eb4613dfca2ab1f28d8457c7e40df1d2320f5d825d5  ./app/src/lib/tradeWindowLimits.ts
 190dfa45c97470729a4a4713e7d21e0b7ce7392be4063aec60b804e002398935  ./app/src/lib/types.ts
 f4a07d2badc807028e6ebe06b74822dd8d6fdd2235b504b4498825e00075d1a7  ./app/src/lib/useDialogA11y.ts
 3e4f76b8272533a0e76faf657fa440e097cf2336a75169c8ef927166293a13b7  ./app/src/lib/useOwnedItems.ts
@@ -350,7 +350,7 @@ cecf8bff9233dc8199f867240e80cb7a26c440fef3fdfeed36534dfcd3d5ad39  ./app/src/page
 33cd89d75b6bddc5fc65d8b0408ccf4fd530ac280894b4bf3ca9dd681537b00f  ./app/src/pages/PublicKeyPage.tsx
 9ea95355ab23ee8fbd7ebb16dc20b7fb4a3916b23ba792b8d1c4e66dd8c55c11  ./app/src/pages/RecoveryPage.tsx
 809bbc090ad27b3715983863929733813f03d5ea95de6ef4fad69cb2e231d3a8  ./app/src/pages/TermsPage.tsx
-f0e16d1737a3766fe3e43b10f3ebc870f8e85d5c8f8c7e57073db834b50532ff  ./app/src/pages/TradePage.tsx
+5371dce9fa49557f15d8e0077f1a793647f38fdf67abfaa89a855615d0b1cfb8  ./app/src/pages/TradePage.tsx
 947400afbef867961c3710f20313f53a3fe6547f997f02dc3fae4fcf59f8d80a  ./app/src/pages/TrustPage.tsx
 b31aa82376c823b08959b84df4f778e7d5af1f600b00409af5e57d64ddd6a18f  ./app/src/pages/VaultCurvePage.tsx
 c56c1c8597f46d569cb0eeab0f2d64dfcb1df078062a43060c60d1606af92182  ./app/src/pages/WindowPage.tsx
