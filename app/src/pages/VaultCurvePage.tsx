@@ -1110,6 +1110,7 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
   const [floorPct, setFloorPct] = useState(String(FLOOR_MIN_PCT));
   const [days, setDays] = useState('30');
   const [mode, setMode] = useState<'basic' | 'advanced'>('basic');
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const [auctionHours, setAuctionHours] = useState('72');
   const [creatorShare, setCreatorShare] = useState('50');
   const [tickSpacing, setTickSpacing] = useState('200');
@@ -1177,18 +1178,19 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
 
   function pickNft(nft: MilliNft) {
     setNftId(nft.objectId);
-    setName((nft.name || '').slice(0, 64));
+    setName((nft.name || 'Asset Shares').slice(0, 64));
     setImage((nft.image || '').slice(0, 512));
-    setSymbol(defaultSymbol(nft.name || ''));
+    setSymbol(defaultSymbol(nft.name || 'Asset'));
     setAssetDescription((nft.name ? `Shares in ${nft.name}.` : 'Shares in this asset.').slice(0, 280));
     setProvenanceUrl(EXPLORER_OBJECT(nft.objectId).slice(0, 512));
   }
 
   useEffect(() => {
-    if (!initialNftId || nftId || nfts.length === 0) return;
-    const match = nfts.find((nft) => nft.objectId === initialNftId);
+    if (nftId || nfts.length === 0) return;
+    const match = initialNftId ? nfts.find((nft) => nft.objectId === initialNftId) : undefined;
     if (match) pickNft(match);
-    // Preselect once when the inventory deep-link arrives.
+    else if (nfts.length === 1) pickNft(nfts[0]);
+    // Preselect the linked asset, or the only eligible asset.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialNftId, nftId, nfts]);
 
@@ -1390,10 +1392,10 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
         <button type="button" className="vc-back" onClick={onBack}>← Offerings</button>
         <div className="vc-create-grid">
           <div className="vc-card vc-create-card">
-            <p className="vc-eyebrow">ONE SIGNATURE LEFT</p>
+            <p className="vc-eyebrow">ONE CONFIRMATION LEFT</p>
             <h1>Open the offering for {pending.name}</h1>
             <p className="vc-lede">
-              Shares are ready in your wallet. One signature opens the vault and locks {pending.nft.name || 'the asset'}.
+              Shares are ready in your wallet. One confirmation opens the vault and locks {pending.nft.name || 'the asset'}.
             </p>
             <dl className="vc-quote">
               <div><dt>Share ticker</dt><dd>${pending.symbol}</dd></div>
@@ -1490,7 +1492,7 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
         <div className="vc-card vc-create-card">
           <AssetSharesMark label="Asset Shares" sublabel="New offering" size={40} compact />
           <h1>Offer shares in an asset</h1>
-          <p className="vc-lede">Pick the asset, set the terms, and open the offering. Two signatures.</p>
+          <p className="vc-lede">Pick an asset, set the terms, and launch. We create the shares and the vault.</p>
           {!configured && (
             <p className="vc-error vc-error--box" role="alert">
               VaultCurve v3 contracts are not configured in this build yet. Set VITE_VAULTCURVE_V3_PACKAGE_ID and VITE_VAULTCURVE_V3_REGISTRY_ID.
@@ -1519,40 +1521,6 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
                 </span>
               ))}
             </div>
-          </div>
-
-          <div className="vc-form-section">
-            <div className="vc-form-label">
-              <div>
-                <strong>Offer style</strong>
-                <small>Basic uses standard terms. Advanced opens the sliders and payout split.</small>
-              </div>
-            </div>
-            <div className="vc-mode-toggle" role="group" aria-label="Offer style">
-              <button
-                type="button"
-                className={mode === 'basic' ? 'is-active' : ''}
-                aria-pressed={mode === 'basic'}
-                onClick={() => setMode('basic')}
-                disabled={Boolean(stage !== 'idle')}
-              >
-                Basic
-              </button>
-              <button
-                type="button"
-                className={mode === 'advanced' ? 'is-active' : ''}
-                aria-pressed={mode === 'advanced'}
-                onClick={() => setMode('advanced')}
-                disabled={Boolean(stage !== 'idle')}
-              >
-                Advanced
-              </button>
-            </div>
-            <p className="vc-hint">
-              {mode === 'basic'
-                ? '72-hour auction · 50% creator share · 1% fee · you receive all creator proceeds'
-                : 'Set auction length, creator share, fee tier and where creator proceeds go.'}
-            </p>
           </div>
 
           <div className="vc-form-section">
@@ -1586,60 +1554,17 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
               </div>
             )}
             {nfts.length > 48 && <p className="vc-hint">Showing 48 of {nfts.length} assets.</p>}
-          </div>
-
-          <div className="vc-form-section">
-            <div className="vc-form-label">
-              <span>2</span>
-              <div><strong>Share details</strong><small>Shown to buyers.</small></div>
-            </div>
-            <div className="vc-form-grid">
-              <label className="vc-field">
-                <span>Offering name</span>
-                <input value={name} maxLength={64} onChange={(event) => setName(event.target.value)} disabled={Boolean(stage !== 'idle')} />
-              </label>
-              <label className="vc-field">
-                <span>Share ticker</span>
-                <input
-                  value={symbol}
-                  maxLength={8}
-                  onChange={(event) => setSymbol(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))}
-                  disabled={Boolean(stage !== 'idle')}
-                />
-              </label>
-              <label className="vc-field vc-field-wide">
-                <span>Image URL <em>optional</em></span>
-                <input value={image} maxLength={512} placeholder="https://…" onChange={(event) => setImage(event.target.value)} disabled={Boolean(stage !== 'idle')} />
-              </label>
-              <label className="vc-field vc-field-wide">
-                <span>What the shares represent</span>
-                <textarea
-                  value={assetDescription}
-                  maxLength={280}
-                  rows={2}
-                  placeholder="What is the asset, and what does one share represent?"
-                  onChange={(event) => setAssetDescription(event.target.value)}
-                  disabled={Boolean(stage !== 'idle')}
-                />
-              </label>
-              <label className="vc-field vc-field-wide">
-                <span>Provenance / documents URL</span>
-                <input
-                  value={provenanceUrl}
-                  maxLength={512}
-                  placeholder="https://…"
-                  onChange={(event) => setProvenanceUrl(event.target.value)}
-                  disabled={Boolean(stage !== 'idle')}
-                />
-              </label>
-            </div>
-            <p className="vc-hint">Both are stored on-chain with the vault. The explorer link is prefilled; replace it with your own documents if you have them.</p>
+            {selectedNft && (
+              <p className="vc-hint">
+                Shares will be called <strong>{name}</strong> (${symbol}). Details are filled from the asset.
+              </p>
+            )}
           </div>
 
             <div className="vc-form-section">
               <div className="vc-form-label">
-                <span>3</span>
-              <div><strong>Terms</strong><small>Drag to set the raise, floor and deadline.</small></div>
+                <span>2</span>
+              <div><strong>Set the terms</strong><small>Three choices. Everything else has sensible defaults.</small></div>
             </div>
             <div className="vc-slider-grid">
               <label className="vc-slider-field">
@@ -1655,7 +1580,7 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
                 />
               </label>
               <label className="vc-slider-field">
-                <span>Buyout floor <b>{floorPct}% · {(Number(target) * Number(floorPct) / 100).toLocaleString(undefined, { maximumFractionDigits: 0 })} SUI</b></span>
+                <span>Minimum buyout <b>{floorPct}% · {(Number(target) * Number(floorPct) / 100).toLocaleString(undefined, { maximumFractionDigits: 0 })} SUI</b></span>
                 <input
                   type="range"
                   min={FLOOR_MIN_PCT}
@@ -1667,7 +1592,7 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
                 />
               </label>
               <label className="vc-slider-field">
-                <span>Deadline <b>{days} days</b></span>
+                <span>Offer window <b>{days} days</b></span>
                 <input
                   type="range"
                   min={MIN_LAUNCH_DAYS}
@@ -1679,7 +1604,73 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
                 />
               </label>
             </div>
-            <p className="vc-hint">Raise {TARGET_MIN_SUI}–{TARGET_MAX_SUI.toLocaleString()} SUI. The floor is {floorPct}% of the raise.</p>
+            <p className="vc-hint">A buyout pays every holder and transfers the asset to the buyer. It must be at least half the raise.</p>
+            <div className="vc-customize-row">
+              <button
+                type="button"
+                className={`vc-customize-toggle${detailsOpen ? ' is-open' : ''}`}
+                aria-expanded={detailsOpen}
+                onClick={() => setDetailsOpen((open) => !open)}
+                disabled={Boolean(stage !== 'idle')}
+              >
+                Customize share details <span aria-hidden="true">{detailsOpen ? '−' : '+'}</span>
+              </button>
+              <button
+                type="button"
+                className={`vc-customize-toggle${mode === 'advanced' ? ' is-open' : ''}`}
+                aria-expanded={mode === 'advanced'}
+                onClick={() => setMode(mode === 'advanced' ? 'basic' : 'advanced')}
+                disabled={Boolean(stage !== 'idle')}
+              >
+                Advanced terms <span aria-hidden="true">{mode === 'advanced' ? '−' : '+'}</span>
+              </button>
+            </div>
+            {detailsOpen && (
+              <div className="vc-advanced-panel">
+                <p className="vc-eyebrow">SHARE DETAILS</p>
+                <div className="vc-form-grid">
+                  <label className="vc-field">
+                    <span>Offering name</span>
+                    <input value={name} maxLength={64} onChange={(event) => setName(event.target.value)} disabled={Boolean(stage !== 'idle')} />
+                  </label>
+                  <label className="vc-field">
+                    <span>Share ticker</span>
+                    <input
+                      value={symbol}
+                      maxLength={8}
+                      onChange={(event) => setSymbol(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, ''))}
+                      disabled={Boolean(stage !== 'idle')}
+                    />
+                  </label>
+                  <label className="vc-field vc-field-wide">
+                    <span>Image URL <em>optional</em></span>
+                    <input value={image} maxLength={512} placeholder="https://…" onChange={(event) => setImage(event.target.value)} disabled={Boolean(stage !== 'idle')} />
+                  </label>
+                  <label className="vc-field vc-field-wide">
+                    <span>What the shares represent</span>
+                    <textarea
+                      value={assetDescription}
+                      maxLength={280}
+                      rows={2}
+                      placeholder="What is the asset, and what does one share represent?"
+                      onChange={(event) => setAssetDescription(event.target.value)}
+                      disabled={Boolean(stage !== 'idle')}
+                    />
+                  </label>
+                  <label className="vc-field vc-field-wide">
+                    <span>Provenance / documents URL</span>
+                    <input
+                      value={provenanceUrl}
+                      maxLength={512}
+                      placeholder="https://…"
+                      onChange={(event) => setProvenanceUrl(event.target.value)}
+                      disabled={Boolean(stage !== 'idle')}
+                    />
+                  </label>
+                </div>
+                <p className="vc-hint">Stored on-chain with the vault. The explorer link is prefilled; replace it with your own documents if you have them.</p>
+              </div>
+            )}
             {mode === 'advanced' && (
               <div className="vc-advanced-panel">
                 <p className="vc-eyebrow">ADVANCED</p>
@@ -1798,12 +1789,12 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
               onClick={() => void publishAndCreate()}
               disabled={Boolean(stage !== 'idle') || !configured}
             >
-              {stage === 'publishing' && 'Publishing share package…'}
-              {stage === 'creating' && 'Opening offering…'}
-              {stage === 'done' && 'Opening offering…'}
-              {stage === 'idle' && 'Publish shares & open offering'}
+              {stage === 'publishing' && 'Creating shares…'}
+              {stage === 'creating' && 'Opening the offering…'}
+              {stage === 'done' && 'Opening the offering…'}
+              {stage === 'idle' && 'Launch this offering'}
             </button>
-            <span className="vc-hint">Two signatures. You approve each step.</span>
+            <span className="vc-hint">Two wallet confirmations: create the shares, then open the vault.</span>
           </div>
         </div>
 
