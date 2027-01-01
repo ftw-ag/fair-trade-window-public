@@ -13,6 +13,8 @@ import {
   raisePercentForSold,
   quoteVaultBuy,
   quoteVaultSell,
+  validateVaultPayoutSplit,
+  validateVaultProvenance,
   vaultCurveProgressBps,
 } from '../src/lib/vaultcurveMath.ts';
 
@@ -69,6 +71,9 @@ test('the next auction bid is b_min first and then a 5 percent increase', () => 
     shareType: '',
     name: '',
     imageUrl: '',
+    assetDescription: '',
+    provenanceUrl: '',
+    payouts: [],
     creator: '',
     nftId: '',
     sequence: 0,
@@ -84,6 +89,8 @@ test('the next auction bid is b_min first and then a 5 percent increase', () => 
     redemptionSupply: 0n,
     poolId: null,
     shareIsCoinA: false,
+    creatorRaiseBps: 5_000n,
+    cetusTickSpacing: 200,
     createdAtMs: 0n,
     deadlineMs: 0n,
     completedMs: 0n,
@@ -138,6 +145,57 @@ test('normalizes a vault object json for the UI', () => {
   assert.equal(vault.poolId, null);
   assert.equal(vault.nftType, '0xb::nft::Nft');
   assert.equal(vault.shareType, '0xc::share::Share');
+  assert.equal(vault.assetDescription, '');
+  assert.deepEqual(vault.payouts, []);
+});
+
+test('normalizes v3 provenance and payout recipients from nested object json', () => {
+  const payoutA = `0x${'7'.repeat(64)}`;
+  const payoutB = `0x${'8'.repeat(64)}`;
+  const vault = normalizeVault({
+    objectId: `0x${'1'.repeat(64)}`,
+    type: `0xd::vault_curve::Vault<0xb::nft::Nft, 0xc::share::Share>`,
+    json: {
+      name: 'Asset split',
+      asset: {
+        fields: {
+          description: 'Shares in one rare object.',
+          provenance_url: 'https://example.com/provenance',
+          payouts: {
+            contents: [
+              { fields: { recipient: payoutA, bps: '7000' } },
+              { recipient: payoutB, bps: '3000' },
+            ],
+          },
+        },
+      },
+    },
+  });
+  assert.equal(vault.assetDescription, 'Shares in one rare object.');
+  assert.equal(vault.provenanceUrl, 'https://example.com/provenance');
+  assert.deepEqual(vault.payouts, [
+    { recipient: payoutA, bps: 7_000n },
+    { recipient: payoutB, bps: 3_000n },
+  ]);
+});
+
+test('payout and provenance validation mirrors the v3 contract guards', () => {
+  const a = `0x${'7'.repeat(64)}`;
+  const b = `0x${'8'.repeat(64)}`;
+  assert.deepEqual(validateVaultPayoutSplit([a, b], [7_000n, 3_000n]), {
+    recipients: [a, b],
+    bps: [7_000n, 3_000n],
+  });
+  assert.throws(() => validateVaultPayoutSplit([], []), /between 1 and 5/i);
+  assert.throws(() => validateVaultPayoutSplit([a, a], [5_000n, 5_000n]), /only once/i);
+  assert.throws(() => validateVaultPayoutSplit([a], [9_000n]), /100%/i);
+  assert.throws(() => validateVaultPayoutSplit([a], [0n]), /positive share/i);
+  assert.deepEqual(
+    validateVaultProvenance(' Shares in one asset. ', ' https://example.com/docs '),
+    { description: 'Shares in one asset.', provenanceUrl: 'https://example.com/docs' },
+  );
+  assert.throws(() => validateVaultProvenance('', 'https://example.com'), /describe/i);
+  assert.throws(() => validateVaultProvenance('Asset', ''), /provenance/i);
 });
 
 test('formats raw amounts and progress', () => {

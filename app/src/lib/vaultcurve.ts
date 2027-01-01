@@ -9,6 +9,8 @@ import { CETUS_GLOBAL_CONFIG_ID, CETUS_POOLS_ID, SUI_GRAPHQL_URL, SUI_NETWORK } 
 import {
   normalizeVault,
   parseVaultType,
+  validateVaultPayoutSplit,
+  validateVaultProvenance,
   type VaultCurveVault,
 } from './vaultcurveMath';
 
@@ -20,9 +22,11 @@ const TESTNET_VAULTCURVE_V1_PACKAGE_ID = '0x8f8f3e340e0b8afc90a45d754fccb0ad1476
 const TESTNET_VAULTCURVE_V1_REGISTRY_ID = '0x26ec8c008f562189a921a7c5f9bed7a2439e81f337cc830f6cd97d9d4fd8b181';
 const TESTNET_VAULTCURVE_V2_PACKAGE_ID = '0x5ba28020e9fcf0d3ab85a915a0bf430c19ae1089d684e2acde0bae8995cfa805';
 const TESTNET_VAULTCURVE_V2_REGISTRY_ID = '0x57d99a794d41dfb464dfd65bce2574e7bd0833543bc9a64e4acdc1d0d281de26';
+const TESTNET_VAULTCURVE_V3_PACKAGE_ID = '0xcf4dcc075b7b9603baf41ccb16f0c6c48dc973113cb16f92aead7ecf86e812f6';
+const TESTNET_VAULTCURVE_V3_REGISTRY_ID = '0x39adc5b1b82ebc3a82ea0fec087536f9b46c3e131431395403a9e6c55bc21807';
 const TESTNET_DEFAULTS = SUI_NETWORK === 'testnet';
 
-export type VaultCurveVersion = 'v1' | 'v2';
+export type VaultCurveVersion = 'v1' | 'v2' | 'v3';
 export type VaultCurveDeployment = {
   version: VaultCurveVersion;
   packageId: string;
@@ -40,17 +44,24 @@ const V2_PACKAGE_ID = ENV.VITE_VAULTCURVE_V2_PACKAGE_ID
   || (TESTNET_DEFAULTS ? TESTNET_VAULTCURVE_V2_PACKAGE_ID : '');
 const V2_REGISTRY_ID = ENV.VITE_VAULTCURVE_V2_REGISTRY_ID
   || (TESTNET_DEFAULTS ? TESTNET_VAULTCURVE_V2_REGISTRY_ID : '');
+const V3_PACKAGE_ID = ENV.VITE_VAULTCURVE_V3_PACKAGE_ID
+  || (TESTNET_DEFAULTS ? TESTNET_VAULTCURVE_V3_PACKAGE_ID : '');
+const V3_REGISTRY_ID = ENV.VITE_VAULTCURVE_V3_REGISTRY_ID
+  || (TESTNET_DEFAULTS ? TESTNET_VAULTCURVE_V3_REGISTRY_ID : '');
 
 export const VAULTCURVE_VERSIONS: VaultCurveDeployment[] = [
   { version: 'v1', packageId: V1_PACKAGE_ID, registryId: V1_REGISTRY_ID, label: 'VaultCurve v1' },
   { version: 'v2', packageId: V2_PACKAGE_ID, registryId: V2_REGISTRY_ID, label: 'VaultCurve v2 · Advanced' },
+  { version: 'v3', packageId: V3_PACKAGE_ID, registryId: V3_REGISTRY_ID, label: 'VaultCurve v3 · Asset provenance & payout split' },
 ];
 
-/** The active deployment for new launches. V1 vaults remain readable. */
-export const VAULTCURVE_PACKAGE_ID = V2_PACKAGE_ID;
-export const VAULTCURVE_REGISTRY_ID = V2_REGISTRY_ID;
+/** The active deployment for new launches. Earlier vaults remain readable. */
+export const VAULTCURVE_PACKAGE_ID = V3_PACKAGE_ID;
+export const VAULTCURVE_REGISTRY_ID = V3_REGISTRY_ID;
 export const VAULTCURVE_V2_PACKAGE_ID = V2_PACKAGE_ID;
 export const VAULTCURVE_V2_REGISTRY_ID = V2_REGISTRY_ID;
+export const VAULTCURVE_V3_PACKAGE_ID = V3_PACKAGE_ID;
+export const VAULTCURVE_V3_REGISTRY_ID = V3_REGISTRY_ID;
 
 export function deploymentForVersion(version: VaultCurveVersion): VaultCurveDeployment | undefined {
   return VAULTCURVE_VERSIONS.find((item) => item.version === version);
@@ -245,6 +256,57 @@ export function buildVaultCreateV2Tx(input: VaultCreateV2Input): Transaction {
   return tx;
 }
 
+export type VaultCreateV3Input = VaultCreateV2Input & {
+  assetDescription: string;
+  provenanceUrl: string;
+  payoutRecipients: string[];
+  payoutBps: bigint[];
+};
+
+/** Build the second signature for an RWA-focused v3 vault. */
+export function buildVaultCreateV3Tx(input: VaultCreateV3Input): Transaction {
+  const deployment = requireDeployment('v3');
+  const provenance = validateVaultProvenance(input.assetDescription, input.provenanceUrl);
+  const payouts = validateVaultPayoutSplit(input.payoutRecipients, input.payoutBps);
+  const tx = new Transaction();
+  const nft = input.kioskId && input.kioskCapId
+    ? tx.moveCall({
+        target: '0x2::kiosk::take',
+        typeArguments: [fullType(input.nftType)],
+        arguments: [
+          tx.object(input.kioskId),
+          tx.object(input.kioskCapId),
+          tx.pure.id(input.nftId),
+        ],
+      })
+    : tx.object(input.nftId);
+  tx.moveCall({
+    target: `${deployment.packageId}::vault_curve::create`,
+    typeArguments: [fullType(input.nftType), fullType(input.shareCoinType)],
+    arguments: [
+      tx.object(deployment.registryId),
+      nft,
+      tx.object(input.shareCoinObjectId),
+      tx.pure.string(input.name.slice(0, 96)),
+      tx.pure.string(input.image.slice(0, 512)),
+      tx.pure.string(provenance.description),
+      tx.pure.string(provenance.provenanceUrl),
+      tx.pure.u64(input.targetRaiseMist),
+      tx.pure.u64(input.bMinMist),
+      tx.pure.u64(input.deadlineMs),
+      tx.pure.u64(input.auctionDurationMs),
+      tx.pure.u64(input.creatorRaiseBps),
+      tx.pure.u32(input.cetusTickSpacing),
+      tx.pure.vector('address', payouts.recipients),
+      tx.pure.vector('u64', payouts.bps),
+      tx.object(CETUS_GLOBAL_CONFIG_ID),
+      tx.object('0x6'),
+    ],
+  });
+  tx.setGasBudget(150_000_000);
+  return tx;
+}
+
 function ownedType(object: OwnedObject): string {
   return String(object.type ?? object.content?.type ?? '');
 }
@@ -312,7 +374,7 @@ export async function waitForNewVaultShareCoin(
 
 function requireConfig(): { packageId: string; registryId: string } {
   if (!VAULTCURVE_PACKAGE_ID || !VAULTCURVE_REGISTRY_ID) {
-    throw new Error('VaultCurve v2 is not configured. Set VITE_VAULTCURVE_V2_PACKAGE_ID and VITE_VAULTCURVE_V2_REGISTRY_ID.');
+    throw new Error('VaultCurve v3 is not configured. Set VITE_VAULTCURVE_V3_PACKAGE_ID and VITE_VAULTCURVE_V3_REGISTRY_ID.');
   }
   return { packageId: VAULTCURVE_PACKAGE_ID, registryId: VAULTCURVE_REGISTRY_ID };
 }

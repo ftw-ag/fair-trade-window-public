@@ -19,6 +19,9 @@ export const VAULTCURVE_ROUNDING_TOLERANCE = 1_000_000_000n;
 export const VAULTCURVE_DEFAULT_AUCTION_DURATION_MS = 72n * 60n * 60n * 1000n;
 export const VAULTCURVE_DEFAULT_CREATOR_RAISE_BPS = 5_000n;
 export const VAULTCURVE_DEFAULT_TICK_SPACING = 200;
+export const VAULTCURVE_MAX_PAYOUT_RECIPIENTS = 5;
+export const VAULTCURVE_MAX_DESCRIPTION_LEN = 280;
+export const VAULTCURVE_MAX_PROVENANCE_URL_LEN = 512;
 
 export const VAULTCURVE_PHASE = {
   curve: 0,
@@ -36,6 +39,11 @@ export type VaultCurveState = {
   curveQuote: bigint;
 };
 
+export type VaultCurvePayout = {
+  recipient: string;
+  bps: bigint;
+};
+
 export type VaultCurveVault = VaultCurveState & {
   id: string;
   type: string;
@@ -45,6 +53,9 @@ export type VaultCurveVault = VaultCurveState & {
   shareType: string;
   name: string;
   imageUrl: string;
+  assetDescription: string;
+  provenanceUrl: string;
+  payouts: VaultCurvePayout[];
   creator: string;
   nftId: string;
   sequence: number;
@@ -123,6 +134,81 @@ function field(json: Record<string, any>, ...names: string[]): unknown {
   return undefined;
 }
 
+function objectOf(value: unknown): Record<string, any> {
+  if (!value || typeof value !== 'object') return {};
+  const record = value as Record<string, any>;
+  return record.fields && typeof record.fields === 'object'
+    ? record.fields as Record<string, any>
+    : record;
+}
+
+function payoutOf(value: unknown): VaultCurvePayout | null {
+  const record = objectOf(value);
+  const recipient = String(record.recipient ?? '').toLowerCase();
+  const bps = uint(record.bps);
+  if (!recipient || bps <= 0n) return null;
+  return { recipient, bps };
+}
+
+function assetInfoOf(json: Record<string, any>): { description: string; provenanceUrl: string; payouts: VaultCurvePayout[] } {
+  const asset = objectOf(field(json, 'asset'));
+  const rawPayouts = asset.payouts ?? asset.fields?.payouts ?? [];
+  const list = Array.isArray(rawPayouts)
+    ? rawPayouts
+    : Array.isArray(rawPayouts?.contents)
+      ? rawPayouts.contents
+      : [];
+  return {
+    description: String(asset.description ?? ''),
+    provenanceUrl: String(asset.provenance_url ?? ''),
+    payouts: list.map(payoutOf).filter((payout: VaultCurvePayout | null): payout is VaultCurvePayout => Boolean(payout)),
+  };
+}
+
+/** Client-side mirror of the on-chain payout checks, used before building a PTB. */
+export function validateVaultPayoutSplit(
+  recipients: readonly string[],
+  bps: readonly bigint[],
+): { recipients: string[]; bps: bigint[] } {
+  if (recipients.length === 0 || recipients.length > VAULTCURVE_MAX_PAYOUT_RECIPIENTS) {
+    throw new Error(`Add between 1 and ${VAULTCURVE_MAX_PAYOUT_RECIPIENTS} payout recipients.`);
+  }
+  if (bps.length !== recipients.length) throw new Error('Every payout recipient needs a percentage.');
+  const seen = new Set<string>();
+  const normalized: string[] = [];
+  let total = 0n;
+  for (const raw of recipients) {
+    const recipient = String(raw).trim().toLowerCase();
+    if (!/^0x[0-9a-f]{64}$/.test(recipient)) {
+      throw new Error('Each payout recipient must be a full 0x-prefixed Sui address.');
+    }
+    if (seen.has(recipient)) throw new Error('Each payout recipient can appear only once.');
+    seen.add(recipient);
+    normalized.push(recipient);
+  }
+  for (const raw of bps) {
+    const value = BigInt(raw);
+    if (value <= 0n) throw new Error('Every payout recipient needs a positive share.');
+    total += value;
+  }
+  if (total !== VAULTCURVE_BPS) throw new Error('Payout percentages must total 100%.');
+  return { recipients: normalized, bps: bps.map((value) => BigInt(value)) };
+}
+
+export function validateVaultProvenance(description: string, provenanceUrl: string): { description: string; provenanceUrl: string } {
+  const cleanDescription = String(description).trim();
+  const cleanUrl = String(provenanceUrl).trim();
+  if (!cleanDescription) throw new Error('Describe what the shares represent.');
+  if (new TextEncoder().encode(cleanDescription).length > VAULTCURVE_MAX_DESCRIPTION_LEN) {
+    throw new Error(`The asset description must be ${VAULTCURVE_MAX_DESCRIPTION_LEN} bytes or fewer.`);
+  }
+  if (!cleanUrl) throw new Error('Add a provenance or documents URL.');
+  if (new TextEncoder().encode(cleanUrl).length > VAULTCURVE_MAX_PROVENANCE_URL_LEN) {
+    throw new Error(`The provenance URL must be ${VAULTCURVE_MAX_PROVENANCE_URL_LEN} bytes or fewer.`);
+  }
+  return { description: cleanDescription, provenanceUrl: cleanUrl };
+}
+
 export function ceilDiv(a: bigint, b: bigint): bigint {
   if (b <= 0n) throw new Error('Division by zero.');
   return (a + b - 1n) / b;
@@ -197,6 +283,7 @@ export function normalizeVault(object: any): VaultCurveVault {
   const json = object?.json ?? object?.content?.fields ?? object?.fields ?? {};
   const type = String(object?.type ?? object?.objType ?? object?.content?.type ?? '');
   const types = parseVaultType(type);
+  const asset = assetInfoOf(json);
   return {
     id: String(object?.objectId ?? object?.id ?? json.id ?? ''),
     type,
@@ -207,6 +294,9 @@ export function normalizeVault(object: any): VaultCurveVault {
     ...types,
     name: String(json.name ?? ''),
     imageUrl: String(json.image_url ?? ''),
+    assetDescription: asset.description,
+    provenanceUrl: asset.provenanceUrl,
+    payouts: asset.payouts,
     creator: String(json.creator ?? ''),
     nftId: String(json.nft_id ?? ''),
     sequence: Number(json.sequence ?? 0),
