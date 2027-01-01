@@ -1,9 +1,11 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import type { Transaction } from '@mysten/sui/transactions';
 import { isEnokiWallet } from '@mysten/enoki';
 import { useWallet } from '../lib/wallet';
 import EnokiLogin from '../components/EnokiLogin';
 import SiteFooter from '../components/SiteFooter';
+import AccountMenu from '../components/AccountMenu';
+import VaultCurveChart from '../components/VaultCurveChart';
 import { EXPLORER_OBJECT, EXPLORER_TX, IS_MAINNET, SUI_NETWORK_LABEL } from '../config';
 import { safeImageUrl } from '../lib/safeUrl';
 import { shortAddress } from '../lib/sui';
@@ -55,6 +57,27 @@ const MIN_TARGET_RAISE_MIST = 40_000_000_000n;
 const MIN_LAUNCH_DAYS = 8;
 const MAX_LAUNCH_DAYS = 364;
 const PENDING_KEY = 'ftw-ag:vaultcurve-pending-launch:v1';
+const OFFERING_COUNT_KEY = 'ftw-ag:vaultcurve-offerings:v1';
+const TARGET_MIN_SUI = 40;
+const TARGET_MAX_SUI = 5_000;
+const TARGET_STEP_SUI = 10;
+const FLOOR_MIN_PCT = 50;
+const FLOOR_MAX_PCT = 100;
+
+function readOfferingCount(): number {
+  try {
+    const raw = Number(window.localStorage.getItem(OFFERING_COUNT_KEY) || '0');
+    return Number.isFinite(raw) && raw > 0 ? Math.floor(raw) : 0;
+  } catch {
+    return 0;
+  }
+}
+
+function bumpOfferingCount(): number {
+  const next = readOfferingCount() + 1;
+  try { window.localStorage.setItem(OFFERING_COUNT_KEY, String(next)); } catch {}
+  return next;
+}
 
 type BoardFilter = 'all' | 'curve' | 'graduated' | 'lp' | 'exits';
 type Stage = 'idle' | 'publishing' | 'creating' | 'done';
@@ -242,14 +265,11 @@ function ConnectButtons({ compact = false, showEnoki = true }: { compact?: boole
 function ConnectCard({ onBack }: { onBack: () => void }) {
   return (
     <section className="vc-connect-page">
-      <button type="button" className="vc-back" onClick={onBack}>← The board</button>
+      <button type="button" className="vc-back" onClick={onBack}>← Offerings</button>
       <div className="vc-card vc-connect-card">
-        <p className="vc-eyebrow">CREATE A VAULT</p>
-        <h1>Connect a wallet to launch.</h1>
-        <p className="vc-lede">
-          A VaultCurve launch publishes a fixed-supply share package and locks one NFT in a vault.
-          Your wallet signs both steps in order.
-        </p>
+        <p className="vc-eyebrow">OPEN AN OFFERING</p>
+        <h1>Connect a wallet to offer shares.</h1>
+        <p className="vc-lede">Connect to open an asset-share offering. Two signatures.</p>
         <ConnectButtons />
       </div>
     </section>
@@ -492,7 +512,7 @@ function UnwindPanel({ vault, account, run, busy }: {
         </div>
       </div>
       <p className="vc-muted">
-        Unwinding returns the NFT to the creator and fixes the curve SUI for pro-rata redemption.
+        Unwinding returns the asset to the creator and fixes the curve SUI for pro-rata redemption.
         Unsold curve shares and the 200,000 treasury shares are excluded.
       </p>
       <button
@@ -500,7 +520,7 @@ function UnwindPanel({ vault, account, run, busy }: {
         className="vc-btn vc-btn-wide"
         disabled={!account || Boolean(busy)}
         onClick={() => {
-          if (!window.confirm('Unwind this vault? The NFT returns to the creator and holders redeem from the remaining curve SUI.')) return;
+          if (!window.confirm('Unwind this vault? The asset returns to the creator and holders redeem from the remaining curve SUI.')) return;
           void run('Unwind', () => buildVaultUnwindTx(vault));
         }}
       >
@@ -528,10 +548,10 @@ function GraduatePanel({ vault, account, run, busy }: {
         </div>
       </div>
       <p className="vc-muted">
-        The curve sold all 800,000 shares. The creator has been paid {bpsPercentText(vault.creatorRaiseBps)}% of
-        T. Graduation deposits exactly 0.5T plus the 200,000 treasury shares into a full-range
-        Cetus CLMM position owned by the vault itself. Any amount between the creator share and
-        0.5T stays in the vault for holders. Anyone can call it.
+        The curve sold 800,000 shares. The creator was paid {bpsPercentText(vault.creatorRaiseBps)}% of
+        the raise. Completion adds half the raise plus the 200,000 reserve shares to a
+        liquidity position owned by the vault. Any gap between the creator share and
+        the reserve stays with holders. Anyone can call it.
       </p>
       <dl className="vc-quote">
         <div><dt>Creator proceeds</dt><dd>{formatSui(creatorPayout, 4)} SUI</dd></div>
@@ -595,13 +615,13 @@ function LpPanel({ vault, account, coins, coinsLoading, now, run, busy }: {
 
   async function settle() {
     if (!account) return;
-    if (!window.confirm('Settle the buyout? This removes all Cetus liquidity, fixes the redemption rate, and sends the NFT to the winner.')) return;
+    if (!window.confirm('Settle the buyout? This removes the liquidity, fixes the exit rate, and sends the asset to the winner.')) return;
     await run('Settle buyout', () => buildVaultSettleBuyoutTx(vault));
   }
 
   async function redeemSole() {
     if (!account) return;
-    if (!window.confirm('Redeem as sole holder? This unwinds the entire Cetus position and sends the NFT and all SUI to your wallet. It is final.')) return;
+    if (!window.confirm('Redeem as sole holder? This unwinds the pool and sends the asset and all SUI to your wallet. It is final.')) return;
     await run('Redeem sole holder', () => buildVaultRedeemSoleTx(vault, coins.map((coin) => coin.objectId)));
   }
 
@@ -679,13 +699,12 @@ function LpPanel({ vault, account, coins, coinsLoading, now, run, busy }: {
           <div className="vc-action-head">
             <div>
               <p className="vc-eyebrow">SOLE-HOLDER PATH</p>
-              <h3>Redeem all circulating shares for the NFT</h3>
+              <h3>Redeem all shares for the asset</h3>
             </div>
           </div>
           <p className="vc-muted">
-            With no active auction, a wallet holding every circulating share can unwind the Cetus
-            position and receive the NFT plus all remaining SUI in one transaction. The vault
-            accounts for at most one share unit of Cetus rounding dust.
+            With no active auction, a holder of every share can unwind the pool and receive the asset
+            plus remaining SUI. Rounding dust is capped at one share.
           </p>
           <dl className="vc-quote">
             <div><dt>Circulating shares</dt><dd>{formatShares(circulating, 2)}</dd></div>
@@ -746,7 +765,7 @@ function RedeemPanel({ vault, phase, coins, coinsLoading, account, run, busy }: 
           </div>
         </div>
         <p className="vc-muted">
-          The sole-holder path completed this vault. The NFT and all SUI went to the redeeming holder.
+          The asset and all SUI went to the redeeming holder.
         </p>
       </section>
     );
@@ -885,6 +904,10 @@ function VaultDetail({ vault, account, onBack, onRefresh }: {
   }, [account, onRefresh, signAndExecute]);
 
   const progress = Math.min(100, vaultCurveProgressBps(vault) / 100);
+  const chartSold = progress;
+  const chartRaise = vault.targetRaiseMist > 0n
+    ? Math.min(100, Number((vault.curveQuote * 10_000n) / vault.targetRaiseMist) / 100)
+    : 0;
   const expired = Number(vault.deadlineMs) <= now;
   const raisedLabel = vault.phase === 0
     ? 'SUI on the curve'
@@ -901,17 +924,17 @@ function VaultDetail({ vault, account, onBack, onRefresh }: {
 
   return (
     <section className="vc-detail">
-      <button type="button" className="vc-back" onClick={onBack}>← The board</button>
+      <button type="button" className="vc-back" onClick={onBack}>← Offerings</button>
 
       <header className="vc-card vc-detail-head">
         <Art image={vault.imageUrl} name={vault.name} size="is-large" />
         <div className="vc-detail-title">
-          <p className="vc-eyebrow">VAULT #{vault.sequence} · {timeAgo(vault.createdAtMs)}</p>
+          <p className="vc-eyebrow">OFFERING #{vault.sequence} · {timeAgo(vault.createdAtMs)}</p>
           <h1>{vault.name || 'Untitled vault'}</h1>
           <div className="vc-detail-tags">
             <span className={`vc-badge ${phaseTone(vault.phase)}`}>{phaseLabel(vault.phase)}</span>
             <span className="vc-chip">Creator {shortAddress(vault.creator)}</span>
-            <span className="vc-chip">{vault.packageId === VAULTCURVE_PACKAGE_ID ? 'V2 launch' : 'V1 vault'}</span>
+            <span className="vc-chip">{vault.packageId === VAULTCURVE_PACKAGE_ID ? 'New offering' : 'V1 vault'}</span>
             {vault.phase === 0 && (
               <span className="vc-chip">{expired ? 'Deadline passed' : `Ends in ${timeLeft(Number(vault.deadlineMs), now)}`}</span>
             )}
@@ -920,13 +943,12 @@ function VaultDetail({ vault, account, onBack, onRefresh }: {
             )}
           </div>
           <p className="vc-detail-sub">
-            One NFT is locked in this vault. Its 1,000,000 fixed-supply shares trade on the curve, then back the
-            vault-owned Cetus position and every terminal exit.
+            One asset is locked in this vault. Its 1,000,000 shares trade on the curve and back every exit.
           </p>
         </div>
         <div className="vc-detail-links">
-          <a href={EXPLORER_OBJECT(vault.id)} target="_blank" rel="noreferrer">Vault object ↗</a>
-          <a href={EXPLORER_OBJECT(vault.nftId)} target="_blank" rel="noreferrer">NFT object ↗</a>
+          <a href={EXPLORER_OBJECT(vault.id)} target="_blank" rel="noreferrer">Vault ↗</a>
+          <a href={EXPLORER_OBJECT(vault.nftId)} target="_blank" rel="noreferrer">Asset record ↗</a>
           {vault.poolId && <a href={EXPLORER_OBJECT(vault.poolId)} target="_blank" rel="noreferrer">Cetus pool ↗</a>}
         </div>
       </header>
@@ -942,6 +964,20 @@ function VaultDetail({ vault, account, onBack, onRefresh }: {
       <div className="vc-progress vc-progress--lg" aria-label={`${progress.toFixed(1)} percent of the curve sold`}>
         <i style={{ width: `${progress}%` }} />
       </div>
+
+      {vault.phase === 0 && (
+        <div className="vc-card vc-detail-chart">
+          <div className="vc-chart-title">
+            <p className="vc-eyebrow">RAISE CURVE</p>
+            <span>{formatSui(vault.curveQuote, 2)} / {formatSui(vault.targetRaiseMist, 2)} SUI</span>
+          </div>
+          <VaultCurveChart
+            soldPercent={chartSold}
+            raisePercent={chartRaise}
+            targetLabel={`${formatSui(vault.targetRaiseMist, 2)} SUI`}
+          />
+        </div>
+      )}
 
       <div className="vc-detail-grid">
         <div className="vc-detail-main">
@@ -970,24 +1006,24 @@ function VaultDetail({ vault, account, onBack, onRefresh }: {
 
         <aside className="vc-detail-side">
           <section className="vc-card vc-side-card">
-            <p className="vc-eyebrow">HOW THE VAULT WORKS</p>
+            <p className="vc-eyebrow">HOW IT WORKS</p>
             <ol className="vc-steps">
-              <li><strong>Curve</strong><span>800,000 shares trade against a virtual 1.6M / T reserve. Hitting the final price sells the last share and pays the creator {bpsPercentText(vault.creatorRaiseBps)}% of T.</span></li>
-              <li><strong>Cetus</strong><span>The vault keeps exactly 0.5T and 200,000 shares, then permissionlessly deposits them as a full-range Cetus position it owns. Any amount between the creator share and 0.5T stays in the vault for holders.</span></li>
-              <li><strong>Buyout</strong><span>Bids start at b_min and run for {durationText(vault.auctionDurationMs)}. Settlement unwinds the position and fixes a pro-rata pool for every share.</span></li>
-              <li><strong>Sole holder</strong><span>With no auction, a wallet holding every circulating share can take the NFT and all SUI instead.</span></li>
+              <li><strong>Curve</strong><span>800,000 shares sell on a curve. The last sale pays the creator {bpsPercentText(vault.creatorRaiseBps)}% of the raise.</span></li>
+              <li><strong>Liquidity</strong><span>Half the raise and 200,000 shares fund a Cetus pool. Any gap stays with holders.</span></li>
+              <li><strong>Buyout</strong><span>Bids start at b_min and run {durationText(vault.auctionDurationMs)}. Settlement fixes the exit pool.</span></li>
+              <li><strong>Full owner</strong><span>With no auction, a holder of every circulating share can take the asset and all SUI.</span></li>
             </ol>
           </section>
           <section className="vc-card vc-side-card">
             <p className="vc-eyebrow">CONTRACT FACTS</p>
             <dl className="vc-facts">
               <div><dt>Vault</dt><dd><code>{shortAddress(vault.id)}</code></dd></div>
-              <div><dt>NFT type</dt><dd><code>{shortType(vault.nftType)}</code></dd></div>
+              <div><dt>Asset type</dt><dd><code>{shortType(vault.nftType)}</code></dd></div>
               <div><dt>Share type</dt><dd><code>{shortType(vault.shareType)}</code></dd></div>
               <div><dt>Curve inventory</dt><dd>{formatShares(vault.curveBase, 2)} shares</dd></div>
               <div><dt>Treasury shares</dt><dd>{formatShares(vault.treasuryShares, 4)}</dd></div>
               <div><dt>Retired shares</dt><dd>{formatShares(vault.retiredShares, 0)}</dd></div>
-              <div><dt>Creator raise share</dt><dd>{bpsPercentText(vault.creatorRaiseBps)}% of T</dd></div>
+              <div><dt>Creator raise share</dt><dd>{bpsPercentText(vault.creatorRaiseBps)}% of raise</dd></div>
               <div><dt>Auction duration</dt><dd>{durationText(vault.auctionDurationMs)} from the first bid</dd></div>
               <div><dt>Cetus fee tier</dt><dd>{cetusTierText(vault.cetusTickSpacing)}</dd></div>
               <div><dt>Deadline</dt><dd>{dateText(vault.deadlineMs)}</dd></div>
@@ -1016,7 +1052,7 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
   const [symbol, setSymbol] = useState('');
   const [image, setImage] = useState('');
   const [target, setTarget] = useState('100');
-  const [bMin, setBMin] = useState('50');
+  const [floorPct, setFloorPct] = useState(String(FLOOR_MIN_PCT));
   const [days, setDays] = useState('30');
   const [mode, setMode] = useState<'basic' | 'advanced'>('basic');
   const [auctionHours, setAuctionHours] = useState('72');
@@ -1028,6 +1064,8 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
   const [stage, setStage] = useState<Stage>('idle');
   const [error, setError] = useState('');
   const [note, setNote] = useState('');
+  const [offeringCount, setOfferingCount] = useState(() => readOfferingCount());
+  const celebrated = useRef(false);
 
   const configured = Boolean(VAULTCURVE_PACKAGE_ID && VAULTCURVE_REGISTRY_ID);
   const selectedNft = nfts.find((item) => item.objectId === nftId) ?? null;
@@ -1088,22 +1126,32 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [initialNftId, nftId, nfts]);
 
+  useEffect(() => {
+    if (stage !== 'done' || celebrated.current) return;
+    celebrated.current = true;
+    setOfferingCount(bumpOfferingCount());
+  }, [stage]);
+
   function collected(): { launch: Omit<PendingLaunch, 'shareCoinObjectId' | 'shareType' | 'publishedDigest'>; targetMist: bigint; bMinMist: bigint; deadlineMs: bigint } {
     if (!account) throw new Error('Connect a wallet first.');
-    if (!selectedNft) throw new Error('Choose the NFT to lock in the vault.');
-    if (!name.trim()) throw new Error('Give the vault a name.');
+    if (!selectedNft) throw new Error('Choose an asset to put in the vault.');
+    if (!name.trim()) throw new Error('Name this offering.');
     if (name.trim().length > 64) throw new Error('Names are limited to 64 characters.');
     if (!/^[A-Z0-9]{1,8}$/.test(symbol)) throw new Error('The share symbol must be 1–8 letters or digits.');
     if (image.length > 512) throw new Error('The image URL is too long.');
     let targetMist: bigint;
-    let bMinMist: bigint;
     try {
       targetMist = parseDecimalToRaw(target, 9);
-      bMinMist = parseDecimalToRaw(bMin, 9);
     } catch (reason) {
       throw new Error(errorText(reason));
     }
-    if (targetMist < MIN_TARGET_RAISE_MIST) throw new Error('The raise target must be at least 40 SUI.');
+    if (targetMist < MIN_TARGET_RAISE_MIST) throw new Error(`The raise target must be at least ${TARGET_MIN_SUI} SUI.`);
+    if (targetMist > BigInt(TARGET_MAX_SUI) * 1_000_000_000n) throw new Error(`The raise target can be at most ${TARGET_MAX_SUI.toLocaleString()} SUI.`);
+    const floorValue = Number(floorPct);
+    if (!Number.isInteger(floorValue) || floorValue < FLOOR_MIN_PCT || floorValue > FLOOR_MAX_PCT) {
+      throw new Error(`Choose a buyout floor between ${FLOOR_MIN_PCT}% and ${FLOOR_MAX_PCT}% of the raise.`);
+    }
+    const bMinMist = (targetMist * BigInt(floorValue)) / 100n;
     if (bMinMist < targetMist / 2n) throw new Error('The buyout floor must be at least half the raise target.');
     const dayCount = Number(days);
     if (!Number.isInteger(dayCount) || dayCount < MIN_LAUNCH_DAYS || dayCount > MAX_LAUNCH_DAYS) {
@@ -1173,11 +1221,12 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
       writePending(null);
       setPending(null);
       setStage('done');
-      setNote('Vault created. Opening it now…');
+      setNote('Offering live. Opening it now…');
+      await new Promise((resolve) => window.setTimeout(resolve, 900));
       await onLaunched(vaultId, result.digest, value.name);
     } catch (reason) {
       setStage('idle');
-      setError(`${errorText(reason)} Your share coin is in your wallet; use Finish launch to retry the create step.`);
+      setError(`${errorText(reason)} Your share coin is in your wallet; use Open offering to retry.`);
     }
   }
 
@@ -1221,23 +1270,22 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
   if (pending) {
     return (
       <section className="vc-create">
-        <button type="button" className="vc-back" onClick={onBack}>← The board</button>
+        <button type="button" className="vc-back" onClick={onBack}>← Offerings</button>
         <div className="vc-create-grid">
           <div className="vc-card vc-create-card">
-            <p className="vc-eyebrow">ONE STEP LEFT</p>
-            <h1>Finish the launch of {pending.name}</h1>
+            <p className="vc-eyebrow">ONE SIGNATURE LEFT</p>
+            <h1>Open the offering for {pending.name}</h1>
             <p className="vc-lede">
-              The share package is already published and its full 1,000,000-share coin is in your wallet.
-              One more signature creates the vault and locks {pending.nft.name || 'the NFT'} inside it.
+              Shares are ready in your wallet. One signature opens the vault and locks {pending.nft.name || 'the asset'}.
             </p>
             <dl className="vc-quote">
-              <div><dt>Share symbol</dt><dd>${pending.symbol}</dd></div>
+              <div><dt>Share ticker</dt><dd>${pending.symbol}</dd></div>
               <div><dt>Share coin</dt><dd><code>{shortAddress(pending.shareCoinObjectId)}</code></dd></div>
-              <div><dt>Current share type</dt><dd><code>{shortType(pending.shareType)}</code></dd></div>
+              <div><dt>Share type</dt><dd><code>{shortType(pending.shareType)}</code></dd></div>
               <div><dt>Raise target</dt><dd>{formatSui(BigInt(pending.targetRaiseMist), 2)} SUI</dd></div>
               <div><dt>Buyout floor</dt><dd>{formatSui(BigInt(pending.bMinMist), 2)} SUI</dd></div>
               <div><dt>Auction starts after</dt><dd>{durationText(BigInt(pending.auctionDurationMs))}</dd></div>
-              <div><dt>Creator raise share</dt><dd>{bpsPercentText(BigInt(pending.creatorRaiseBps))}% of T</dd></div>
+              <div><dt>Creator raise share</dt><dd>{bpsPercentText(BigInt(pending.creatorRaiseBps))}% of raise</dd></div>
               <div><dt>Cetus fee tier</dt><dd>{cetusTierText(pending.cetusTickSpacing)}</dd></div>
               <div><dt>Published transaction</dt><dd><a href={EXPLORER_TX(pending.publishedDigest)} target="_blank" rel="noreferrer">View ↗</a></dd></div>
             </dl>
@@ -1245,7 +1293,7 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
             {note && <p className="vc-success vc-success--box" role="status">{note}</p>}
             <div className="vc-form-actions">
               <button type="button" className="vc-btn primary" onClick={() => void createFromPending(pending)} disabled={Boolean(stage !== 'idle')}>
-                {stage === 'creating' ? 'Creating vault…' : 'Finish launch'}
+                {stage === 'creating' ? 'Opening offering…' : 'Open offering'}
               </button>
               <button
                 type="button"
@@ -1259,10 +1307,10 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
                 }}
                 disabled={Boolean(stage !== 'idle')}
               >
-                Discard pending launch
+                Discard
               </button>
             </div>
-            <p className="vc-hint">Discarding removes the pending record only. The published share coin stays in your wallet.</p>
+            <p className="vc-hint">Removes this draft. The share coin stays in your wallet.</p>
           </div>
         </div>
       </section>
@@ -1279,35 +1327,78 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
     ? `${Number(previewCreatorPercent.toFixed(2))}%`
     : 'the chosen share';
   const previewTier = tiers.find((tier) => tier.tickSpacing === previewTickSpacing);
-  const previewTierText = previewTier
-    ? `${previewTier.label} fee (tick spacing ${previewTier.tickSpacing})`
-    : cetusTierText(previewTickSpacing);
+  const detailsReady = Boolean(
+    name.trim()
+    && name.trim().length <= 64
+    && /^[A-Z0-9]{1,8}$/.test(symbol)
+    && image.length <= 512,
+  );
+  let formReady = false;
+  try {
+    collected();
+    formReady = true;
+  } catch {}
+  const readinessSteps = [
+    { label: 'Asset', done: Boolean(selectedNft) },
+    { label: 'Details', done: detailsReady },
+    { label: 'Terms', done: formReady },
+  ];
+  const completedSteps = readinessSteps.filter((step) => step.done).length;
+  const progressPct = Math.round((completedSteps / readinessSteps.length) * 100);
+  const builderLevel = 1 + Math.floor(offeringCount / 3);
+  const levelProgress = ((offeringCount % 3) / 3) * 100;
+  const nextLevelIn = 3 - (offeringCount % 3);
+  const chartTarget = Number(target);
+  const chartTargetLabel = Number.isFinite(chartTarget) && chartTarget > 0
+    ? `${chartTarget.toLocaleString()} SUI`
+    : undefined;
 
   return (
     <section className="vc-create">
-      <button type="button" className="vc-back" onClick={onBack}>← The board</button>
+      <button type="button" className="vc-back" onClick={onBack}>← Offerings</button>
       <div className="vc-create-grid">
         <div className="vc-card vc-create-card">
-          <p className="vc-eyebrow">NEW VAULT</p>
-          <h1>Turn one NFT into a VaultCurve launch</h1>
-          <p className="vc-lede">
-            The launch takes two signatures. First publish the per-vault share package with a fixed
-            1,000,000 supply. Then lock the NFT and create the vault that sells 800,000 shares on the curve.
-          </p>
+          <p className="vc-eyebrow">NEW OFFERING</p>
+          <h1>Offer shares in an asset</h1>
+          <p className="vc-lede">Pick the asset, set the terms, and open the offering. Two signatures.</p>
           {!configured && (
             <p className="vc-error vc-error--box" role="alert">
               VaultCurve v2 contracts are not configured in this build yet. Set VITE_VAULTCURVE_V2_PACKAGE_ID and VITE_VAULTCURVE_V2_REGISTRY_ID after deployment.
             </p>
           )}
 
+          <div className="vc-launch-game" aria-label={`Offering progress: ${progressPct}%`}>
+            <div className="vc-launch-game-head">
+              <div>
+                <span className="vc-eyebrow">YOUR PROGRESS</span>
+                <strong>
+                  {completedSteps}/3 · {progressPct}%
+                  {formReady && <span className="vc-ready-badge">Ready</span>}
+                </strong>
+              </div>
+              <div className="vc-level">
+                <div><span>Builder level {builderLevel}</span><span>{nextLevelIn} to next</span></div>
+                <div className="vc-level-bar"><i style={{ width: `${levelProgress}%` }} /></div>
+              </div>
+            </div>
+            <div className="vc-launch-meter"><i style={{ width: `${progressPct}%` }} /></div>
+            <div className="vc-launch-steps">
+              {readinessSteps.map((step) => (
+                <span key={step.label} className={step.done ? 'is-done' : ''}>
+                  {step.done ? '✓' : '○'} {step.label}
+                </span>
+              ))}
+            </div>
+          </div>
+
           <div className="vc-form-section">
             <div className="vc-form-label">
               <div>
-                <strong>Launch mode</strong>
-                <small>Basic uses the standard terms. Advanced lets you set the auction length, creator raise share, and Cetus fee tier for this vault.</small>
+                <strong>Offer style</strong>
+                <small>Basic uses standard terms. Advanced opens the sliders.</small>
               </div>
             </div>
-            <div className="vc-mode-toggle" role="group" aria-label="Launch mode">
+            <div className="vc-mode-toggle" role="group" aria-label="Offer style">
               <button
                 type="button"
                 className={mode === 'basic' ? 'is-active' : ''}
@@ -1329,24 +1420,24 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
             </div>
             <p className="vc-hint">
               {mode === 'basic'
-                ? 'Basic: 72-hour auction · 50% creator share of T · 1% Cetus fee tier (tick spacing 200).'
-                : 'Advanced: set each term below. The Cetus fee tier list is read from the live Cetus config when available.'}
+                ? '72-hour auction · 50% creator share · 1% fee'
+                : 'Set auction length, creator share and fee tier.'}
             </p>
           </div>
 
           <div className="vc-form-section">
             <div className="vc-form-label">
               <span>1</span>
-              <div><strong>Choose the NFT</strong><small>It is wrapped into the vault and only leaves through an exit.</small></div>
+              <div><strong>Choose the asset</strong><small>It stays in the vault and backs the shares.</small></div>
             </div>
             {nftLoading ? (
-              <p className="vc-muted">Reading your NFTs…</p>
+              <p className="vc-muted">Reading your assets…</p>
             ) : nftError ? (
               <p className="vc-inline-error">{nftError}</p>
             ) : nfts.length === 0 ? (
-              <p className="vc-muted">No NFTs found in this wallet. Receive an NFT and come back to launch it.</p>
+              <p className="vc-muted">No eligible assets in this wallet.</p>
             ) : (
-              <div className="vc-nft-grid" role="radiogroup" aria-label="Choose an NFT">
+              <div className="vc-nft-grid" role="radiogroup" aria-label="Choose an asset">
                 {nfts.slice(0, 48).map((nft) => (
                   <button
                     key={nft.objectId}
@@ -1358,27 +1449,27 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
                     disabled={Boolean(stage !== 'idle')}
                   >
                     <Art image={nft.image} name={nft.name} />
-                    <span>{nft.name || 'Untitled NFT'}</span>
+                    <span>{nft.name || 'Untitled asset'}</span>
                     <small>{nft.locked ? 'In kiosk' : shortType(nft.type)}</small>
                   </button>
                 ))}
               </div>
             )}
-            {nfts.length > 48 && <p className="vc-hint">Showing 48 of {nfts.length} NFTs.</p>}
+            {nfts.length > 48 && <p className="vc-hint">Showing 48 of {nfts.length} assets.</p>}
           </div>
 
           <div className="vc-form-section">
             <div className="vc-form-label">
               <span>2</span>
-              <div><strong>Share metadata</strong><small>Patched into the immutable share template before publishing.</small></div>
+              <div><strong>Share details</strong><small>Shown to buyers.</small></div>
             </div>
             <div className="vc-form-grid">
               <label className="vc-field">
-                <span>Vault name</span>
+                <span>Offering name</span>
                 <input value={name} maxLength={64} onChange={(event) => setName(event.target.value)} disabled={Boolean(stage !== 'idle')} />
               </label>
               <label className="vc-field">
-                <span>Share symbol</span>
+                <span>Share ticker</span>
                 <input
                   value={symbol}
                   maxLength={8}
@@ -1387,7 +1478,7 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
                 />
               </label>
               <label className="vc-field vc-field-wide">
-                <span>Image URL <em>HTTPS, optional</em></span>
+                <span>Image URL <em>optional</em></span>
                 <input value={image} maxLength={512} placeholder="https://…" onChange={(event) => setImage(event.target.value)} disabled={Boolean(stage !== 'idle')} />
               </label>
             </div>
@@ -1396,53 +1487,77 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
             <div className="vc-form-section">
               <div className="vc-form-label">
                 <span>3</span>
-              <div><strong>Vault terms</strong><small>The creator sets the raise, the buyout floor, the deadline, and any Advanced terms.</small></div>
+              <div><strong>Terms</strong><small>Drag to set the raise, floor and deadline.</small></div>
             </div>
-            <div className="vc-form-grid">
-              <label className="vc-field">
-                <span>Raise target (SUI)</span>
-                <input inputMode="decimal" value={target} onChange={(event) => setTarget(event.target.value)} disabled={Boolean(stage !== 'idle')} />
+            <div className="vc-slider-grid">
+              <label className="vc-slider-field">
+                <span>Raise target <b>{Number(target).toLocaleString()} SUI</b></span>
+                <input
+                  type="range"
+                  min={TARGET_MIN_SUI}
+                  max={TARGET_MAX_SUI}
+                  step={TARGET_STEP_SUI}
+                  value={Number(target)}
+                  onChange={(event) => setTarget(event.target.value)}
+                  disabled={Boolean(stage !== 'idle')}
+                />
               </label>
-              <label className="vc-field">
-                <span>Buyout floor (SUI)</span>
-                <input inputMode="decimal" value={bMin} onChange={(event) => setBMin(event.target.value)} disabled={Boolean(stage !== 'idle')} />
+              <label className="vc-slider-field">
+                <span>Buyout floor <b>{floorPct}% · {(Number(target) * Number(floorPct) / 100).toLocaleString(undefined, { maximumFractionDigits: 0 })} SUI</b></span>
+                <input
+                  type="range"
+                  min={FLOOR_MIN_PCT}
+                  max={FLOOR_MAX_PCT}
+                  step={1}
+                  value={Number(floorPct)}
+                  onChange={(event) => setFloorPct(event.target.value)}
+                  disabled={Boolean(stage !== 'idle')}
+                />
               </label>
-              <label className="vc-field">
-                <span>Deadline (days)</span>
-                <input type="number" min={MIN_LAUNCH_DAYS} max={MAX_LAUNCH_DAYS} step={1} value={days} onChange={(event) => setDays(event.target.value)} disabled={Boolean(stage !== 'idle')} />
+              <label className="vc-slider-field">
+                <span>Deadline <b>{days} days</b></span>
+                <input
+                  type="range"
+                  min={MIN_LAUNCH_DAYS}
+                  max={MAX_LAUNCH_DAYS}
+                  step={1}
+                  value={Number(days)}
+                  onChange={(event) => setDays(event.target.value)}
+                  disabled={Boolean(stage !== 'idle')}
+                />
               </label>
             </div>
-            <p className="vc-hint">Minimum raise 40 SUI. The buyout floor must be at least half the raise target. Deadlines run {MIN_LAUNCH_DAYS}–{MAX_LAUNCH_DAYS} days.</p>
+            <p className="vc-hint">Raise {TARGET_MIN_SUI}–{TARGET_MAX_SUI.toLocaleString()} SUI. The floor is {floorPct}% of the raise.</p>
             {mode === 'advanced' && (
               <div className="vc-advanced-panel">
-                <p className="vc-eyebrow">ADVANCED TERMS</p>
-                <div className="vc-form-grid">
-                  <label className="vc-field">
-                    <span>Auction duration (hours) <em>1–720</em></span>
+                <p className="vc-eyebrow">ADVANCED</p>
+                <div className="vc-slider-grid">
+                  <label className="vc-slider-field">
+                    <span>Auction length <b>{auctionHours} h</b></span>
                     <input
-                      type="number"
+                      type="range"
                       min={1}
                       max={720}
                       step={1}
-                      value={auctionHours}
+                      value={Number(auctionHours)}
                       onChange={(event) => setAuctionHours(event.target.value)}
                       disabled={Boolean(stage !== 'idle')}
                     />
                   </label>
-                  <label className="vc-field">
-                    <span>Creator raise share (%) <em>0–50</em></span>
+                  <label className="vc-slider-field">
+                    <span>Creator share <b>{creatorShare}%</b></span>
                     <input
-                      type="number"
+                      type="range"
                       min={0}
                       max={50}
-                      step={0.01}
-                      value={creatorShare}
+                      step={1}
+                      value={Number(creatorShare)}
                       onChange={(event) => setCreatorShare(event.target.value)}
                       disabled={Boolean(stage !== 'idle')}
                     />
                   </label>
-                  <label className="vc-field vc-field-wide">
-                    <span>Cetus fee tier <em>pool tick spacing</em></span>
+                  <label className="vc-field vc-slider-select">
+                    <span>Fee tier</span>
                     <select
                       value={tickSpacing}
                       onChange={(event) => setTickSpacing(event.target.value)}
@@ -1450,16 +1565,14 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
                     >
                       {tiers.map((tier) => (
                         <option key={tier.tickSpacing} value={String(tier.tickSpacing)}>
-                          {tier.label} fee · tick spacing {tier.tickSpacing}
+                          {tier.label} · tick {tier.tickSpacing}
                         </option>
                       ))}
                     </select>
                   </label>
                 </div>
                 <p className="vc-hint">
-                  The auction starts with the first buyout bid. Creator share is paid at graduation; exactly
-                  0.5T and the 200,000 shares fund the Cetus position, and any gap between the creator
-                  share and 0.5T stays in the vault for holders. {tiersLive ? 'Fee tiers read live from Cetus.' : 'Showing cached Cetus fee tiers.'}
+                  Auction starts with the first bid. Creator share is paid on completion. {tiersLive ? 'Live fee tiers.' : 'Cached fee tiers.'}
                 </p>
               </div>
             )}
@@ -1475,26 +1588,35 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
               disabled={Boolean(stage !== 'idle') || !configured}
             >
               {stage === 'publishing' && 'Publishing share package…'}
-              {stage === 'creating' && 'Creating vault…'}
-              {stage === 'done' && 'Opening vault…'}
-              {stage === 'idle' && 'Publish shares & create vault'}
+              {stage === 'creating' && 'Opening offering…'}
+              {stage === 'done' && 'Opening offering…'}
+              {stage === 'idle' && 'Publish shares & open offering'}
             </button>
-            <span className="vc-hint">Two wallet signatures. No funds move to the vault until you sign each step.</span>
+            <span className="vc-hint">Two signatures. You approve each step.</span>
           </div>
         </div>
 
         <aside className="vc-card vc-how">
-          <p className="vc-eyebrow">WHAT THE LAUNCH SETS</p>
-          <ol className="vc-steps">
-            <li><strong>1,000,000 shares</strong><span>800,000 go on the curve; 200,000 are held for the Cetus position.</span></li>
-            <li><strong>A virtual 1.6M / T reserve</strong><span>The curve starts at 1.6M shares against your target T and ends at 800k / 2T.</span></li>
-            <li><strong>Creator proceeds</strong><span>At graduation the creator receives {previewCreatorText} of T. The vault deposits exactly 0.5T and the 200,000 shares into Cetus; any gap between the creator share and 0.5T stays in the vault for holders.</span></li>
-            <li><strong>A buyout floor</strong><span>The buyout auction must start at your b_min, at least half of T. The first bid opens a {previewAuctionText} auction; a bid in the final hour extends it by one hour.</span></li>
-            <li><strong>Cetus fee tier</strong><span>{previewTierText} sets the fee for this vault&apos;s full-range Cetus pool at graduation.</span></li>
-            <li><strong>Curve fee</strong><span>A 1% fee on each curve trade splits 50/50 between creator and protocol treasury.</span></li>
+          <div className="vc-chart-title">
+            <p className="vc-eyebrow">RAISE CURVE</p>
+            <span>{chartTargetLabel || 'Set a target'}</span>
+          </div>
+          <VaultCurveChart soldPercent={0} raisePercent={0} targetLabel={chartTargetLabel} />
+          <ol className="vc-steps vc-steps-short">
+            <li><strong>1,000,000 shares</strong><span>800,000 offered. 200,000 back liquidity.</span></li>
+            <li><strong>{previewAuctionText} auction</strong><span>First bid sets the clock. Highest bid wins the asset.</span></li>
+            <li><strong>{previewCreatorText} creator share</strong><span>Paid when the raise completes.</span></li>
           </ol>
+          <p className="vc-hint">{previewTier ? `${previewTier.label} fee` : 'Standard fee'} · price rises 1× → 4× as shares sell.</p>
         </aside>
       </div>
+      {stage === 'done' && (
+        <div className="vc-confetti" aria-hidden="true">
+          {Array.from({ length: 18 }, (_, index) => (
+            <i key={index} style={{ '--i': index } as CSSProperties} />
+          ))}
+        </div>
+      )}
     </section>
   );
 }
@@ -1502,7 +1624,7 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
 // === Page ===
 
 export default function VaultCurvePage() {
-  const { account, disconnect } = useWallet();
+  const { account, disconnect, wallet } = useWallet();
   const [vaults, setVaults] = useState<VaultCurveVault[]>([]);
   const [loading, setLoading] = useState(true);
   const [feedError, setFeedError] = useState('');
@@ -1672,7 +1794,7 @@ export default function VaultCurvePage() {
       window.history.pushState({}, '', `/vaultcurve/vault/${found.id}`);
       setSelectedId(found.id);
     } else {
-      setFeedError(`Vault created in tx ${shortAddress(digest)}; the board has not indexed it yet. Refresh in a moment.`);
+      setFeedError(`Offering created in tx ${shortAddress(digest)}; the offerings list has not indexed it yet. Refresh in a moment.`);
     }
   }, [account?.address, loadFeed]);
 
@@ -1693,18 +1815,18 @@ export default function VaultCurvePage() {
           <span className="vc-brand-product">VaultCurve</span>
         </a>
         <nav className="vc-links" aria-label="VaultCurve">
-          <button type="button" className={!selectedId && !createOpen ? 'is-active' : ''} onClick={goBoard}>Board</button>
-          <button type="button" className={createOpen ? 'is-active' : ''} onClick={openCreate}>Create a vault</button>
-          <a href="/labs">Legacy Labs</a>
+          <button type="button" className={!selectedId && !createOpen ? 'is-active' : ''} onClick={goBoard}>Offerings</button>
+          <button type="button" className={createOpen ? 'is-active' : ''} onClick={openCreate}>New offering</button>
           <a href="/docs">Docs</a>
         </nav>
         <div className="vc-wallet">
           <span className="vc-network">{SUI_NETWORK_LABEL}</span>
           {account ? (
-            <>
-              <span className="vc-address" title={account.address}>{shortAddress(account.address)}</span>
-              <button type="button" className="vc-btn ghost vc-btn-small" onClick={() => void disconnect()}>Disconnect</button>
-            </>
+            <AccountMenu
+              address={account.address}
+              zkLogin={Boolean(wallet && isEnokiWallet(wallet as any))}
+              onLogout={() => void disconnect()}
+            />
           ) : (
             <ConnectButtons compact showEnoki={false} />
           )}
@@ -1721,8 +1843,8 @@ export default function VaultCurvePage() {
             <section className="vc-empty">
               <p className="vc-eyebrow">NOT FOUND</p>
               <h1>That vault is not here yet.</h1>
-              <p className="vc-muted">{feedError || 'It may still be indexing. Give it a moment, or return to the board.'}</p>
-              <button type="button" className="vc-btn primary" onClick={goBoard}>Back to the board</button>
+              <p className="vc-muted">{feedError || 'It may still be indexing. Give it a moment.'}</p>
+              <button type="button" className="vc-btn primary" onClick={goBoard}>Back to offerings</button>
             </section>
           )
         ) : createOpen ? (
@@ -1739,35 +1861,33 @@ export default function VaultCurvePage() {
           <>
             <section className="vc-hero">
               <div className="vc-hero-copy">
-                <p className="vc-eyebrow">VAULTCURVE · NFT TOKENIZATION · SUI TESTNET</p>
-                <h1>Tokenize one NFT.<br />One million shares.<br /><span>Every holder exits.</span></h1>
+                <p className="vc-eyebrow">VAULTCURVE · ASSET SHARES · SUI TESTNET</p>
+                <h1>Share one asset.<br />Offer ownership shares.<br /><span>Every holder can exit.</span></h1>
                 <p className="vc-lede">
-                  Launch an NFT on a curve that graduates into a vault-owned Cetus position. A creator-set
-                  buyout floor opens an auction; if it settles, every share redeems from the same fixed pool.
-                  Basic launch uses the standard terms, and Advanced sets the auction length, creator share, and Cetus fee tier per vault.
+                  Put a real-world asset into a vault. Offer shares on a curve. A buyout gives every holder an exit.
                 </p>
                 <div className="vc-hero-actions">
-                  <button type="button" className="vc-btn primary" onClick={openCreate}>Tokenize an NFT <span>↗</span></button>
-                  <a className="vc-btn ghost" href="#board">Open the board</a>
+                  <button type="button" className="vc-btn primary" onClick={openCreate}>Start an offering <span>↗</span></button>
+                  <a className="vc-btn ghost" href="#board">View offerings</a>
                 </div>
                 {!account && (
                   <div className="vc-hero-connect">
-                    <span>Connect to trade, bid, and redeem:</span>
+                    <span>Connect to buy, bid, or exit:</span>
                     <ConnectButtons />
                   </div>
                 )}
               </div>
               <div className="vc-hero-proof">
-                <div><strong>1,000,000</strong><span>fixed shares in every vault</span></div>
-                <div><strong>800k / 200k</strong><span>curve shares / Cetus reserve</span></div>
-                <div><strong>72h default</strong><span>buyout auction from the first bid, 1h–30d</span></div>
-                <div><strong>1%</strong><span>curve fee, split with the treasury</span></div>
+                <div><strong>1,000,000</strong><span>shares per asset</span></div>
+                <div><strong>800k / 200k</strong><span>offered / liquidity</span></div>
+                <div><strong>72h default</strong><span>buyout auction</span></div>
+                <div><strong>1%</strong><span>trading fee</span></div>
               </div>
             </section>
 
             {!configured && (
               <p className="vc-error vc-error--box" role="alert">
-                VaultCurve v2 contracts are not configured in this build yet. The board will load after VITE_VAULTCURVE_V2_PACKAGE_ID and VITE_VAULTCURVE_V2_REGISTRY_ID are set.
+                VaultCurve v2 contracts are not configured in this build yet. Offerings will load after VITE_VAULTCURVE_V2_PACKAGE_ID and VITE_VAULTCURVE_V2_REGISTRY_ID are set.
               </p>
             )}
             {feedError && <p className="vc-error vc-error--box" role="alert">{feedError}</p>}
@@ -1775,8 +1895,8 @@ export default function VaultCurvePage() {
             <section id="board" className="vc-board">
               <div className="vc-section-head">
                 <div>
-                  <p className="vc-eyebrow">THE BOARD</p>
-                  <h2>Every vault and its exit.</h2>
+                  <p className="vc-eyebrow">OFFERINGS</p>
+                  <h2>Open offerings.</h2>
                 </div>
                 <div className="vc-board-controls">
                   <div className="vc-filters" role="tablist" aria-label="Filter vaults">
@@ -1805,13 +1925,13 @@ export default function VaultCurvePage() {
                 <div className="vc-empty vc-empty--card">
                   <div className="vc-empty-glyph" aria-hidden="true">Ø</div>
                   <div>
-                    <h3>{vaults.length === 0 ? 'The board is waiting for its first vault.' : 'No vaults in this lane yet.'}</h3>
+                    <h3>{vaults.length === 0 ? 'No offerings yet.' : 'Nothing here yet.'}</h3>
                     <p className="vc-muted">
                       {vaults.length === 0
-                        ? 'Pick one NFT, set the raise and buyout floor, and publish the share package.'
-                        : 'Try another filter, or launch the next vault.'}
+                        ? 'Offer shares in an asset in a few clicks.'
+                        : 'Try another filter.'}
                     </p>
-                    <button type="button" className="vc-btn primary" onClick={openCreate}>Tokenize an NFT</button>
+                    <button type="button" className="vc-btn primary" onClick={openCreate}>Start an offering</button>
                   </div>
                 </div>
               ) : (

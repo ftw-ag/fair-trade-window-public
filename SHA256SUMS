@@ -183,7 +183,7 @@ ba2b0b8bb81af31683ba77ad4a5b755a788acf84c5a0107ce9ac6a3614416db5  ./app/scripts/
 8a34653ac093845ca43a313e40a977cbeab9768d79f4bf355ba3619e86935a24  ./app/scripts/room-sale-fixture.mjs
 f1c1ce15e33b0c3a4e6d57d1889709e6bca4398014e9419c56a5b6f1954ae814  ./app/scripts/room-security-regression.mjs
 854c1e7df3c10b9e9faafe2fa71e76f8fd1080d63e2d096d9c40d68d26efdd71  ./app/scripts/room-test.mjs
-09d41bb07334a24183ef0ee2447d532780edae06186b508f402d1ecbf671fe30  ./app/scripts/route-rewrites.test.mjs
+1ced441207ff8b8a3f72f5dc3ab082e05f83904cdada1d9d8ed2db4baa3cd48b  ./app/scripts/route-rewrites.test.mjs
 ad1a1a5c0f629e7e9f21d2bfe6ece46163e27c0c302c29e5d3bd783dbb41a1fe  ./app/scripts/safe-url.test.mjs
 4b7ed290cea2c71511ba9cc254cb59bfb60ab66a6a1894998e2719ec9e60dfab  ./app/scripts/security-monitor.mjs
 96aaf9d81d43d67621c74c2d23f405f5213fac18028a9a9b14c41fd2bf6ef587  ./app/scripts/security-smoke.mjs
@@ -193,7 +193,7 @@ b8d7e5f2dbbc25d59310c75be2df62ba6fc3555a3606f2dbe6b3523763722953  ./app/scripts/
 fac74b88b78f25ecf31f0dbc35fe6842435547230e7a91b78117b898511a1155  ./app/scripts/setup-display.mjs
 e1a8ac0f1399e76197751c8fabd4010803e62588bbf3386e0ec309eb6c085028  ./app/scripts/trade-window-limits.test.mjs
 f4ef64272b73d84ce35a7cd72d0393945634c43705077fe7a46420021ade7b37  ./app/scripts/v2-smoke.mjs
-b212bedc31b9372d34677ff35ecda967b11df1214ef25144d2fe476d0a1a096c  ./app/scripts/vaultcurve-math.test.mjs
+1cf639d3d6cb065460b5c345d20373ef768ee915b0fda60d6ee03f50890e9c34  ./app/scripts/vaultcurve-math.test.mjs
 54581f869fb143c834d5df49d0ac7738276f6e5f38da062c194f0f257ae97717  ./app/scripts/verify-fee-policy.mjs
 7682342f4ef845367a7944ad0e7f64681bce1618fb40f9a15a806a3d40ffc1bb  ./app/scripts/vitals-smoke.mjs
 12abd9fd732ad98f396b5bba842d71b75d13717be607ae3ce35ea219e9999e28  ./app/scripts/wallet-bridge.mjs
@@ -218,7 +218,7 @@ beb6371be6fa5eb6fb9dd0e0e53705c45a94d4da15e2b4bbeedca173ef964dc6  ./app/shared/R
 9d653d42f5d5eadc59f03d346c898f0a9af74813edc4ed291c90ab571dc3b454  ./app/shared/settlement-v2.json
 572c0253dddd1899aa7cf3ca0a5ce85efa8c1e00560f19dd37b8574913313777  ./app/shared/signature-domain.js
 559c530e8d17fe71a503a8cddb1aadf0cafec08e59854d9d15ae694ecb7afaf2  ./app/shared/sui-networks.json
-e88f264db43dd3765b2536bf97928e40932b28af50b685ff56ee90755c8b6f3c  ./app/src/App.tsx
+e7471891ae32c0e8885c13a8a842b8ba3429b6285c4c458318eb05595877a2e0  ./app/src/App.tsx
 39b9004c8abb910ebd62429c069bdc4748882ad17a8afaac24bd4eea1171de29  ./app/src/clientRegistry.ts
 d1186ab78807974698eb13b64d14268952adfeefc40f8ab8abfcb7931a16bffc  ./app/src/components/AccountMenu.tsx
 12ff36dfb549a77514d61c8b2a1a33730b6b629dcd5a5b80ee37e4495c161211  ./app/src/components/AddressChip.tsx
@@ -239,7 +239,7 @@ e29786b6608e967d4dd0c879268338a7fe0ae47fa001ee8d7fadaa8409a9b116  ./app/src/comp
 4b31af97da8aec840aea92b0c7aaec8ce2633f7f5928d23c36774cd26ce2a770  ./app/src/components/FeeSchedule.tsx
 3b008c6563f0794c9fb2d264bd915c0d3a2228c74452891067e706b2ce48b64f  ./app/src/components/GenericMint.tsx
 efd2a2da390d5c6b322cd47a4c12ddd8a2480e53f83836c14e0271de6430832d  ./app/src/components/ItemGrid.tsx
-c5f2231cb981f0211df41f767e49210859f0f9a00b9c88ee844b336fa8c75c25  ./app/src/components/ItemPreview.tsx
+1e2c2a6b1b1aafe40604fe05acb47f496f83d541bee663d4b722dcb34448fb1d  ./app/src/components/ItemPreview.tsx
 86da498e468e4ba74081bb4fa28993be22ebd71ed9b3ad7730f5993d8963b43d  ./app/src/components/KioskInventoryPanel.tsx
 699d1c26849e1357a763e660445b2ee22f2cd2b0fdc3a5407f9368bfe5f21857  ./app/src/components/LocalOfferGrid.tsx
 9466c69e2e63eb60471de9d56613d28db8f704f2e6200f4548dc9e0d6ced9c40  ./app/src/components/LocalPairing.tsx
@@ -247,7 +247,7 @@ c5f2231cb981f0211df41f767e49210859f0f9a00b9c88ee844b336fa8c75c25  ./app/src/comp
 a828f4fd30fc288585efe9dd31be4dbc544d48c31a78a87eb2eb7bbbe7cb6756  ./app/src/components/MarketMap.tsx
 2dc99457b9221c3da7b72b461e806b8c4f2d40627627d974fdee784fb75ab229  ./app/src/components/MemeMint.tsx
 8353addd3e70b1d5b747c80b783c7167cf8c20bc4ae388b613248cee5c019ae2  ./app/src/components/MetalGradeCard.tsx
-655b32c7b9f6ac3d6b83983475b79420f26ac9c4e2f265d80b1c593cddef2d98  ./app/src/components/MobileTabBar.tsx
+a4f36cfd4e4abf98c8ce31720c2641ee85ea81acb7149b59342e0b44ab6a94cf  ./app/src/components/MobileTabBar.tsx
 b335d4919c62a4c88220f858921c84a752cca054961f21689282020f4ea11460  ./app/src/components/OfferGrid.tsx
 02155a10205d6da48756e0311ce3a940ec1fcbe7e3f950f9f747f225709d6322  ./app/src/components/OfferShareCard.tsx
 21ad17d0dfe73d12e7b4b034ffc54b839e3c47661cc64c29d93e8bc0245d2ced  ./app/src/components/OfferSlot.tsx
@@ -273,6 +273,7 @@ adb82da31eaff5661ff55d5723b02538fb0ecb156cac142ca562c546ce9b70dd  ./app/src/comp
 16c2768c473e4aa3981742fce0f2db6dd2a4b85f134e4c911a94c9816a4fe469  ./app/src/components/TradePriceCheck.tsx
 2b0b9ce37bc9fc5abc5218d2ff92038eae621616c7fdb6ce689c70bed8efbd91  ./app/src/components/TradeSnapshot.tsx
 e0ae5773e230705dd8a4b067945a756294de6f2185fa465e2fc4f625163d3242  ./app/src/components/TradeTermsCard.tsx
+0fcbf85f9fd425f6f9626ebffed7e613797af19347c47df26245cba6f9518f55  ./app/src/components/VaultCurveChart.tsx
 67b8c85a535e115967b32a88f9c42c50ed871183b8ed3e88afa2e228868f9a1f  ./app/src/config.ts
 ed2257956dc15f26265c6890fc56b19c73d3089e13b9c410dd568a3b5aac8c05  ./app/src/lib/agentCanonical.ts
 59c3333bdcd96f903a2caff362f7308239e210ed3e43392028fc816a9c8edf78  ./app/src/lib/agents.ts
@@ -290,7 +291,7 @@ dfb2c7b6199c8bd44ddcca6eb093d6958c5c5785a9e942000c3d53575c38f72f  ./app/src/lib/
 3a47d352ca819aef4c8794f790d56aea001af2be8bb766d7b7184632203e8720  ./app/src/lib/dynamicFields.ts
 a854ff15c56615517726fedf9b7d69dfc33d8a847400d34c35660a4e81be7fe4  ./app/src/lib/fees.ts
 d14e19165422315e4df153fac67006bbfb91e3f23211263d1d57e1d95dfaa0df  ./app/src/lib/grading.ts
-5afd24e42759273d30c36e1ea2fbe8a0b5992e020783dd3c8533b6a28ae32798  ./app/src/lib/i18n.tsx
+270b2c277d18e91c5943b6504b287bf8851464d3f213a2a64a4a77f4f817ee1f  ./app/src/lib/i18n.tsx
 794b60d2bb40dff4d3effa503394a34f8022e2e270242e4d2876288947e37f69  ./app/src/lib/issuers.ts
 6dcda3bec3788fd7e71e482100aba3187b5c2d092cb229de112c94b6dc153bb9  ./app/src/lib/kiosk.ts
 c5e912d2939e8e9b76f1563fc16f0f5bacc72b71a696900d66b7a56ecd85f7fc  ./app/src/lib/localReset.ts
@@ -323,7 +324,7 @@ f4a07d2badc807028e6ebe06b74822dd8d6fdd2235b504b4498825e00075d1a7  ./app/src/lib/
 5e5c66a287baff9139896a7e268a1c6a687f4edd82f38d89f14fbdfda675bac3  ./app/src/lib/utility.ts
 1e11236bcf30441aca614d5708c87ac4ac6257d69faf6263bedef476587d1fa8  ./app/src/lib/valuation.ts
 9f8e709e235d07a4470c962ee7a46b07924f44a5c279c52670ece9d7ca2d4ca7  ./app/src/lib/vaultcurve.ts
-9cc3ac1d78fbc118dc806b7da240af90c843329d3c0d7944aa13c8907557e9f7  ./app/src/lib/vaultcurveMath.ts
+9d62573d43c9d2053d2f9313f8477117cfee2734dc486b5cf25599ac4aa87cc9  ./app/src/lib/vaultcurveMath.ts
 44cbca919c0bc6b094b659f8821b7d29ff3f5c3f55fbc24cde695f5d999a3f68  ./app/src/lib/vaultcurveShareTemplate.json
 d832aeed6348f7573fc21bd6ef7a156ce25839a374184cc49f0a2f802336b39c  ./app/src/lib/verifiedTokens.ts
 65e43add5fd7830ebdbed5770db8390211deab7c183cc1af80dbd10aaf6bf366  ./app/src/lib/wallet.tsx
@@ -336,12 +337,11 @@ d8797c5a6f720ed997c7e3bd97b47bfbdc8d844a255364acf94c439e1ba6fefa  ./app/src/page
 e069c9aaef2ba794c45d558ba50b7896ba50ef89eca52f937650ed41206bed4b  ./app/src/pages/ApproveIntentPage.tsx
 101d807305fa29dbb0fb48979a21fed8485d37171720c36ff8bf82addd82b46b  ./app/src/pages/AuthorityPage.tsx
 823a0c434a1b2d5858637c7bfef63861e85a1eb1a1887f793c5a6959515699cf  ./app/src/pages/ChatPage.tsx
-6f305ac811f06d1c2b3a18d180ad054aa5a63cf1ffb5bbea2e857697d49c6266  ./app/src/pages/CollectionPage.tsx
+2f6cd06dc9692abf10e72a3816ddff7e07428c18ace75aee2375207f48bde786  ./app/src/pages/CollectionPage.tsx
 f7451f582939b94a359383b5320a518dc1f8af3adefe9f727d234b781821ebb5  ./app/src/pages/DemoPage.tsx
 561ae1e8ea5f1b42ee15fe9b1865889ea88c8c1fefae8968d6afb02860145e46  ./app/src/pages/DocsPage.tsx
 2ac9b3df3995cab5e65087260b448fab6e183d4dc1e842eadd73b42981ac38f9  ./app/src/pages/ItemPage.tsx
 83255431277ea719877193a68aa5ce83a65a9b232c16c3a7e0a63092301444d4  ./app/src/pages/ItemPassportPage.tsx
-42e9527986a275b694cd38f04ed85506b82aa4395747ab2fb330ab5c9132419a  ./app/src/pages/LabsPage.tsx
 e5f7ca4eebe60e61a6a192ca51ba10dd8d164bf16346bae1e2ab5070015ae5b7  ./app/src/pages/MarketPage.tsx
 749cb99d11d79b78d022adbc9b58ac1b9ae14fb95e79e30a7c6eb366dcc46ded  ./app/src/pages/MultisigPage.tsx
 cecf8bff9233dc8199f867240e80cb7a26c440fef3fdfeed36534dfcd3d5ad39  ./app/src/pages/PrivacyPage.tsx
@@ -350,15 +350,14 @@ cecf8bff9233dc8199f867240e80cb7a26c440fef3fdfeed36534dfcd3d5ad39  ./app/src/page
 809bbc090ad27b3715983863929733813f03d5ea95de6ef4fad69cb2e231d3a8  ./app/src/pages/TermsPage.tsx
 f0e16d1737a3766fe3e43b10f3ebc870f8e85d5c8f8c7e57073db834b50532ff  ./app/src/pages/TradePage.tsx
 947400afbef867961c3710f20313f53a3fe6547f997f02dc3fae4fcf59f8d80a  ./app/src/pages/TrustPage.tsx
-3eaeda583d7e231bbb4921dedff4bd0885c11c80f62e3eb282ad1eeefbdede85  ./app/src/pages/VaultCurvePage.tsx
+1e1e12b9338435fbf44763a2dca083f857083dfefa32a1fb97f5f2e296f090bf  ./app/src/pages/VaultCurvePage.tsx
 c56c1c8597f46d569cb0eeab0f2d64dfcb1df078062a43060c60d1606af92182  ./app/src/pages/WindowPage.tsx
 95e10b117c31874f06ebb00612ecd51222b6c1a54849695c78e68def3c7ce41a  ./app/src/pages/authority.css
 a2cc48566b118929b2f21d9b5e68d7e1c1776a062335dbfcdfe9eb4883b414fc  ./app/src/pages/collection.css
 ed146eb13b2413734fc60c8ed2bc93482af2aa5f30dfed5102d63067d0ed168e  ./app/src/pages/demo.css
 26a84946400a7b3ccf4af245eae975f48334c06056fabba41a75d44859aca9fe  ./app/src/pages/docs.css
-7bd9a594b76900a63c02cab73b2e91698c238579d15c54ed1e36df911c2b399a  ./app/src/pages/labs.css
 474976377aa3a84f22b31f8081c44415b72f1841821c36ccb93eb40cc72ddf6a  ./app/src/pages/passport.css
-96474688fd2ccdfe4823b0c3f93f3d80992704e1be49a8561785da2ed519428e  ./app/src/pages/vaultcurve.css
+f6c80e6720a61e5fd85fd96ca6457cd3856cfec2cc4fa29b6c0ba0170c469b25  ./app/src/pages/vaultcurve.css
 770bbe7100fcdec63526419621fc1b2874427492301fb35bcc0e8b9e369936e6  ./app/src/pages/window.css
 8b70b4216ac4e260df27db17bef41c65778e5e66f8522c66884e96c763852803  ./app/src/styles.css
 8937b346cf87e170d7ca5d6ac2a775078f7dffff43b8338bf179a99513400660  ./app/src/styles/chat.css
@@ -373,7 +372,7 @@ e53515d69dbe42137fef60f49a8b78190398341b9b27183c90e16888f54f7c04  ./app/src/styl
 2b02130855ccceaae126a860db3dda154527eee71ba4180863643b6ebb35e08a  ./app/src/styles/studio.css
 16b986aa8119644363c310d9b820fa3d0a4878685b0e0144b869bac3488abc16  ./app/src/styles/theme.css
 5d36f142aeca74e9ecf0d217fd2bd5d6ffd6e9e5716ff4be6e0d94097cc43ce8  ./app/tsconfig.json
-9907c566ce95e18fa5db1bedd6df3960e7de7f1a57be425ac7cfced2870581cb  ./app/vercel.json
+d58229109d3ac4f4646ecbe32cbd4365c246225a815ae9882e4af3cf61794b68  ./app/vercel.json
 61935cf666eb2d27c261e5b459299a9eaabdd845b9942f57d0dbbf5095a14412  ./app/vite.config.ts
 5577d6d22a120761f7a6b527afb1d6bba4ae35f453cf52b09bfd074b4dbaa8cc  ./docs/fee-minimums.md
 584b28c584c5b4946428fbe12f23fd8bf1e323e2480579c6dbaad64070fed091  ./docs/self-host.md
