@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-labelledby="sealTitle sealDesc">
+  <title id="sealTitle">FTW Asset Shares seal</title>
+  <desc id="sealDesc">A gold FTW monogram filled with fine repeating FTW microtype and engraved security lines.</desc>
+  <defs>
+    <path id="ftw-mark" d="M41.8,36.0 L476.0,36.0 L476.0,205.2 L418.8,207.6 L417.6,96.7 L285.8,96.7 L285.8,204.1 L232.1,207.6 L227.4,46.5 L181.9,96.7 L100.2,96.7 L101.4,128.2 L201.7,128.2 L201.7,145.7 L166.7,183.1 L97.9,184.2 L97.9,272.9 L41.8,274.1 Z M124.7,218.1 L389.6,220.4 L388.5,277.6 L305.6,277.6 L288.1,288.1 L285.8,392.0 L348.8,307.9 L366.3,317.3 L417.6,390.8 L417.6,222.7 L473.7,219.2 L476.0,473.7 L413.0,477.2 L350.0,392.0 L286.9,474.8 L41.8,474.8 L37.2,288.1 L97.9,288.1 L99.0,418.8 L228.6,418.8 L227.4,278.8 L128.2,275.3 Z"/>
+    <clipPath id="ftw-clip"><use href="#ftw-mark"/></clipPath>
+    <linearGradient id="seal-gold" x1="0.08" y1="0.05" x2="0.9" y2="0.96">
+      <stop offset="0%" stop-color="#F6E8BF"/>
+      <stop offset="16%" stop-color="#E1C98C"/>
+      <stop offset="36%" stop-color="#C08F35"/>
+      <stop offset="54%" stop-color="#9D7329"/>
+      <stop offset="70%" stop-color="#D7B96F"/>
+      <stop offset="86%" stop-color="#A87827"/>
+      <stop offset="100%" stop-color="#724813"/>
+    </linearGradient>
+    <linearGradient id="seal-edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F7ECC9"/>
+      <stop offset="30%" stop-color="#B9862E"/>
+      <stop offset="65%" stop-color="#724813"/>
+      <stop offset="100%" stop-color="#2A1705"/>
+    </linearGradient>
+    <radialGradient id="seal-sheen" cx="31%" cy="21%" r="82%">
+      <stop offset="0%" stop-color="#FFF7DD" stop-opacity="0.55"/>
+      <stop offset="42%" stop-color="#FFF7DD" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#2A1705" stop-opacity="0.16"/>
+    </radialGradient>
+    <pattern id="seal-microtype" width="21" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(-16)">
+      <text x="0" y="8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="6.8" font-weight="800" letter-spacing="0.35" fill="#FFF2CB" fill-opacity="0.54">FTW</text>
+    </pattern>
+    <pattern id="seal-microtype-shade" width="21" height="11" patternUnits="userSpaceOnUse" patternTransform="translate(1 1) rotate(-16)">
+      <text x="0" y="8" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="6.8" font-weight="800" letter-spacing="0.35" fill="#4B2A08" fill-opacity="0.2">FTW</text>
+    </pattern>
+    <pattern id="seal-guilloche" width="64" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(-11)">
+      <path d="M0 12 C 10 2 22 22 32 12 S 54 2 64 12" fill="none" stroke="#FFF1C8" stroke-opacity="0.28" stroke-width="0.75"/>
+    </pattern>
+    <pattern id="seal-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <path d="M0 0V6" stroke="#2A1705" stroke-opacity="0.1" stroke-width="0.55"/>
+    </pattern>
+  </defs>
+  <g clip-path="url(#ftw-clip)">
+    <rect width="512" height="512" fill="url(#seal-gold)"/>
+    <rect width="512" height="512" fill="url(#seal-hatch)"/>
+    <rect width="512" height="512" fill="url(#seal-guilloche)"/>
+    <rect width="512" height="512" fill="url(#seal-microtype-shade)"/>
+    <rect width="512" height="512" fill="url(#seal-microtype)"/>
+    <rect width="512" height="512" fill="url(#seal-sheen)"/>
+  </g>
+  <use href="#ftw-mark" fill="none" stroke="url(#seal-edge)" stroke-width="2.6" stroke-linejoin="round"/>
+</svg>
