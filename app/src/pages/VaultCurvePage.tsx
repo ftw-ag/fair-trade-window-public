@@ -1864,10 +1864,7 @@ export default function VaultCurvePage() {
               <GoldEngraving className="vc-hero-engraving" />
               <div className="vc-hero-copy">
                 <p className="vc-eyebrow">VAULTCURVE · ASSET SHARES · SUI TESTNET</p>
-                <h1>Share one asset.<br />Offer ownership shares.<br /><span>Every holder can exit.</span></h1>
-                <p className="vc-lede">
-                  Put a real-world asset into a vault. Offer shares on a curve. A buyout gives every holder an exit.
-                </p>
+                <h1>Offer shares in a real asset,<br /><span>with a built-in exit.</span></h1>
                 <div className="vc-hero-actions">
                   <button type="button" className="vc-btn primary" onClick={openCreate}>Start an offering <span>↗</span></button>
                   <a className="vc-btn ghost" href="#board">View offerings</a>
