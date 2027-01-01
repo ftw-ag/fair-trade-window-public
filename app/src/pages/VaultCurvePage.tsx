@@ -7,6 +7,7 @@ import SiteFooter from '../components/SiteFooter';
 import AccountMenu from '../components/AccountMenu';
 import VaultCurveChart from '../components/VaultCurveChart';
 import GoldEngraving from '../components/GoldEngraving';
+import AssetShareLoop from '../components/AssetShareLoop';
 import { EXPLORER_OBJECT, EXPLORER_TX, IS_MAINNET, SUI_NETWORK_LABEL } from '../config';
 import { safeImageUrl } from '../lib/safeUrl';
 import { shortAddress } from '../lib/sui';
@@ -1865,6 +1866,7 @@ export default function VaultCurvePage() {
               <div className="vc-hero-copy">
                 <p className="vc-eyebrow">VAULTCURVE · ASSET SHARES · SUI TESTNET</p>
                 <h1>Offer shares in a real asset,<br /><span>with a built-in exit.</span></h1>
+                <AssetShareLoop className="vc-hero-loop" />
                 <div className="vc-hero-actions">
                   <button type="button" className="vc-btn primary" onClick={openCreate}>Start an offering <span>↗</span></button>
                   <a className="vc-btn ghost" href="#board">View offerings</a>
