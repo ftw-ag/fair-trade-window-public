@@ -1092,7 +1092,7 @@
 .account-panel { position: absolute; z-index: 80; right: 0; top: calc(100% + 8px); width: 300px; max-width: calc(100vw - 24px); border: 1px solid #5a4729; border-radius: 8px; background: #0e0b07; box-shadow: 0 22px 60px rgba(0,0,0,.6); overflow: hidden; }
 .account-panel {
   /* The wallet menu is its own black surface on every route. Keep its
-     legacy colour names local so light/Sleepy page tokens cannot leak in. */
+     legacy colour names local so light page tokens cannot leak in. */
   --gold: #e8c06a;
   --gold-2: #b98a3d;
   --gold-3: #c99a4c;
@@ -1252,8 +1252,6 @@
 .account-row-arrow { margin-left: auto; color: #707070 !important; display: inline-flex; }
 .account-row-arrow svg { width: 14px; height: 14px; }
 .account-language-row { cursor: default; }
-.account-appearance-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.account-appearance-copy small { color: #8a8a8a; font: 10px/1.2 var(--font-sans); }
 .appearance-switch {
   position: relative;
   flex: 0 0 auto;
@@ -1279,8 +1277,6 @@
 }
 .appearance-switch[aria-checked='true'] { background: var(--gold); border-color: var(--gold); }
 .appearance-switch[aria-checked='true'] .appearance-switch-thumb { transform: translateX(18px); background: #17110a; }
-.appearance-switch.is-sleepy[aria-checked='true'] { background: #5b95ec; border-color: #8cb8ff; }
-.appearance-switch.is-sleepy[aria-checked='true'] .appearance-switch-thumb { background: #0f2447; }
 .appearance-switch:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
 .account-language { margin-left: auto; display: flex; gap: 3px; }
 .account-language button { border: 0; background: none; color: #8a8a8a; font: 10px/1.4 var(--font-mono); padding: 3px 4px; cursor: pointer; }
