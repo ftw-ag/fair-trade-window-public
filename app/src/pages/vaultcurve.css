@@ -496,6 +496,92 @@
 .vc-detail-chart { width: min(100%, 620px); align-self: flex-start; padding: 16px 18px; }
 .vc-detail-chart .vc-chart-svg { max-height: none; }
 
+/* Fills chart — every curve trade from the on-chain Traded events. */
+.vc-fills-card { width: 100%; padding: 18px 20px 12px; overflow: hidden; }
+.vc-fills-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 14px; }
+.vc-fills-heading { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.vc-fills-heading h2 { color: var(--color-text); font-size: clamp(var(--font-lg), 2.4vw, 26px); font-weight: 900; letter-spacing: -0.035em; line-height: 1.05; }
+.vc-fills-heading > p:last-child { color: var(--color-text-secondary); font-size: var(--font-sm); line-height: 1.5; }
+.vc-fills-stats { display: grid; grid-template-columns: repeat(4, minmax(74px, auto)); gap: 0; margin: 0; border: 1px solid var(--color-border-subtle); border-radius: 12px; background: color-mix(in srgb, var(--color-surface-muted) 70%, transparent); overflow: hidden; }
+.vc-fills-stats > div { display: flex; flex-direction: column; gap: 4px; padding: 9px 12px; border-left: 1px solid var(--color-border-subtle); }
+.vc-fills-stats > div:first-child { border-left: 0; }
+.vc-fills-stats dt { color: var(--color-text-muted); font-family: var(--font-mono); font-size: var(--font-micro); font-weight: 700; line-height: 1.2; letter-spacing: 0.1em; white-space: nowrap; }
+.vc-fills-stats dd { margin: 0; color: var(--color-text); font-family: var(--font-mono); font-size: var(--font-body); font-weight: 700; line-height: 1.15; white-space: nowrap; }
+.vc-fills-stats dd small { color: var(--color-text-muted); font-size: var(--font-micro); font-weight: 600; letter-spacing: 0.04em; }
+.vc-fills-stats dd.is-up { color: var(--color-success); }
+.vc-fills-stats dd.is-down { color: var(--color-danger); }
+.vc-fills-plot { position: relative; width: 100%; }
+.vc-fills-svg { display: block; width: 100%; overflow: visible; outline: none; touch-action: pan-y; cursor: crosshair; }
+.vc-fills-svg:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; border-radius: 10px; }
+.vc-fills-grid-line { stroke: var(--color-border-subtle); stroke-width: 1; stroke-dasharray: 2 5; }
+.vc-fills-grid-line.is-vertical { opacity: 0.55; }
+.vc-fills-axis-text { fill: var(--color-text-muted); font-family: var(--font-mono); font-size: var(--font-micro); letter-spacing: 0.01em; }
+.vc-fills-volume-label { fill: var(--color-text-muted); font-family: var(--font-mono); font-size: var(--font-micro); font-weight: 700; letter-spacing: 0.14em; }
+.vc-fills-line { fill: none; stroke: var(--color-accent-strong); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.vc-fills-single-line { stroke: var(--color-accent); stroke-width: 1; stroke-dasharray: 3 4; opacity: 0.55; }
+.vc-fills-baseline { stroke: var(--color-border-subtle); stroke-width: 1; }
+.vc-fills-bar { fill-opacity: 0.48; transition: fill-opacity 120ms ease; }
+.vc-fills-bar.is-buy { fill: var(--color-success); }
+.vc-fills-bar.is-sell { fill: var(--color-danger); }
+.vc-fills-bar.is-active { fill-opacity: 0.95; }
+.vc-fills-dot { stroke: var(--color-surface); stroke-width: 1.6; transition: r 120ms ease; }
+.vc-fills-dot.is-buy { fill: var(--color-success); }
+.vc-fills-dot.is-sell { fill: var(--color-danger); }
+.vc-fills-dot.is-active { stroke: var(--color-text); stroke-width: 2; }
+.vc-fills-cursor { stroke: var(--color-text-muted); stroke-width: 1; stroke-dasharray: 2 4; opacity: 0.55; pointer-events: none; }
+.vc-fill-tip { position: absolute; z-index: 2; display: flex; flex-direction: column; gap: 6px; width: 224px; max-width: calc(100% - 16px); padding: 10px 12px; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-surface); box-shadow: 0 14px 34px rgba(17, 24, 32, 0.18); color: var(--color-text); pointer-events: none; transform: translateX(-50%); }
+:root[data-theme='dark'] .vc-fill-tip { box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5); }
+.vc-fill-tip-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-family: var(--font-mono); }
+.vc-fill-tip-head span { padding: 2px 6px; border-radius: 999px; font-size: var(--font-micro); font-weight: 800; letter-spacing: 0.08em; }
+.vc-fill-tip.is-buy .vc-fill-tip-head span { background: color-mix(in srgb, var(--color-success) 16%, transparent); color: var(--color-success); }
+.vc-fill-tip.is-sell .vc-fill-tip-head span { background: color-mix(in srgb, var(--color-danger) 14%, transparent); color: var(--color-danger); }
+.vc-fill-tip-head time { color: var(--color-text-muted); font-size: var(--font-micro); white-space: nowrap; }
+.vc-fill-tip > strong { font-family: var(--font-mono); font-size: var(--font-md); font-weight: 800; line-height: 1; letter-spacing: -0.01em; }
+.vc-fill-tip > strong small { color: var(--color-text-muted); font-family: var(--font-mono); font-size: var(--font-micro); font-weight: 600; line-height: 1.2; letter-spacing: 0.02em; }
+.vc-fill-tip-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; margin: 0; padding-top: 7px; border-top: 1px solid var(--color-border-subtle); }
+.vc-fill-tip-grid div { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.vc-fill-tip-grid dt { color: var(--color-text-muted); font-family: var(--font-mono); font-size: var(--font-micro); font-weight: 600; line-height: 1.2; letter-spacing: 0.04em; text-transform: uppercase; }
+.vc-fill-tip-grid dd { margin: 0; overflow: hidden; color: var(--color-text-secondary); font-family: var(--font-mono); font-size: var(--font-xs); font-weight: 600; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
+.vc-fills-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 8px; padding-top: 10px; border-top: 1px solid var(--color-border-subtle); color: var(--color-text-muted); font-size: var(--font-xs); line-height: 1.4; }
+.vc-fills-legend { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.vc-fills-legend span { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.vc-fills-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+.vc-fills-legend i.is-buy { background: var(--color-success); }
+.vc-fills-legend i.is-sell { background: var(--color-danger); }
+.vc-fills-legend i.is-size { width: 3px; height: 9px; border-radius: 1px; background: var(--color-text-muted); opacity: 0.55; }
+.vc-fills-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; min-height: 190px; padding: 26px 20px; border: 1px dashed var(--color-border-subtle); border-radius: 14px; background: color-mix(in srgb, var(--color-surface-muted) 55%, transparent); text-align: center; }
+.vc-fills-empty strong { color: var(--color-text); font-family: var(--font-sans); font-size: var(--font-md); font-weight: 800; line-height: 1.2; }
+.vc-fills-empty p { max-width: 390px; color: var(--color-text-secondary); font-size: var(--font-sm); line-height: 1.55; }
+.vc-fills-empty.is-error p { color: var(--color-danger); }
+.vc-fills-empty .vc-btn { margin-top: 4px; }
+.vc-fills-empty-mark { width: 72px; height: 40px; margin-bottom: 2px; fill: none; stroke: var(--color-accent); stroke-width: 1.4; stroke-linecap: round; opacity: 0.85; }
+.vc-fills-empty-mark .is-dashed { stroke-dasharray: 3 4; opacity: 0.55; }
+.vc-fills-empty-mark circle { fill: var(--color-accent); stroke: var(--color-accent); }
+.vc-fills-skeleton { display: flex; flex-direction: column; gap: 10px; min-height: 238px; padding: 8px 0 4px; }
+.vc-fills-skeleton span { display: block; border-radius: 8px; background: linear-gradient(90deg, var(--color-surface-muted) 25%, color-mix(in srgb, var(--color-surface-muted) 50%, var(--color-surface)) 50%, var(--color-surface-muted) 75%); background-size: 200% 100%; animation: vc-fills-shimmer 1.4s linear infinite; }
+.vc-fills-skeleton-chart { flex: 1; min-height: 176px; }
+.vc-fills-skeleton-axis { height: 16px; width: 62%; }
+.vc-fills-note { margin: 8px 0 0 !important; padding: 8px 10px; border-radius: 9px; background: color-mix(in srgb, var(--color-danger) 8%, transparent); color: var(--color-danger); font-size: var(--font-sm); line-height: 1.45; }
+@keyframes vc-fills-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+@media (max-width: 760px) {
+  .vc-fills-card { padding: 15px 14px 10px; }
+  .vc-fills-head { gap: 10px; flex-direction: column; }
+  .vc-fills-stats { width: 100%; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .vc-fills-stats > div { padding: 8px; }
+  .vc-fills-stats dt { letter-spacing: 0.05em; }
+  .vc-fills-stats dd { font-size: var(--font-sm); }
+  .vc-fills-foot { font-size: var(--font-micro); }
+}
+@media (max-width: 460px) {
+  .vc-fills-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .vc-fills-stats > div:nth-child(odd) { border-left: 0; }
+  .vc-fills-stats > div:nth-child(n + 3) { border-top: 1px solid var(--color-border-subtle); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vc-fills-skeleton span { animation: none; }
+  .vc-fills-bar, .vc-fills-dot { transition: none; }
+}
+
 /* Launch celebration */
 .vc-confetti { position: fixed; inset: 0; z-index: 80; overflow: hidden; pointer-events: none; }
 .vc-confetti i {

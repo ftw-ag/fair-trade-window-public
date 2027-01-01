@@ -1090,6 +1090,21 @@
 .account-trigger-dot + .mono { color: inherit; }
 .account-chevron { color: var(--muted); font-size: 12px; line-height: 1; }
 .account-panel { position: absolute; z-index: 80; right: 0; top: calc(100% + 8px); width: 300px; max-width: calc(100vw - 24px); border: 1px solid #5a4729; border-radius: 8px; background: #0e0b07; box-shadow: 0 22px 60px rgba(0,0,0,.6); overflow: hidden; }
+.account-panel {
+  /* The wallet menu is its own black surface on every route. Keep its
+     legacy colour names local so light/Sleepy page tokens cannot leak in. */
+  --gold: #e8c06a;
+  --gold-2: #b98a3d;
+  --gold-3: #c99a4c;
+  --text: #f4e6c8;
+  --muted: #b6a183;
+  --paper: #f4e6c8;
+  --line: #5b452c;
+  --line-soft: #3d2f20;
+  --bg: #15110c;
+  --panel: #241b12;
+  --panel-2: #2f2418;
+}
 .account-wallet { padding: 12px; border-bottom: 1px solid var(--line); }
 .account-label { display: block; color: var(--muted); font: 8px/1 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; margin-bottom: 7px; }
 .account-address { display: block; width: 100%; padding: 0; border: 0; background: none; color: var(--paper); font: 10px/1.4 var(--font-mono); text-align: left; overflow-wrap: anywhere; cursor: pointer; }
@@ -1231,10 +1246,14 @@
 .account-list { display: grid; padding: 2px 0 6px; border-top: 1px solid #242424; }
 .account-list > a, .account-list > button, .account-language-row { display: flex; align-items: center; gap: 13px; width: 100%; padding: 13px 18px; border: 0; background: none; color: #e5e5e5; font: 500 14px/1.2 var(--font-sans); text-align: left; text-decoration: none; cursor: pointer; }
 .account-list > a:hover, .account-list > button:hover, .account-language-row:hover { background: #161616; color: #fff; }
+.account-panel .account-list > a { color: #e5e5e5; }
+.account-panel .account-list > a:hover { color: #fff; }
 .account-list > a > svg, .account-list > button > svg, .account-language-row > svg { color: #9b9b9b; flex: 0 0 auto; }
 .account-row-arrow { margin-left: auto; color: #707070 !important; display: inline-flex; }
 .account-row-arrow svg { width: 14px; height: 14px; }
 .account-language-row { cursor: default; }
+.account-appearance-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.account-appearance-copy small { color: #8a8a8a; font: 10px/1.2 var(--font-sans); }
 .appearance-switch {
   position: relative;
   flex: 0 0 auto;
@@ -1260,6 +1279,8 @@
 }
 .appearance-switch[aria-checked='true'] { background: var(--gold); border-color: var(--gold); }
 .appearance-switch[aria-checked='true'] .appearance-switch-thumb { transform: translateX(18px); background: #17110a; }
+.appearance-switch.is-sleepy[aria-checked='true'] { background: #5b95ec; border-color: #8cb8ff; }
+.appearance-switch.is-sleepy[aria-checked='true'] .appearance-switch-thumb { background: #0f2447; }
 .appearance-switch:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
 .account-language { margin-left: auto; display: flex; gap: 3px; }
 .account-language button { border: 0; background: none; color: #8a8a8a; font: 10px/1.4 var(--font-mono); padding: 3px 4px; cursor: pointer; }

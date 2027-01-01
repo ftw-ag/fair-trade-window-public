@@ -35,7 +35,7 @@
     "test:dark-theme": "node scripts/dark-theme-regression.mjs",
     "test:room-http": "node --experimental-strip-types --test scripts/room-http.test.mjs",
     "test:milli": "node --experimental-strip-types --test scripts/milli-math.test.mjs",
-    "test:vaultcurve": "node --experimental-strip-types --test scripts/vaultcurve-math.test.mjs",
+    "test:vaultcurve": "node --experimental-strip-types --test scripts/vaultcurve-math.test.mjs scripts/vaultcurve-fills.test.mjs",
     "test:trade-window": "node --experimental-strip-types --test scripts/trade-window-limits.test.mjs",
     "test:cetus-leg": "node --experimental-strip-types --test scripts/cetus-funded-leg.test.mjs",
     "test:routes": "node --test scripts/route-rewrites.test.mjs"
