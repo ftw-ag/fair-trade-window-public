@@ -150,7 +150,7 @@ export default function ItemPreview({
             )}
             {tokenizeHref && (
               <a className="btn secondary small" href={tokenizeHref}>
-                Tokenize on VaultCurve
+                Offer shares
               </a>
             )}
             <a

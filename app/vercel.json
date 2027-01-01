@@ -13,12 +13,22 @@
   "redirects": [
     {
       "source": "/milli",
-      "destination": "/labs",
+      "destination": "/vaultcurve",
       "permanent": true
     },
     {
-      "source": "/milli/launch/:id",
-      "destination": "/labs/launch/:id",
+      "source": "/milli/:path*",
+      "destination": "/vaultcurve",
+      "permanent": true
+    },
+    {
+      "source": "/labs",
+      "destination": "/vaultcurve",
+      "permanent": true
+    },
+    {
+      "source": "/labs/:path*",
+      "destination": "/vaultcurve",
       "permanent": true
     }
   ],
@@ -197,14 +207,6 @@
     },
     {
       "source": "/agents/new",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/labs",
-      "destination": "/index.html"
-    },
-    {
-      "source": "/labs/launch/:id",
       "destination": "/index.html"
     },
     {

@@ -408,7 +408,7 @@ export default function CollectionPage({
           <h1>{t('inv.title')}</h1>
         </div>
         <a className="btn primary small" href="/vaultcurve/create">
-          Tokenize an NFT <span aria-hidden="true">↗</span>
+          Offer shares <span aria-hidden="true">↗</span>
         </a>
       </header>
 

@@ -33,10 +33,8 @@ import DesktopDock from './components/DesktopDock';
 import CopyToast from './components/CopyToast';
 import ConnectionDebug from './components/ConnectionDebug';
 import SiteFooter from './components/SiteFooter';
-import LabsPage from './pages/LabsPage';
 const VaultCurvePage = lazy(() => import('./pages/VaultCurvePage'));
 
-const isLabsPath = (pathname: string) => pathname === '/labs' || pathname.startsWith('/labs/');
 
 export default function App() {
   resetLegacyLocalState();
@@ -58,12 +56,8 @@ export default function App() {
   const [agentsPath, setAgentsPath] = useState(() => window.location.pathname === '/agents');
   const [windowPath, setWindowPath] = useState(() => window.location.pathname === '/window');
   const [approvePath, setApprovePath] = useState(() => window.location.pathname === '/approve');
-  const [page, setPage] = useState<'trade' | 'book' | 'messages' | 'collection' | 'market' | 'labs'>(() => (
-    isLabsPath(window.location.pathname)
-      ? 'labs'
-      : new URLSearchParams(window.location.search).has('offer')
-        ? 'book'
-        : 'trade'
+  const [page, setPage] = useState<'trade' | 'book' | 'messages' | 'collection' | 'market'>(() => (
+    new URLSearchParams(window.location.search).has('offer') ? 'book' : 'trade'
   ));
   // Keep the trade room mounted across tab switches: the room socket carries a
   // wallet-signed auth, and remounting would ask for that signature again.
@@ -98,11 +92,6 @@ export default function App() {
       setAgentsPath(window.location.pathname === '/agents');
       setWindowPath(window.location.pathname === '/window');
       setApprovePath(window.location.pathname === '/approve');
-      if (isLabsPath(window.location.pathname)) {
-        setPage('labs');
-      } else if (window.location.pathname === '/') {
-        setPage((current) => current === 'labs' ? 'trade' : current);
-      }
     };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
@@ -150,12 +139,12 @@ export default function App() {
     setPage('market');
   }
 
-  function goTab(next: 'trade' | 'book' | 'messages' | 'collection' | 'market' | 'labs' | 'tokenize') {
+  function goTab(next: 'trade' | 'book' | 'messages' | 'collection' | 'market' | 'tokenize') {
     if (next === 'tokenize') {
       window.location.assign('/vaultcurve');
       return;
     }
-    const nextPath = next === 'labs' ? '/labs' : '/';
+    const nextPath = '/';
     if (window.location.pathname !== nextPath) window.history.pushState({}, '', nextPath);
     setItemId(null);
     setCategoryId(null);
@@ -165,7 +154,7 @@ export default function App() {
     }
     if (next === 'market') setMarketMounted(true);
     setPage(next);
-    if (next === 'labs' || window.matchMedia('(max-width: 700px)').matches) {
+    if (window.matchMedia('(max-width: 700px)').matches) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }
@@ -194,8 +183,13 @@ export default function App() {
       </Suspense>
     );
   }
-  if (window.location.pathname === '/milli' || window.location.pathname.startsWith('/milli/')) {
-    window.location.replace(`/labs${window.location.pathname.slice('/milli'.length)}${window.location.search}${window.location.hash}`);
+  if (
+    window.location.pathname === '/milli'
+    || window.location.pathname.startsWith('/milli/')
+    || window.location.pathname === '/labs'
+    || window.location.pathname.startsWith('/labs/')
+  ) {
+    window.location.replace('/vaultcurve');
     return null;
   }
   {
@@ -268,7 +262,6 @@ export default function App() {
           >
             <TradePage address={account.address} onViewInventory={() => goTab('collection')} onRoomActiveChange={setTradeRoomActive} />
           </div>
-          {page === 'labs' && <LabsPage />}
           {page === 'messages' && !itemId && !categoryId && (
             <ChatPage address={account.address} onOpenTrade={() => goTab('trade')} />
           )}

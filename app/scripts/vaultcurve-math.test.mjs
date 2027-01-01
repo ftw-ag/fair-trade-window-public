@@ -9,6 +9,8 @@ import {
   normalizeVault,
   parseDecimalToRaw,
   parseVaultType,
+  priceMultipleForSold,
+  raisePercentForSold,
   quoteVaultBuy,
   quoteVaultSell,
   vaultCurveProgressBps,
@@ -145,4 +147,15 @@ test('formats raw amounts and progress', () => {
   assert.equal(formatShares(791_608_153_963n, 2), '791.6');
   assert.equal(vaultCurveProgressBps(initial), 0);
   assert.equal(vaultCurveProgressBps({ ...initial, curveBase: 400_000_000_000_000n }), 5_000);
+});
+
+test('raise curve chart points follow the bonding curve', () => {
+  assert.equal(raisePercentForSold(0), 0);
+  assert.ok(Math.abs(raisePercentForSold(50) - 33.3333333333) < 1e-6);
+  assert.equal(raisePercentForSold(100), 100);
+  assert.equal(raisePercentForSold(-10), 0);
+  assert.equal(raisePercentForSold(140), 100);
+  assert.equal(priceMultipleForSold(0), 1);
+  assert.ok(Math.abs(priceMultipleForSold(50) - 1.7777777778) < 1e-6);
+  assert.equal(priceMultipleForSold(100), 4);
 });

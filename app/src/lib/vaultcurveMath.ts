@@ -340,3 +340,15 @@ export function phaseLabel(phase: number): string {
   if (phase === 3) return 'Cetus LP';
   return 'Settled';
 }
+
+/** Raise progress for a percentage of the bonding curve sold. */
+export function raisePercentForSold(soldPercent: number): number {
+  const s = Math.min(100, Math.max(0, soldPercent)) / 100;
+  return Math.min(100, Math.max(0, (100 * 0.5 * s) / (1 - 0.5 * s)));
+}
+
+/** Marginal share price multiple: 1x at the start, 4x at sellout. */
+export function priceMultipleForSold(soldPercent: number): number {
+  const s = Math.min(100, Math.max(0, soldPercent)) / 100;
+  return 1 / (1 - 0.5 * s) ** 2;
+}
