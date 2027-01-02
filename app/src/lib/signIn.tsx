@@ -8,7 +8,6 @@ import {
   isSignInProofValid,
   readSignInProof,
   SIGN_IN_PROOF_VERSION,
-  SIGN_IN_QA_KEY,
   storeSignInProof,
   type SignInProof,
 } from './signInSession';
@@ -38,7 +37,7 @@ function friendlyError(reason: unknown): string {
 }
 
 export function SignInProvider({ children }: { children: ReactNode }) {
-  const { account, signPersonalMessage, isTestWallet } = useWallet();
+  const { account, signPersonalMessage } = useWallet();
   const [proof, setProof] = useState<SignInProof | null>(null);
   const [signing, setSigning] = useState(false);
   const [error, setError] = useState('');
@@ -102,19 +101,16 @@ export function SignInProvider({ children }: { children: ReactNode }) {
     }
   }, [account, signPersonalMessage]);
 
-  // Automated browsers have no approval dialog. Let a test wallet complete the
-  // same API verification silently so previews and regression checks stay
-  // useful. Manual test-wallet users still see the gate.
+  // Open the wallet's own signature prompt once per connected wallet
+  // whenever there is no valid cached proof. A cancelled request is not
+  // retried automatically; the small status line offers a manual retry.
   useEffect(() => {
-    if (!address || !isTestWallet || !navigator.webdriver || proof || signing || autoAttempted === address) return;
-    try {
-      if (window.localStorage.getItem(SIGN_IN_QA_KEY) === '1') return;
-    } catch {}
+    if (!address || proof || signing || autoAttempted === address) return;
     const stored = readSignInProof(address);
     if (stored && isSignInProofValid(stored, address, currentSignInContext(SUI_CHAIN_ID))) return;
     setAutoAttempted(address);
     void signIn();
-  }, [address, isTestWallet, proof, signing, autoAttempted, signIn]);
+  }, [address, proof, signing, autoAttempted, signIn]);
 
   const signOut = useCallback(() => {
     if (address) clearSignInProof(address);

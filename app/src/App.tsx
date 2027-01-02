@@ -33,7 +33,7 @@ import MobileTabBar from './components/MobileTabBar';
 import DesktopDock from './components/DesktopDock';
 import CopyToast from './components/CopyToast';
 import ConnectionDebug from './components/ConnectionDebug';
-import SignInGate from './components/SignInGate';
+import WalletSignInStatus from './components/WalletSignInStatus';
 import SiteFooter from './components/SiteFooter';
 const VaultCurvePage = lazy(() => import('./pages/VaultCurvePage'));
 
@@ -257,7 +257,7 @@ export default function App() {
 
       <div id="main-content" tabIndex={-1}>
       {account && !signedIn ? (
-        <SignInGate />
+        <WalletSignInStatus />
       ) : page === 'book' ? (
         <WindowPage embedded />
       ) : account ? (
