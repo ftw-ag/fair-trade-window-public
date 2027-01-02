@@ -17,7 +17,7 @@
     "check:bundle": "node scripts/bundle-budget.mjs",
     "test:a11y": "node scripts/a11y-smoke.mjs && node scripts/local-contrast-regression.mjs",
     "postbuild": "node scripts/bundle-budget.mjs",
-    "check": "npm run build && npm run test:a11y && npm run test:wallet-popup && npm run test:window-intent && npm run test:mobile-tabs && npm run test:dark-theme",
+    "check": "npm run build && npm run test:a11y && npm run test:wallet-popup && npm run test:window-intent && npm run test:mobile-tabs && npm run test:dark-theme && npm run test:sign-in-ui",
     "test:security": "node scripts/security-smoke.mjs",
     "test:room-security": "node --test server/room-item.test.mjs && node scripts/room-security-regression.mjs && node scripts/room-mandate-regression.mjs && node --experimental-strip-types --test scripts/room-items.test.mjs && node --experimental-strip-types scripts/room-replay-regression.mjs",
     "test:room-replay": "node --experimental-strip-types --test scripts/room-items.test.mjs && node --experimental-strip-types scripts/room-replay-regression.mjs",
@@ -38,7 +38,9 @@
     "test:vaultcurve": "node --experimental-strip-types --test scripts/vaultcurve-math.test.mjs scripts/vaultcurve-fills.test.mjs",
     "test:trade-window": "node --experimental-strip-types --test scripts/trade-window-limits.test.mjs",
     "test:cetus-leg": "node --experimental-strip-types --test scripts/cetus-funded-leg.test.mjs",
-    "test:routes": "node --test scripts/route-rewrites.test.mjs"
+    "test:routes": "node --test scripts/route-rewrites.test.mjs",
+    "test:sign-in": "node --experimental-strip-types --test scripts/sign-in-message.test.mjs",
+    "test:sign-in-ui": "node scripts/sign-in-ui-regression.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

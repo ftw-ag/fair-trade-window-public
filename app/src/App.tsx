@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { useI18n } from './lib/i18n';
 import { resetLegacyLocalState } from './lib/localReset';
 import { useWallet } from './lib/wallet';
+import { useSignIn } from './lib/signIn';
 import { isEnokiWallet } from '@mysten/enoki';
 import { walletBrandClass } from './lib/walletBrand';
 import { IS_MAINNET, SUI_CHAIN_ID, SUI_NETWORK_LABEL } from './config';
@@ -32,6 +33,7 @@ import MobileTabBar from './components/MobileTabBar';
 import DesktopDock from './components/DesktopDock';
 import CopyToast from './components/CopyToast';
 import ConnectionDebug from './components/ConnectionDebug';
+import SignInGate from './components/SignInGate';
 import SiteFooter from './components/SiteFooter';
 const VaultCurvePage = lazy(() => import('./pages/VaultCurvePage'));
 
@@ -49,6 +51,7 @@ export default function App() {
     connectTestWallet,
     disconnect,
   } = useWallet();
+  const { signedIn } = useSignIn();
 
   const demoHost = typeof window !== 'undefined' && /ftwiz/i.test(window.location.hostname);
   const zkLoginAccount = Boolean(wallet && isEnokiWallet(wallet as any));
@@ -215,7 +218,7 @@ export default function App() {
   if (agentsPath) return <AgentConnectPage />;
 
   return (
-    <div className={`app ui-classic${account ? '' : ' landing-shell'}${account ? ' has-dock' : ''}${account && page === 'trade' && !itemId && !categoryId && tradeRoomActive ? ' trade-room-active' : ''}`}>
+    <div className={`app ui-classic${account ? '' : ' landing-shell'}${account && signedIn ? ' has-dock' : ''}${account && signedIn && page === 'trade' && !itemId && !categoryId && tradeRoomActive ? ' trade-room-active' : ''}`}>
       <CopyToast />
       <AnalyticsConsent />
       <ConnectionDebug />
@@ -249,11 +252,13 @@ export default function App() {
         )}
       </nav>
 
-      {account && <MobileTabBar page={page} onTab={goTab} />}
-      {account && <DesktopDock page={page} onTab={goTab} />}
+      {account && signedIn && <MobileTabBar page={page} onTab={goTab} />}
+      {account && signedIn && <DesktopDock page={page} onTab={goTab} />}
 
       <div id="main-content" tabIndex={-1}>
-      {page === 'book' ? (
+      {account && !signedIn ? (
+        <SignInGate />
+      ) : page === 'book' ? (
         <WindowPage embedded />
       ) : account ? (
         <>
