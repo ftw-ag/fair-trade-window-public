@@ -1,4 +1,4 @@
-import { buildSignInMessage, SIGN_IN_TERMS_VERSION } from '../../shared/signInMessage';
+import { buildSignInMessage, SIGN_IN_TERMS_VERSION } from '../../shared/signInMessage.js';
 
 export const SIGN_IN_PROOF_VERSION = 1;
 export const SIGN_IN_QA_KEY = 'ftw-ag:signin-qa';

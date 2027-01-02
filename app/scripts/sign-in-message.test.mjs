@@ -1,11 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import {
   buildSignInMessage,
   SIGN_IN_PRIVACY_URL,
   SIGN_IN_TERMS_URL,
   SIGN_IN_TERMS_VERSION,
-} from '../shared/signInMessage.ts';
+} from '../shared/signInMessage.js';
 
 const fields = {
   address: '0x' + '11'.repeat(32),
@@ -47,4 +48,9 @@ test('the message never pretends the signature is a transaction', () => {
   const message = buildSignInMessage(fields);
   assert.match(message, /signature|sign in/i);
   assert.match(message, /not trigger a blockchain transaction/);
+});
+
+test('the server entry imports the shared message as plain JavaScript', () => {
+  const source = readFileSync(new URL('../api/sign-in.ts', import.meta.url), 'utf8');
+  assert.match(source, /from '\.\.\/shared\/signInMessage\.js'/);
 });
