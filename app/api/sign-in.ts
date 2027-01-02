@@ -1,11 +1,13 @@
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { SuiGrpcClient } from '@mysten/sui/grpc';
 import { isValidPersonalMessageSignature } from '@mysten/sui/verify';
+// Keep an explicit .js path: Vercel transpiles this function but does not
+// compile shared TypeScript modules into the Node runtime.
 import {
   buildSignInMessage,
   SIGN_IN_MAX_SESSION_DAYS,
   SIGN_IN_TERMS_VERSION,
-} from '../shared/signInMessage';
+} from '../shared/signInMessage.js';
 
 const MAX_BODY_BYTES = 8192;
 const ADDRESS = /^0x[0-9a-f]{1,64}$/;

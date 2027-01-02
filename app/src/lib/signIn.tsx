@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { SUI_CHAIN_ID } from '../config';
-import { buildSignInMessage, SIGN_IN_SESSION_DAYS, SIGN_IN_TERMS_VERSION } from '../../shared/signInMessage';
+import { buildSignInMessage, SIGN_IN_SESSION_DAYS, SIGN_IN_TERMS_VERSION } from '../../shared/signInMessage.js';
 import { useWallet } from './wallet';
 import {
   clearSignInProof,

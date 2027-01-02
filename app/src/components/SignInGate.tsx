@@ -2,7 +2,7 @@ import { SUI_NETWORK_LABEL } from '../config';
 import { useSignIn } from '../lib/signIn';
 import { shortAddress } from '../lib/sui';
 import { useWallet } from '../lib/wallet';
-import { SIGN_IN_TERMS_VERSION } from '../../shared/signInMessage';
+import { SIGN_IN_TERMS_VERSION } from '../../shared/signInMessage.js';
 
 export default function SignInGate() {
   const { account, wallet, disconnect } = useWallet();

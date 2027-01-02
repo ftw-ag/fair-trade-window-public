@@ -1,6 +1,16 @@
 /**
  * Canonical wallet sign-in message used by the app and the server verifier.
  * Bump SIGN_IN_TERMS_VERSION whenever the Terms page changes.
+ *
+ * @typedef {Object} SignInMessageFields
+ * @property {string} address
+ * @property {string} domain
+ * @property {string} origin
+ * @property {string} chain
+ * @property {string} nonce
+ * @property {string} issuedAt
+ * @property {string} expiresAt
+ * @property {string} termsVersion
  */
 export const SIGN_IN_TERMS_VERSION = '2026-12-10';
 export const SIGN_IN_TERMS_URL = 'https://ftw.ag/terms';
@@ -8,18 +18,11 @@ export const SIGN_IN_PRIVACY_URL = 'https://ftw.ag/privacy';
 export const SIGN_IN_SESSION_DAYS = 30;
 export const SIGN_IN_MAX_SESSION_DAYS = 31;
 
-export type SignInMessageFields = {
-  address: string;
-  domain: string;
-  origin: string;
-  chain: string;
-  nonce: string;
-  issuedAt: string;
-  expiresAt: string;
-  termsVersion: string;
-};
-
-export function buildSignInMessage(input: SignInMessageFields): string {
+/**
+ * @param {SignInMessageFields} input
+ * @returns {string}
+ */
+export function buildSignInMessage(input) {
   return [
     `${input.domain} wants you to sign in with your Sui account:`,
     input.address,
