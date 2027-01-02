@@ -11,7 +11,7 @@ import VaultCurveFills from '../components/VaultCurveFills';
 import GoldEngraving from '../components/GoldEngraving';
 import AssetShareLoop from '../components/AssetShareLoop';
 import AssetSharesMark from '../components/AssetSharesMark';
-import SignInGate from '../components/SignInGate';
+import WalletSignInStatus from '../components/WalletSignInStatus';
 import { EXPLORER_OBJECT, EXPLORER_TX, IS_MAINNET, SUI_NETWORK_LABEL } from '../config';
 import { safeExternalUrl, safeImageUrl } from '../lib/safeUrl';
 import { shortAddress } from '../lib/sui';
@@ -2047,7 +2047,7 @@ export default function VaultCurvePage() {
 
       <main className="vc-main">
         {account && !signedIn ? (
-          <SignInGate />
+          <WalletSignInStatus />
         ) : (
           <>
         {selectedId ? (
