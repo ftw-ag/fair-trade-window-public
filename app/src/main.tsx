@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client';
 import { WalletProvider } from './lib/wallet';
 import './lib/walletPopup';
 import { I18nProvider } from './lib/i18n';
+import { SignInProvider } from './lib/signIn';
 import { initTheme } from './lib/theme';
 import './styles.css';
 import App from './App';
@@ -15,7 +16,9 @@ initTheme();
 createRoot(document.getElementById('root')!).render(
     <WalletProvider>
       <I18nProvider>
-        <App />
+        <SignInProvider>
+          <App />
+        </SignInProvider>
       </I18nProvider>
     </WalletProvider>
 );

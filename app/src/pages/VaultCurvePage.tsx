@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties }
 import type { Transaction } from '@mysten/sui/transactions';
 import { isEnokiWallet } from '@mysten/enoki';
 import { useWallet } from '../lib/wallet';
+import { useSignIn } from '../lib/signIn';
 import EnokiLogin from '../components/EnokiLogin';
 import SiteFooter from '../components/SiteFooter';
 import AccountMenu from '../components/AccountMenu';
@@ -10,6 +11,7 @@ import VaultCurveFills from '../components/VaultCurveFills';
 import GoldEngraving from '../components/GoldEngraving';
 import AssetShareLoop from '../components/AssetShareLoop';
 import AssetSharesMark from '../components/AssetSharesMark';
+import SignInGate from '../components/SignInGate';
 import { EXPLORER_OBJECT, EXPLORER_TX, IS_MAINNET, SUI_NETWORK_LABEL } from '../config';
 import { safeExternalUrl, safeImageUrl } from '../lib/safeUrl';
 import { shortAddress } from '../lib/sui';
@@ -1834,6 +1836,7 @@ function CreatePanel({ onBack, onLaunched, initialNftId }: {
 
 export default function VaultCurvePage() {
   const { account, disconnect, wallet } = useWallet();
+  const { signedIn } = useSignIn();
   const [vaults, setVaults] = useState<VaultCurveVault[]>([]);
   const [loading, setLoading] = useState(true);
   const [feedError, setFeedError] = useState('');
@@ -2043,6 +2046,10 @@ export default function VaultCurvePage() {
       </header>
 
       <main className="vc-main">
+        {account && !signedIn ? (
+          <SignInGate />
+        ) : (
+          <>
         {selectedId ? (
           selected ? (
             <VaultDetail key={selected.id} vault={selected} account={account?.address ?? null} onBack={goBoard} onRefresh={refreshSelected} />
@@ -2151,6 +2158,8 @@ export default function VaultCurvePage() {
               )}
               {lastSync > 0 && <p className="vc-sync">Synced {new Date(lastSync).toLocaleTimeString()}</p>}
             </section>
+          </>
+        )}
           </>
         )}
       </main>
