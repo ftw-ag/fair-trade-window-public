@@ -21,6 +21,7 @@ import { dAppKit } from './dappKit';
 import { IS_MAINNET, SUI_CHAIN_ID, SUI_NETWORK } from '../config';
 import { roomHttpOrigin } from './roomHttp';
 import { trackEvent } from './analytics';
+import { clearAllSignInProofs } from './signInSession';
 
 const TEST_KEY = 'ftw-ag:test-wallet:v1';
 const TEST_PROFILES_KEY = 'ftw-ag:test-wallets:v1';
@@ -175,6 +176,7 @@ function WalletBridge({ children }: { children: ReactNode }) {
 
   const disconnect = useCallback(async () => {
     clearAuthTokens();
+    clearAllSignInProofs();
     if (testKeypair) {
       clearTestSecret();
       setTestKeypair(null);

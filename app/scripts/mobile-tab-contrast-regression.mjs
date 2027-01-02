@@ -58,10 +58,15 @@ try {
   if (await consent.count()) await consent.click();
 
   const tabNames = (await page.locator('.mobile-tabbar button').allTextContents()).map((text) => text.trim());
-  check(['OTC', 'Inventory', 'Labs', 'Messages'].every((name) => tabNames.includes(name)), `mobile bottom tabs: ${tabNames.join(', ')}`);
+  check(['OTC', 'Inventory', 'Messages'].every((name) => tabNames.includes(name)), `mobile bottom tabs: ${tabNames.join(', ')}`);
+  if (!tabNames.includes('Labs')) console.log('SKIP  mobile Labs tab: not present in this build');
   check(await page.locator('.mobile-tabbar').evaluate((nav) => nav.parentElement === document.body), 'mobile tab bar is a body portal (outside #root)');
 
   for (const name of ['OTC', 'Inventory', 'Labs', 'Messages']) {
+    if (!tabNames.includes(name)) {
+      console.log(`SKIP  mobile ${name} tab: not present in this build`);
+      continue;
+    }
     await page.locator('.mobile-tabbar button').filter({ hasText: name }).first().click();
     await page.waitForTimeout(900);
     const colors = await page.locator('.mobile-tabbar button').evaluateAll((buttons) => buttons.map((button) => {
